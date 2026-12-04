@@ -209,7 +209,11 @@ export interface ResolvedStyle {
   stroke: (w: number) => number;
   opacity: (o: number) => number;
   dot: (r: number) => number;
+  /** Font size with a 6 pt physical floor, so fine labels stay legible on small sheets. */
+  type: (size: number) => number;
 }
+
+const MIN_TYPE_PT = 6;
 
 export function resolveStyle(theme: Theme, profile: OutputProfile, widthMm: number): ResolvedStyle {
   const unitsPerMm = 1000 / widthMm;
@@ -224,5 +228,6 @@ export function resolveStyle(theme: Theme, profile: OutputProfile, widthMm: numb
     stroke: (w) => Math.max(w, profile.minStrokeMm * unitsPerMm),
     opacity: (o) => Math.max(o, profile.opacityFloor),
     dot: (r) => Math.max(r, (profile.minDotMm / 2) * unitsPerMm),
+    type: (size) => Math.max(size, MIN_TYPE_PT * (25.4 / 72) * unitsPerMm),
   };
 }

@@ -154,7 +154,7 @@ const SkyDisc = memo(function SkyDisc({ sky, R, layers, magLimit, rs, lang, uid 
           })}
         </g>
         {layers.constellationNames && (
-          <g fill={c.ink} fontFamily={LABEL_FONT} fontSize={7.2 * k} letterSpacing={1.4 * k} textAnchor="middle" opacity={rs.opacity(0.62)}>
+          <g fill={c.ink} fontFamily={LABEL_FONT} fontSize={rs.type(7.2 * k)} letterSpacing={1.4 * k} textAnchor="middle" opacity={rs.opacity(0.62)}>
             {sky.labels
               .filter((l) => visible(l.pos, 6))
               .map((l) => {
@@ -176,7 +176,7 @@ const SkyDisc = memo(function SkyDisc({ sky, R, layers, magLimit, rs, lang, uid 
                   <circle r={2.6 * k} fill={c.ink} />
                   <circle r={5 * k} fill="none" stroke={c.ink} strokeWidth={rs.stroke(0.5)} opacity={rs.opacity(0.6)} />
                   {layers.bodyLabels && (
-                    <text x={8 * k} y={2.6 * k} fontFamily={LABEL_FONT} fontSize={7.5 * k} letterSpacing={1.2 * k} fill={c.ink} opacity={0.85}>
+                    <text x={8 * k} y={2.6 * k} fontFamily={LABEL_FONT} fontSize={rs.type(7.5 * k)} letterSpacing={1.2 * k} fill={c.ink} opacity={0.85}>
                       {lang === 'zh' ? PLANET_ZH[p.name] : p.name.toUpperCase()}
                     </text>
                   )}
@@ -194,7 +194,7 @@ const SkyDisc = memo(function SkyDisc({ sky, R, layers, magLimit, rs, lang, uid 
                 <circle r={moonR} fill={c.ink} opacity={0.16} />
                 <path d={moonLitPath(moonR, litAngle)} fill={c.ink} transform={`rotate(${f2(sunAngle)})`} />
                 {layers.bodyLabels && (
-                  <text x={moonR + 5 * k} y={2.6 * k} fontFamily={LABEL_FONT} fontSize={7.5 * k} letterSpacing={1.2 * k} fill={c.ink} opacity={0.85}>
+                  <text x={moonR + 5 * k} y={2.6 * k} fontFamily={LABEL_FONT} fontSize={rs.type(7.5 * k)} letterSpacing={1.2 * k} fill={c.ink} opacity={0.85}>
                     {lang === 'zh' ? '月球' : 'MOON'}
                   </text>
                 )}
@@ -210,6 +210,9 @@ const SkyDisc = memo(function SkyDisc({ sky, R, layers, magLimit, rs, lang, uid 
 // ---------------------------------------------------------------------------
 // Rings and frames per style
 
+/** Tangential label rotation that never leaves text upside down (bottom half is flipped). */
+const ringRotation = (az: number) => (az > 90 && az < 270 ? 180 - az : -az);
+
 const CARDINALS: Record<number, 'north' | 'east' | 'south' | 'west'> = { 0: 'north', 90: 'east', 180: 'south', 270: 'west' };
 
 function DegreeRing({ R, rs, lang, fontFamily, size = 11 }: { R: number; rs: ResolvedStyle; lang: 'en' | 'zh'; fontFamily: string; size?: number }) {
@@ -221,11 +224,11 @@ function DegreeRing({ R, rs, lang, fontFamily, size = 11 }: { R: number; rs: Res
     items.push(
       <text
         key={a}
-        transform={`translate(${f2(x)} ${f2(y)}) rotate(${-a})`}
+        transform={`translate(${f2(x)} ${f2(y)}) rotate(${ringRotation(a)})`}
         dy="0.35em"
         textAnchor="middle"
         fontWeight={card ? 600 : 400}
-        fontSize={card ? size * 1.02 : size}
+        fontSize={rs.type(card ? size * 1.02 : size)}
         letterSpacing={card ? size * 0.12 : 0}
       >
         {card ? POSTER_TEXT[lang][card] : `${a}°`}
@@ -281,14 +284,14 @@ function ChartRings({ style, L, rs, lang, fonts }: { style: StyleId; L: Layout; 
       <Ticks r1={r1} r2={r1 - 8} step={5} rs={rs} width={0.6} />
       <Ticks r1={r1} r2={r2} step={10} rs={rs} width={0.8} />
       <circle r={r2} fill="none" stroke={a} strokeWidth={rs.stroke(0.9)} />
-      <g fill={a} fontFamily={fonts.body} fontSize={lang === 'zh' ? 9 : 9.5} letterSpacing={1} textAnchor="middle">
+      <g fill={a} fontFamily={fonts.body} fontSize={rs.type(lang === 'zh' ? 9 : 9.5)} letterSpacing={1} textAnchor="middle">
         {(lang === 'zh' ? WINDS_ZH : WINDS_EN).map((w, i) => {
           const az = i * 22.5;
           const rr = (r2 + r3) / 2;
           const x = -rr * Math.sin((az * Math.PI) / 180);
           const y = -rr * Math.cos((az * Math.PI) / 180);
           return (
-            <text key={w} transform={`translate(${f2(x)} ${f2(y)}) rotate(${-az})`} dy="0.35em" fontWeight={i % 4 === 0 ? 600 : 400}>
+            <text key={w} transform={`translate(${f2(x)} ${f2(y)}) rotate(${ringRotation(az)})`} dy="0.35em" fontWeight={i % 4 === 0 ? 600 : 400}>
               {w}
             </text>
           );
@@ -358,8 +361,8 @@ function Legend({ sky, L, rs, lang, magLimit }: { sky: Sky; L: Layout; rs: Resol
           <circle key={m} cx={left - 57 + i * 19} cy={top + 25} r={rs.dot(starRadius(m, Math.max(magLimit, 5.5), 1) * 0.85)} />
         ))}
       </g>
-      <text x={left - 57} y={top + 50} fontSize={8.5} {...label} textAnchor="start" letterSpacing={0.8}>{t.brightest}</text>
-      <text x={left + 57} y={top + 50} fontSize={8.5} {...label} textAnchor="end" letterSpacing={0.8}>{t.faintest}</text>
+      <text x={left - 57} y={top + 50} fontSize={rs.type(8.5)} {...label} textAnchor="start" letterSpacing={0.8}>{t.brightest}</text>
+      <text x={left + 57} y={top + 50} fontSize={rs.type(8.5)} {...label} textAnchor="end" letterSpacing={0.8}>{t.faintest}</text>
       <text x={left} y={top + 78} fontSize={11} {...label}>{t.constellations}</text>
       <g transform={`translate(${left} ${top + 98})`}>
         <path d="M-55 -4L-18 6L18 1L52 9" fill="none" stroke={c.ink} strokeWidth={rs.stroke(0.8)} opacity={rs.opacity(0.7)} />
@@ -391,7 +394,7 @@ function Legend({ sky, L, rs, lang, magLimit }: { sky: Sky; L: Layout; rs: Resol
           );
         })}
       </g>
-      <text x={right} y={top + 50} fontSize={8.5} {...label} letterSpacing={0.8}>{t.phase[phaseKey]}</text>
+      <text x={right} y={top + 50} fontSize={rs.type(8.5)} {...label} letterSpacing={0.8}>{t.phase[phaseKey]}</text>
       <text x={right} y={top + 78} fontSize={11} {...label}>{t.starSign}</text>
       <g transform={`translate(${right} ${top + 120})`}>
         <path d={figPath} fill="none" stroke={c.ink} strokeWidth={rs.stroke(0.8)} opacity={rs.opacity(0.75)} strokeLinejoin="round" />
@@ -400,7 +403,7 @@ function Legend({ sky, L, rs, lang, magLimit }: { sky: Sky; L: Layout; rs: Resol
           return <circle key={i} cx={f2(x)} cy={f2(y)} r={1.8} fill={c.ink} />;
         })}
       </g>
-      <text x={right} y={top + 166} fontSize={8.5} {...label} letterSpacing={0.8}>
+      <text x={right} y={top + 166} fontSize={rs.type(8.5)} {...label} letterSpacing={0.8}>
         {lang === 'zh' ? sky.zodiac.zh : sky.zodiac.en.toUpperCase()}
       </text>
     </g>

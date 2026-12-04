@@ -103,7 +103,7 @@ function StyleIcon({ id }: { id: StyleId }) {
   );
 }
 
-function SkyFacts({ sky, config, t, lang, stars }: { sky: Sky; config: PosterConfig; t: UIText; lang: Lang; stars: number }) {
+function SkyFacts({ sky, t, lang, stars }: { sky: Sky; t: UIText; lang: Lang; stars: number }) {
   const planets = sky.planets.filter((p) => p.alt > 0).map((p) => (lang === 'zh' ? ({ Mercury: '水星', Venus: '金星', Mars: '火星', Jupiter: '木星', Saturn: '土星' } as Record<string, string>)[p.name] : p.name));
   const phase = POSTER_TEXT[lang].phase[moonPhaseName(sky.moon.phaseAngle)];
   return (
@@ -131,7 +131,6 @@ function SkyFacts({ sky, config, t, lang, stars }: { sky: Sky; config: PosterCon
       </dl>
       <p className="note">{t.twilight[sky.twilight]}</p>
       <p className="note subtle">{t.viewNote}</p>
-      <p className="note subtle">{formatCoordinates(config.latitude, config.longitude, 'en')}</p>
     </div>
   );
 }
@@ -141,6 +140,18 @@ export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
   const [tab, setTab] = useState<Tab>('moment');
   const [busy, setBusy] = useState<ExportFormat | null>(null);
   const [message, setMessage] = useState('');
+  const [zoom, setZoom] = useState(false);
+
+  useEffect(() => {
+    if (!zoom) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setZoom(false);
+    window.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [zoom]);
   const svgRef = useRef<SVGSVGElement>(null);
 
   const set = <K extends keyof PosterConfig>(key: K, value: PosterConfig[K]) => setConfig((c) => ({ ...c, [key]: value }));
@@ -214,11 +225,27 @@ export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
       <div className="stage">
         <div className="stage-inner">
           {sky ? (
-            <Poster ref={svgRef} config={config} sky={sky} className="poster" uid="live" />
+            <button type="button" className="poster-button" onClick={() => setZoom(true)} aria-label={t.zoom}>
+              <Poster ref={svgRef} config={config} sky={sky} className="poster" uid="live" />
+              <span className="zoom-hint" aria-hidden="true">
+                <svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.3" /><path d="M12.5 12.5L17 17M6 8.5h5M8.5 6v5" stroke="currentColor" strokeWidth="1.3" /></svg>
+                {t.zoom}
+              </span>
+            </button>
           ) : (
             <div className="poster-empty">{t.error}</div>
           )}
         </div>
+        {zoom && sky && (
+          <div className="lightbox" role="dialog" aria-modal="true" aria-label={t.zoom} onClick={() => setZoom(false)}>
+            <button type="button" className="lightbox-close" onClick={() => setZoom(false)} aria-label={t.close} autoFocus>
+              ×
+            </button>
+            <div className="lightbox-inner" onClick={(e) => e.stopPropagation()}>
+              <Poster config={config} sky={sky} className="poster-zoom" uid="zoom" />
+            </div>
+          </div>
+        )}
         <div className="profile-switch" role="radiogroup" aria-label={t.output}>
           {(Object.keys(PROFILES) as ProfileId[]).map((p) => (
             <button key={p} type="button" role="radio" aria-checked={config.profile === p} className={config.profile === p ? 'on' : ''} disabled={!!busy} onClick={() => set('profile', p)}>
@@ -251,7 +278,7 @@ export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
             <Field label={t.place} group>
               <PlaceSearch
                 value={config.placeLabel}
-                lang={lang}
+                lang={config.posterLang}
                 t={t}
                 onPick={(p) => {
                   setCoords(p.latitude, p.longitude, p.timeZone);
@@ -259,23 +286,30 @@ export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
                 }}
               />
             </Field>
-            <div className="row">
-              <Field label={t.latitude}>
-                <CoordInput value={config.latitude} min={-90} max={90} onCommit={(v) => setCoords(v, config.longitude)} />
+            <details className="advanced">
+              <summary>
+                {t.adjustCoords}
+                <span>{config.timeZone} · {offset}</span>
+              </summary>
+              <div className="row">
+                <Field label={t.latitude}>
+                  <CoordInput value={config.latitude} min={-90} max={90} onCommit={(v) => setCoords(v, config.longitude)} />
+                </Field>
+                <Field label={t.longitude}>
+                  <CoordInput value={config.longitude} min={-180} max={180} onCommit={(v) => setCoords(config.latitude, v)} />
+                </Field>
+              </div>
+              <Field label={t.timeZone}>
+                <input list="tz-list" value={config.timeZone} className={tzError ? 'invalid' : ''} onChange={(e) => set('timeZone', e.target.value)} />
+                <datalist id="tz-list">
+                  {TIME_ZONES.map((z) => (
+                    <option key={z} value={z} />
+                  ))}
+                </datalist>
               </Field>
-              <Field label={t.longitude}>
-                <CoordInput value={config.longitude} min={-180} max={180} onCommit={(v) => setCoords(config.latitude, v)} />
-              </Field>
-            </div>
-            <Field label={t.timeZone} hint={utc ? `${offset} · ${t.utcIs} ${utc.toISOString().slice(0, 16).replace('T', ' ')}` : undefined}>
-              <input list="tz-list" value={config.timeZone} className={tzError ? 'invalid' : ''} onChange={(e) => set('timeZone', e.target.value)} />
-              <datalist id="tz-list">
-                {TIME_ZONES.map((z) => (
-                  <option key={z} value={z} />
-                ))}
-              </datalist>
-            </Field>
-            {sky && <SkyFacts sky={sky} config={config} t={t} lang={lang} stars={starCount} />}
+            </details>
+            {utc && <p className="note subtle">{t.utcIs} {utc.toISOString().slice(0, 16).replace('T', ' ')} UTC · {formatCoordinates(config.latitude, config.longitude, lang)}</p>}
+            {sky && <SkyFacts sky={sky} t={t} lang={lang} stars={starCount} />}
           </div>
         )}
 
@@ -287,7 +321,7 @@ export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
             <Field label={t.subtitle}>
               <input value={config.subtitle} maxLength={80} onChange={(e) => set('subtitle', e.target.value)} />
             </Field>
-            <Field label={t.locationLine} hint={t.auto}>
+            <Field label={t.locationLine} hint={t.placeLineHint}>
               <input value={config.locationLine} placeholder={config.placeLabel} maxLength={70} onChange={(e) => set('locationLine', e.target.value)} />
             </Field>
             <Field label={t.dateLine} hint={t.auto}>
