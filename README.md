@@ -45,7 +45,7 @@ In the repository settings, set **Pages → Source** to **GitHub Actions** once.
 
 - Star, constellation and Milky Way data: [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn (BSD-3-Clause); stars from the HYG database.
 - Ephemeris: [Astronomy Engine](https://github.com/cosinekitty/astronomy) (MIT).
-- Place search: [OpenStreetMap Nominatim](https://nominatim.org/) © OpenStreetMap contributors.
+- Place search: [Open-Meteo geocoding](https://open-meteo.com/en/docs/geocoding-api) (GeoNames, CC BY 4.0), with [OpenStreetMap Nominatim](https://nominatim.org/) © OpenStreetMap contributors as fallback.
 - Time zones: [@photostructure/tz-lookup](https://github.com/photostructure/tz-lookup).
 - Fonts: Cormorant Garamond, Jost, Noto Serif SC, Noto Sans SC (SIL Open Font License) via Google Fonts.
 

@@ -45,7 +45,7 @@ npm run catalog   # 从 d3-celestial 重新生成 src/data/sky.json（需联网�
 
 - 恒星、星座和银河数据：Olaf Frohn 的 [d3-celestial](https://github.com/ofrohn/d3-celestial)（BSD-3-Clause），恒星来自 HYG 数据库。
 - 星历：[Astronomy Engine](https://github.com/cosinekitty/astronomy)（MIT）。
-- 地点搜索：[OpenStreetMap Nominatim](https://nominatim.org/) © OpenStreetMap 贡献者。
+- 地点搜索：[Open-Meteo 地理编码](https://open-meteo.com/en/docs/geocoding-api)（GeoNames，CC BY 4.0），备用 [OpenStreetMap Nominatim](https://nominatim.org/) © OpenStreetMap 贡献者。
 - 时区：[@photostructure/tz-lookup](https://github.com/photostructure/tz-lookup)。
 - 字体：Cormorant Garamond、Jost、Noto Serif SC、Noto Sans SC（SIL OFL），经 Google Fonts 提供。
 

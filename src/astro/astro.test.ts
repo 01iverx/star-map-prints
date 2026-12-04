@@ -26,6 +26,13 @@ describe('time zones', () => {
     expect(zonedTimeToUtc('2026-03-08', '02:30', 'America/New_York').toISOString()).toBe('2026-03-08T07:30:00.000Z');
   });
 
+  it('handles years below 100 (Date.UTC would map them to 19xx)', () => {
+    const want = new Date(Date.UTC(2000, 5, 1, 12));
+    want.setUTCFullYear(50);
+    expect(zonedTimeToUtc('0050-06-01', '12:00', 'UTC').getTime()).toBe(want.getTime());
+    expect(timeZoneOffsetMinutes(want, 'UTC')).toBe(0);
+  });
+
   it('supports half-hour zones and the southern hemisphere', () => {
     expect(timeZoneOffsetMinutes(new Date('2026-06-01T00:00:00Z'), 'Asia/Kolkata')).toBe(330);
     expect(zonedTimeToUtc('2026-01-10', '20:00', 'Australia/Sydney').toISOString()).toBe('2026-01-10T09:00:00.000Z');
@@ -110,5 +117,6 @@ describe('poster helpers', () => {
     expect(formatMoment('2026-10-24', '00:05', 'zh')).toBe('2026年10月24日 00:05');
     expect(formatCoordinates(22.5431, 114.0579, 'en')).toBe('22.5431° N · 114.0579° E');
     expect(formatCoordinates(-33.8688, -70.6, 'zh')).toBe('南纬 33.8688° · 西经 70.6000°');
+    expect(formatCoordinates(-0.00001, -0.00001, 'en')).toBe('0.0000° N · 0.0000° E');
   });
 });

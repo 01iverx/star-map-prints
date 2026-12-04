@@ -54,16 +54,22 @@ export async function serializePoster(svg: SVGSVGElement, font: FontId): Promise
   return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(clone);
 }
 
-const isSafari = () => /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
-/** Safari caps canvas area at 16,777,216 px; others allow far more. */
-const maxCanvasArea = () => (isSafari() ? 16_700_000 : 60_000_000);
+/** WebKit (Safari, and every browser on iOS/iPadOS) caps canvas area at 16,777,216 px. */
+const isWebKitCapped = () =>
+  /iP(hone|ad|od)/.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) || // iPadOS desktop UA
+  /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
+const maxCanvasArea = () => (isWebKitCapped() ? 16_700_000 : 60_000_000);
 
 function loadImage(svgText: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(new Blob([svgText], { type: 'image/svg+xml' }));
     const img = new Image();
     img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error('Could not rasterise the poster'));
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error('Could not rasterise the poster'));
+    };
     img.src = url;
   });
 }
@@ -122,13 +128,14 @@ export interface ExportJob {
 
 /** Returns the effective dpi used (may be lower than requested for huge sheets). */
 export async function exportPoster(job: ExportJob): Promise<number> {
+  // Read the viewBox before any await: the live poster can re-render while fonts load.
+  const vb = job.svg.getAttribute('viewBox')!.split(/\s+/).map(Number);
   const svgText = await serializePoster(job.svg, job.font);
   if (job.format === 'svg') {
     download(new Blob([svgText], { type: 'image/svg+xml' }), `${job.filename}.svg`);
     return job.dpi;
   }
 
-  const vb = job.svg.getAttribute('viewBox')!.split(/\s+/).map(Number);
   let pxW = Math.round((job.widthMm / 25.4) * job.dpi);
   let pxH = Math.round((job.heightMm / 25.4) * job.dpi);
 

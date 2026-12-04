@@ -22,6 +22,9 @@ export function formatMoment(date: string, time: string, lang: PosterLang): stri
 }
 
 export function formatCoordinates(lat: number, lon: number, lang: PosterLang): string {
+  // Choose the hemisphere from the printed (rounded) value, so -0.00001 is not "0.0000° S".
+  lat = Number(lat.toFixed(4));
+  lon = Number(lon.toFixed(4));
   const la = `${Math.abs(lat).toFixed(4)}°`;
   const lo = `${Math.abs(lon).toFixed(4)}°`;
   if (lang === 'zh') return `${lat >= 0 ? '北纬' : '南纬'} ${la} · ${lon >= 0 ? '东经' : '西经'} ${lo}`;

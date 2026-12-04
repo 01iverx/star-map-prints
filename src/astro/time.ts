@@ -1,6 +1,13 @@
 // Civil-time helpers. The birth moment is entered as wall-clock time in the
 // birthplace's IANA time zone and converted to an absolute UTC instant here.
 
+/** Date.UTC without its mapping of years 0–99 to 1900–1999. */
+function utcMs(y: number, mo: number, d: number, h = 0, mi = 0, s = 0): number {
+  const t = new Date(Date.UTC(2000, mo, d, h, mi, s));
+  t.setUTCFullYear(y, mo, d);
+  return t.getTime();
+}
+
 const partsFormatter = new Map<string, Intl.DateTimeFormat>();
 
 function formatterFor(timeZone: string): Intl.DateTimeFormat {
@@ -27,7 +34,7 @@ export function timeZoneOffsetMinutes(date: Date, timeZone: string): number {
   for (const { type, value } of formatterFor(timeZone).formatToParts(date)) {
     if (type !== 'literal') p[type] = Number(value);
   }
-  const asUtc = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+  const asUtc = utcMs(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
   return Math.round((asUtc - Math.floor(date.getTime() / 1000) * 1000) / 60000);
 }
 
@@ -51,7 +58,7 @@ export function zonedTimeToUtc(date: string, time: string, timeZone: string): Da
   if ([y, mo, d, h, mi].some((n) => !Number.isFinite(n))) {
     throw new Error(`Invalid date/time: ${date} ${time}`);
   }
-  const wall = Date.UTC(y, mo - 1, d, h, mi);
+  const wall = utcMs(y, mo - 1, d, h, mi);
   // Try both candidate offsets around the instant and keep a consistent one.
   const o1 = timeZoneOffsetMinutes(new Date(wall), timeZone);
   const c1 = wall - o1 * 60000;

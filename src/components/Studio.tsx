@@ -1,4 +1,4 @@
-import { useId, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import tzlookup from '@photostructure/tz-lookup';
 import { computeSky, moonPhaseName, type Sky } from '../astro/sky';
 import { formatUtcOffset, isValidTimeZone, timeZoneOffsetMinutes, zonedTimeToUtc } from '../astro/time';
@@ -54,6 +54,28 @@ function Field({ label, hint, group, children }: { label: string; hint?: string;
       {children}
       {hint && <span className="field-hint">{hint}</span>}
     </label>
+  );
+}
+
+/** Number field with a text draft, so it can be cleared or start with "-" while typing. */
+function CoordInput({ value, min, max, onCommit }: { value: number; min: number; max: number; onCommit: (v: number) => void }) {
+  const [draft, setDraft] = useState(String(value));
+  // Sync from outside (e.g. a picked place) without clobbering "22.0" while typing "22.05".
+  useEffect(() => setDraft((d) => (parseFloat(d) === value ? d : String(value))), [value]);
+  return (
+    <input
+      type="number"
+      step="0.0001"
+      min={min}
+      max={max}
+      value={draft}
+      onChange={(e) => {
+        setDraft(e.target.value);
+        const v = parseFloat(e.target.value);
+        if (Number.isFinite(v) && Math.abs(v) <= max) onCommit(v);
+      }}
+      onBlur={() => setDraft(String(value))}
+    />
   );
 }
 
@@ -139,13 +161,15 @@ export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
   );
   const starCount = sky ? sky.stars.filter((s) => s.mag <= config.magLimit).length : 0;
 
-  const setCoords = (lat: number, lon: number) => {
+  const setCoords = (lat: number, lon: number, knownZone?: string) => {
     if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return;
-    let tz = config.timeZone;
-    try {
-      tz = tzlookup(lat, lon);
-    } catch {
-      /* keep the current zone */
+    let tz = knownZone && isValidTimeZone(knownZone) ? knownZone : config.timeZone;
+    if (!knownZone) {
+      try {
+        tz = tzlookup(lat, lon);
+      } catch {
+        /* keep the current zone */
+      }
     }
     setConfig((c) => ({ ...c, latitude: lat, longitude: lon, timeZone: tz }));
   };
@@ -197,7 +221,7 @@ export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
         </div>
         <div className="profile-switch" role="radiogroup" aria-label={t.output}>
           {(Object.keys(PROFILES) as ProfileId[]).map((p) => (
-            <button key={p} type="button" role="radio" aria-checked={config.profile === p} className={config.profile === p ? 'on' : ''} onClick={() => set('profile', p)}>
+            <button key={p} type="button" role="radio" aria-checked={config.profile === p} className={config.profile === p ? 'on' : ''} disabled={!!busy} onClick={() => set('profile', p)}>
               {t.profiles[p]}
             </button>
           ))}
@@ -230,17 +254,17 @@ export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
                 lang={lang}
                 t={t}
                 onPick={(p) => {
-                  setCoords(p.latitude, p.longitude);
+                  setCoords(p.latitude, p.longitude, p.timeZone);
                   set('placeLabel', p.label);
                 }}
               />
             </Field>
             <div className="row">
               <Field label={t.latitude}>
-                <input type="number" step="0.0001" min={-90} max={90} value={config.latitude} onChange={(e) => setCoords(parseFloat(e.target.value), config.longitude)} />
+                <CoordInput value={config.latitude} min={-90} max={90} onCommit={(v) => setCoords(v, config.longitude)} />
               </Field>
               <Field label={t.longitude}>
-                <input type="number" step="0.0001" min={-180} max={180} value={config.longitude} onChange={(e) => setCoords(config.latitude, parseFloat(e.target.value))} />
+                <CoordInput value={config.longitude} min={-180} max={180} onCommit={(v) => setCoords(config.latitude, v)} />
               </Field>
             </div>
             <Field label={t.timeZone} hint={utc ? `${offset} · ${t.utcIs} ${utc.toISOString().slice(0, 16).replace('T', ' ')}` : undefined}>
@@ -337,7 +361,7 @@ export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
         {tab === 'print' && (
           <div className="tab-body">
             <Field label={t.size}>
-              <select value={config.sizeId} onChange={(e) => set('sizeId', e.target.value)}>
+              <select value={config.sizeId} disabled={!!busy} onChange={(e) => set('sizeId', e.target.value)}>
                 {SIZES.map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.label}
@@ -348,7 +372,7 @@ export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
             <Field label={t.output} hint={t.previewing} group>
               <div className="profiles">
                 {(Object.keys(PROFILES) as ProfileId[]).map((p) => (
-                  <button key={p} type="button" className={config.profile === p ? 'profile on' : 'profile'} onClick={() => set('profile', p)}>
+                  <button key={p} type="button" className={config.profile === p ? 'profile on' : 'profile'} disabled={!!busy} onClick={() => set('profile', p)}>
                     <strong>{t.profiles[p]}</strong>
                     <span>{t.profileNotes[p]}</span>
                   </button>

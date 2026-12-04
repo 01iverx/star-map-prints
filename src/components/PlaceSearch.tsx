@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { searchPlaces, type Place } from '../services/geocode';
+import { PlaceSearchUnavailable, searchPlaces, type Place } from '../services/geocode';
 import type { UIText } from '../i18n';
 
 interface Props {
@@ -22,7 +22,12 @@ export function PlaceSearch({ value, lang, t, onPick }: Props) {
   }, [value]);
 
   useEffect(() => {
-    if (!typed.current || query.trim().length < 2) return;
+    if (!typed.current) return;
+    if (query.trim().length < 2) {
+      setResults(null);
+      setOpen(false);
+      return;
+    }
     const ctrl = new AbortController();
     const timer = setTimeout(async () => {
       setBusy(true);
@@ -31,7 +36,8 @@ export function PlaceSearch({ value, lang, t, onPick }: Props) {
         setResults(await searchPlaces(query, lang, ctrl.signal));
         setOpen(true);
       } catch (e) {
-        if ((e as Error).name !== 'AbortError') setError((e as Error).message);
+        if ((e as Error).name === 'AbortError') return;
+        setError(e instanceof PlaceSearchUnavailable ? t.searchUnavailable : `${t.error}: ${(e as Error).message}`);
       } finally {
         setBusy(false);
       }
@@ -40,7 +46,7 @@ export function PlaceSearch({ value, lang, t, onPick }: Props) {
       clearTimeout(timer);
       ctrl.abort();
     };
-  }, [query, lang]);
+  }, [query, lang, t]);
 
   return (
     <div className="place">
@@ -55,17 +61,29 @@ export function PlaceSearch({ value, lang, t, onPick }: Props) {
           setQuery(e.target.value);
         }}
         onFocus={() => results && setOpen(true)}
-        onBlur={() => setTimeout(() => setOpen(false), 150)}
+        onBlur={(e) => {
+          // Keep the list open while focus moves into it (keyboard users tab to a result).
+          const box = e.currentTarget.parentElement;
+          setTimeout(() => {
+            if (!box?.contains(document.activeElement)) setOpen(false);
+          }, 150);
+        }}
       />
       {busy && <span className="place-status">{t.searching}</span>}
       {error && <p className="field-error">{error}</p>}
       {open && results && (
-        <ul className="place-results" role="listbox">
+        <ul className="place-results" aria-label={t.place}>
           {results.length === 0 && <li className="muted">{t.noResults}</li>}
           {results.map((p) => (
             <li key={`${p.latitude},${p.longitude},${p.detail}`}>
               <button
                 type="button"
+                onBlur={(e) => {
+                  const box = e.currentTarget.closest('.place');
+                  setTimeout(() => {
+                    if (!box?.contains(document.activeElement)) setOpen(false);
+                  }, 150);
+                }}
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => {
                   typed.current = false;
@@ -80,7 +98,7 @@ export function PlaceSearch({ value, lang, t, onPick }: Props) {
           ))}
         </ul>
       )}
-      <p className="attribution">© OpenStreetMap contributors</p>
+      <p className="attribution">GeoNames via Open-Meteo · © OpenStreetMap contributors</p>
     </div>
   );
 }
