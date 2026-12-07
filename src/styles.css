@@ -1074,6 +1074,43 @@ input[type='range'] {
   margin: 4px 0;
 }
 
+.author {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 10px 22px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.author svg {
+  width: 18px;
+  height: 18px;
+  color: var(--text);
+}
+
+.author strong {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  font-variant-numeric: lining-nums;
+  color: var(--gold);
+}
+
+.author:hover {
+  border-color: var(--gold);
+  color: var(--text);
+}
+
 /* ---------- responsive ---------- */
 @media (max-width: 960px) {
   .studio {
