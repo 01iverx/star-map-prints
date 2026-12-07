@@ -184,8 +184,11 @@
     },
     "layers": "Ebenen",
     "layerNames": {
+      "starSign": "Mein Sternzeichen hervorheben",
       "constellations": "Sternbildlinien",
       "constellationNames": "Sternbildnamen",
+      "boundaries": "Sternbildgrenzen",
+      "figures": "Sternbildfiguren",
       "grid": "Koordinatennetz",
       "milkyWay": "Milchstraße",
       "ecliptic": "Ekliptik",
@@ -240,7 +243,6 @@
     ],
     "madeBy": "Gestaltet & entwickelt von",
     "sourceCode": "Quellcode",
-    "footer": "Sterndaten: HYG-Datenbank über d3-celestial. Ephemeriden: Astronomy Engine. Orte: GeoNames über Open-Meteo und OpenStreetMap Nominatim. Siegelschrift: 崇羲篆體 © Academia Sinica (CC BY-ND 3.0 TW).",
     "error": "Etwas ist schiefgelaufen",
     "textLayout": "Textlayout",
     "textLayouts": {
@@ -264,6 +266,14 @@
     },
     "sealLoading": "Siegelschrift wird geladen (nur beim ersten Mal)…",
     "sealMissing": "Einige Zeichen fehlen in der Siegelschrift; Regelschrift wird verwendet",
-    "sealError": "Siegelschrift nicht ladbar; Regelschrift wird verwendet"
+    "sealError": "Siegelschrift nicht ladbar; Regelschrift wird verwendet",
+    "credits": {
+      "stars": "Sterndaten:",
+      "ephemeris": "Ephemeriden:",
+      "places": "Orte:",
+      "seal": "Siegelschrift:",
+      "art": "Sternbildfiguren:"
+    },
+    "signBelow": "{{sign}} stand in diesem Moment unter dem Horizont und wird daher nicht gezeichnet. Dein Sternzeichen steht nahe der Sonne und ist nachts oft mit ihr untergegangen."
   }
 }

@@ -184,8 +184,11 @@
     },
     "layers": "レイヤー",
     "layerNames": {
+      "starSign": "誕生星座を強調",
       "constellations": "星座線",
       "constellationNames": "星座名",
+      "boundaries": "星座の境界",
+      "figures": "星座絵",
       "grid": "座標グリッド",
       "milkyWay": "天の川",
       "ecliptic": "黄道",
@@ -240,7 +243,6 @@
     ],
     "madeBy": "デザイン・開発",
     "sourceCode": "ソースコード",
-    "footer": "星表：HYG データベース（d3-celestial 経由）。暦：Astronomy Engine。地名：GeoNames（Open-Meteo 経由）と OpenStreetMap Nominatim。 篆書：崇羲篆體 © 中央研究院（CC BY-ND 3.0 TW）。",
     "error": "エラーが発生しました",
     "textLayout": "文字レイアウト",
     "textLayouts": {
@@ -264,6 +266,14 @@
     },
     "sealLoading": "篆書フォントを読み込み中（初回のみ）…",
     "sealMissing": "篆書のない字があるため楷書にしました",
-    "sealError": "篆書フォントを読み込めず楷書にしました"
+    "sealError": "篆書フォントを読み込めず楷書にしました",
+    "credits": {
+      "stars": "星表：",
+      "ephemeris": "暦：",
+      "places": "地名：",
+      "seal": "篆書：",
+      "art": "星座絵："
+    },
+    "signBelow": "この瞬間、{{sign}}は地平線の下にあったため描かれていません。誕生星座は太陽の近くにあるので、夜には太陽と一緒に沈んでいることがよくあります。"
   }
 }

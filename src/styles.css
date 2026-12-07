@@ -1133,6 +1133,49 @@ input[type='range'] {
   margin: 4px 0;
 }
 
+.credits {
+  display: grid;
+  gap: 6px;
+  margin: 0 auto 18px;
+  padding: 0;
+  list-style: none;
+  line-height: 1.5;
+}
+
+.credits li > span:first-child {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.credits li > span:first-child::after {
+  content: ' ';
+}
+
+.credits a {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-strong);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.credits a:hover {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+.credits a.license {
+  color: var(--muted);
+}
+
+.sign-note {
+  margin: -6px 0 0;
+  padding: 10px 14px;
+  border-left: 2px solid var(--gold);
+  background: var(--gold-soft);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
 .author {
   display: inline-flex;
   align-items: center;

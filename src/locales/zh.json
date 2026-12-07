@@ -184,8 +184,11 @@
     },
     "layers": "图层",
     "layerNames": {
+      "starSign": "突出我的星座",
       "constellations": "星座连线",
       "constellationNames": "星座名称",
+      "boundaries": "星座边界",
+      "figures": "星座图形",
       "grid": "坐标网格",
       "milkyWay": "银河",
       "ecliptic": "黄道",
@@ -240,7 +243,6 @@
     ],
     "madeBy": "设计与开发",
     "sourceCode": "源代码",
-    "footer": "星表：HYG 数据库（经 d3-celestial）。星历：Astronomy Engine。地点：GeoNames（经 Open-Meteo）与 OpenStreetMap Nominatim。 篆书：崇羲篆體 © 中央研究院（CC BY-ND 3.0 TW）。",
     "error": "出错了",
     "textLayout": "文字排版",
     "textLayouts": {
@@ -264,6 +266,14 @@
     },
     "sealLoading": "正在加载篆书字体（仅首次）…",
     "sealMissing": "有字没有篆书写法，已改用楷书",
-    "sealError": "篆书字体加载失败，已改用楷书"
+    "sealError": "篆书字体加载失败，已改用楷书",
+    "credits": {
+      "stars": "星表：",
+      "ephemeris": "星历：",
+      "places": "地点：",
+      "seal": "篆书：",
+      "art": "星座插画："
+    },
+    "signBelow": "这一刻{{sign}}在地平线下，所以海报上没有画出来。太阳星座离太阳很近，晚上常常已经跟着太阳落下了。"
   }
 }

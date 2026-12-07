@@ -21,6 +21,7 @@ import {
   type RotationMatrix,
 } from 'astronomy-engine';
 import catalog from '../data/sky.json';
+import artCatalog from '../data/art.json';
 
 export type HorizontalPoint = { alt: number; az: number };
 export type Star = HorizontalPoint & { mag: number; bv: number };
@@ -43,6 +44,10 @@ export interface Sky {
   stars: Star[];
   constellations: { id: string; lines: Polyline[] }[];
   labels: { id: string; names: Record<string, string>; rank: number; pos: HorizontalPoint }[];
+  /** IAU constellation boundaries, as closed polylines. */
+  bounds: Polyline[];
+  /** Constellation illustrations with their three anchor stars (image pixel -> sky). */
+  figures: { id: string; file: string; w: number; h: number; anchors: { px: number; py: number; pos: HorizontalPoint }[] }[];
   milkyWay: Polyline[][]; // level -> rings
   galacticPole: HorizontalPoint; // north galactic pole, outside every Milky Way level
   grid: { meridians: Polyline[]; parallels: Polyline[]; pole: HorizontalPoint };
@@ -63,8 +68,10 @@ type Cat = {
   lines: Record<string, [number, number][][]>;
   names: Record<string, { n: Record<string, string>; rank: number; c: [number, number] }>;
   milkyWay: [number, number][][][];
+  bounds: Record<string, [number, number][][]>;
 };
 const CAT = catalog as unknown as Cat;
+const ART = artCatalog as unknown as Record<string, { file: string; w: number; h: number; a: [number, number, number, number][] }>;
 
 /** Converts equatorial (RA°, Dec°) in the frame of `rot` to altitude/azimuth. */
 export function toHorizontal(
@@ -202,6 +209,14 @@ export function computeSky({ utc, latitude, longitude, localHour }: SkyInput): S
     stars,
     constellations,
     labels,
+    bounds: Object.values(CAT.bounds).flatMap((rings) => rings.map((ring) => ring.map(([ra, dec]) => hj(ra, dec)))),
+    figures: Object.entries(ART).map(([id, f]) => ({
+      id,
+      file: f.file,
+      w: f.w,
+      h: f.h,
+      anchors: f.a.map(([px, py, ra, dec]) => ({ px, py, pos: hj(ra, dec) })),
+    })),
     milkyWay,
     galacticPole: hj(192.85948, 27.12825),
     grid: { meridians, parallels, pole },

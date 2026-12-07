@@ -3,6 +3,40 @@ import { useTranslation } from 'react-i18next';
 import i18n, { LANGS, ensureLangFont, isLang, langInfo, type Lang } from './i18n';
 import { Studio } from './components/Studio';
 
+/** Data, software and art the site is built on, one line each in the footer. */
+const CREDITS: { key: 'stars' | 'ephemeris' | 'places' | 'seal' | 'art'; parts: { name: string; url: string }[]; license?: { name: string; url: string } }[] = [
+  {
+    key: 'stars',
+    parts: [
+      { name: 'HYG Database', url: 'https://github.com/astronexus/HYG-Database' },
+      { name: 'd3-celestial', url: 'https://github.com/ofrohn/d3-celestial' },
+    ],
+    license: { name: 'BSD-3-Clause', url: 'https://github.com/ofrohn/d3-celestial/blob/master/LICENSE' },
+  },
+  {
+    key: 'ephemeris',
+    parts: [{ name: 'Astronomy Engine', url: 'https://github.com/cosinekitty/astronomy' }],
+    license: { name: 'MIT', url: 'https://github.com/cosinekitty/astronomy/blob/master/LICENSE' },
+  },
+  {
+    key: 'places',
+    parts: [
+      { name: 'GeoNames / Open-Meteo', url: 'https://open-meteo.com/en/docs/geocoding-api' },
+      { name: '© OpenStreetMap contributors', url: 'https://www.openstreetmap.org/copyright' },
+    ],
+  },
+  {
+    key: 'seal',
+    parts: [{ name: '崇羲篆體 © 中央研究院', url: 'https://xiaoxue.iis.sinica.edu.tw/chongxi/' }],
+    license: { name: 'CC BY-ND 3.0 TW', url: 'https://creativecommons.org/licenses/by-nd/3.0/tw/' },
+  },
+  {
+    key: 'art',
+    parts: [{ name: 'Johan Meuris / Stellarium', url: 'https://github.com/Stellarium/stellarium/tree/master/skycultures/modern' }],
+    license: { name: 'Free Art License', url: 'https://artlibre.org/licence/lal/en/' },
+  },
+];
+
 const initialLang = (): Lang => {
   const saved = localStorage.getItem('smp-lang');
   return isLang(saved) ? saved : 'en';
@@ -91,7 +125,29 @@ export function App() {
           </svg>
           <strong>01iverx</strong>
         </a>
-        <p>{t('footer')}</p>
+        <ul className="credits">
+          {CREDITS.map((c) => (
+            <li key={c.key}>
+              <span>{t(`credits.${c.key}`)}</span>
+              {c.parts.map((p, i) => (
+                <span key={p.url}>
+                  {i > 0 && ' · '}
+                  <a href={p.url} target="_blank" rel="noopener noreferrer">
+                    {p.name}
+                  </a>
+                </span>
+              ))}
+              {c.license && (
+                <>
+                  {' · '}
+                  <a href={c.license.url} target="_blank" rel="noopener noreferrer" className="license">
+                    {c.license.name}
+                  </a>
+                </>
+              )}
+            </li>
+          ))}
+        </ul>
         <p>
           <a href="https://github.com/01iverx/star-map-prints" target="_blank" rel="noopener noreferrer">
             {t('sourceCode')}

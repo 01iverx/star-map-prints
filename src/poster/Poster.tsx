@@ -31,6 +31,7 @@ export function fontStacks(font: 'serif' | 'sans', lang: Lang) {
 }
 
 const f2 = (v: number) => Math.round(v * 100) / 100;
+const STAR4 = 'M0 -5L1.3 -1.3L5 0L1.3 1.3L0 5L-1.3 1.3L-5 0L-1.3 -1.3Z';
 
 // ---------------------------------------------------------------------------
 // Sky disc (memoised: it only depends on the sky, design and output profile)
@@ -59,13 +60,44 @@ interface DiscProps {
   rs: ResolvedStyle;
   lang: Lang;
   uid: string;
+  /** Constellation illustrations as data URLs, by file name (loaded on demand). */
+  art?: Record<string, string> | null;
 }
 
-const SkyDisc = memo(function SkyDisc({ sky, R, layers, magLimit, rs, lang, uid }: DiscProps) {
+/**
+ * Affine matrix [a b c d e f] taking image pixels to chart coordinates, solved from the
+ * three anchor stars. Null when the figure is mostly below the horizon or degenerate.
+ */
+export function figureMatrix(anchors: { px: number; py: number; pos: HorizontalPoint }[], R: number): number[] | null {
+  if (anchors.length < 3 || anchors.filter((a) => a.pos.alt > -8).length < 2) return null;
+  const [p0, p1, p2] = anchors;
+  const q = anchors.map((a) => project(a.pos, R));
+  const det = (p1.px - p0.px) * (p2.py - p0.py) - (p2.px - p0.px) * (p1.py - p0.py);
+  if (Math.abs(det) < 1e-6) return null;
+  const solve = (v0: number, v1: number, v2: number) => {
+    const a = ((v1 - v0) * (p2.py - p0.py) - (v2 - v0) * (p1.py - p0.py)) / det;
+    const b = ((v2 - v0) * (p1.px - p0.px) - (v1 - v0) * (p2.px - p0.px)) / det;
+    return [a, b, v0 - a * p0.px - b * p0.py];
+  };
+  const [a, cc, e] = solve(q[0][0], q[1][0], q[2][0]);
+  const [b, d, f] = solve(q[0][1], q[1][1], q[2][1]);
+  // Reject wildly stretched images (anchors squeezed near the horizon clamp).
+  const scale = Math.sqrt(Math.abs(a * d - b * cc));
+  if (!Number.isFinite(scale) || scale > 3 * (R / 375)) return null;
+  return [a, b, cc, d, e, f];
+}
+
+const SkyDisc = memo(function SkyDisc({ sky, R, layers, magLimit, rs, lang, uid, art }: DiscProps) {
   const { palette: c } = rs;
   const k = R / 375;
   const clip = `clip-${uid}`;
   const glow = `glow-${uid}`;
+  const artTint = `art-${uid}`;
+  const signTint = `sign-${uid}`;
+  // The star sign of the date: its constellation is drawn in the accent colour.
+  const sign = layers.starSign ? sky.constellations.find((x) => x.id === sky.zodiac.id) : undefined;
+  const signLabel = sign ? sky.labels.find((l) => l.id === sky.zodiac.id) : undefined;
+  const signUp = !!sign && sign.lines.some((l) => l.some((p) => p.alt > 0));
   const useColor = layers.trueColor && rs.dark;
 
   const stars = sky.stars.filter((s) => s.mag <= magLimit);
@@ -87,6 +119,17 @@ const SkyDisc = memo(function SkyDisc({ sky, R, layers, magLimit, rs, lang, uid 
         <clipPath id={clip}>
           <circle r={R} />
         </clipPath>
+        {/* Constellation art is grey-on-black; turn its brightness into ink-coloured alpha. */}
+        <filter id={artTint} colorInterpolationFilters="sRGB">
+          <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.7 0.7 0.7 0 -0.08" result="lum" />
+          <feFlood floodColor={c.ink} result="ink" />
+          <feComposite in="ink" in2="lum" operator="in" />
+        </filter>
+        <filter id={signTint} colorInterpolationFilters="sRGB">
+          <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.7 0.7 0.7 0 -0.08" result="lum" />
+          <feFlood floodColor={c.accent} result="ink" />
+          <feComposite in="ink" in2="lum" operator="in" />
+        </filter>
         <radialGradient id={glow}>
           <stop offset="0" stopColor={c.ink} stopOpacity={0.55} />
           <stop offset="0.35" stopColor={c.ink} stopOpacity={0.16} />
@@ -129,11 +172,65 @@ const SkyDisc = memo(function SkyDisc({ sky, R, layers, magLimit, rs, lang, uid 
             opacity={rs.opacity(0.55)}
           />
         )}
+        {layers.starSign && art && (() => {
+          // The star sign's own illustration, drawn stronger than the rest, in the accent colour.
+          const f = sky.figures.find((x) => x.id === sky.zodiac.id);
+          const m = f && art[f.file] && figureMatrix(f.anchors, R);
+          return m ? (
+            <image href={art[f!.file]} width={f!.w} height={f!.h} transform={`matrix(${m.map(f2).join(' ')})`} preserveAspectRatio="none" filter={`url(#${signTint})`} opacity={rs.dark ? 0.5 : 0.42} />
+          ) : null;
+        })()}
+        {layers.figures && art && (
+          <g opacity={rs.dark ? 0.30 : 0.25}>
+            {sky.figures.filter((f) => !(sign && f.id === sky.zodiac.id)).map((f) => {
+              const src = art[f.file];
+              const m = src && figureMatrix(f.anchors, R);
+              if (!m) return null;
+              // Tint each image on its own, so one image's black ground never hides another.
+              return (
+                <image
+                  key={f.id}
+                  href={src}
+                  width={f.w}
+                  height={f.h}
+                  transform={`matrix(${m.map(f2).join(' ')})`}
+                  preserveAspectRatio="none"
+                  filter={`url(#${artTint})`}
+                />
+              );
+            })}
+          </g>
+        )}
+        {layers.boundaries && (
+          <g fill="none" stroke={c.line} strokeWidth={rs.stroke(0.5)} strokeDasharray={`${f2(3.5 * k)} ${f2(2.5 * k)}`} opacity={rs.opacity(0.42)}>
+            {sky.bounds.map((ring, i) => (
+              <path key={i} d={linePath(ring, R, -4)} />
+            ))}
+          </g>
+        )}
         {layers.constellations && (
           <g fill="none" stroke={c.ink} strokeWidth={rs.stroke(0.75)} strokeLinecap="round" strokeLinejoin="round" opacity={rs.opacity(0.62)}>
             {sky.constellations.map((con) => (
               <path key={con.id} d={con.lines.map((l) => linePath(l, R, -15)).join('')} />
             ))}
+          </g>
+        )}
+        {sign && signUp && (
+          <g>
+            <path
+              d={sign.lines.map((l) => linePath(l, R, -15)).join('')}
+              fill="none"
+              stroke={c.accent}
+              strokeWidth={rs.stroke(1.6 * k)}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <g fill={c.accent}>
+              {Array.from(new Map(sign.lines.flat().filter((p) => p.alt > 0).map((p) => [`${p.alt.toFixed(3)},${p.az.toFixed(3)}`, p])).values()).map((p, i) => {
+                const [x, y] = project(p, R);
+                return <circle key={i} cx={f2(x)} cy={f2(y)} r={f2(2.4 * k)} />;
+              })}
+            </g>
           </g>
         )}
         {bright.map((s, i) => {
@@ -155,14 +252,42 @@ const SkyDisc = memo(function SkyDisc({ sky, R, layers, magLimit, rs, lang, uid 
             );
           })}
         </g>
+        {signLabel && signUp && (() => {
+          // Name it at its label anchor, or at its brightest visible point if the anchor has set.
+          const pts = sign!.lines.flat().filter((p) => p.alt > 0);
+          const at = signLabel.pos.alt > 4 ? signLabel.pos : pts.reduce((a, b) => (b.alt > a.alt ? b : a), pts[0]);
+          const [x, y] = project(at, R);
+          const P = posterWords(lang);
+          return (
+            <g fill={c.accent} fontFamily={LABEL_FONT} textAnchor="middle" stroke={c.paper} strokeWidth={2.6 * k} paintOrder="stroke" strokeLinejoin="round">
+              <path d={STAR4} transform={`translate(${f2(x)} ${f2(y - 17 * k)}) scale(${f2(0.9 * k)})`} stroke="none" />
+              <text x={f2(x)} y={f2(y)} fontSize={f2(rs.type(10 * k))} letterSpacing={f2(2.4 * k)} fontWeight={600}>
+                {upper(P.zodiac[sky.zodiac.id], lang)}
+              </text>
+            </g>
+          );
+        })()}
         {layers.constellationNames && (
-          <g fill={c.ink} fontFamily={LABEL_FONT} fontSize={rs.type(7.2 * k)} letterSpacing={1.4 * k} textAnchor="middle" opacity={rs.opacity(0.62)}>
+          // Names sized by prominence (rank 1 = the great constellations), with a paper halo
+          // so they stay legible over lines and stars.
+          <g fill={c.ink} fontFamily={LABEL_FONT} textAnchor="middle" stroke={c.paper} strokeWidth={2.2 * k} paintOrder="stroke" strokeLinejoin="round">
             {sky.labels
-              .filter((l) => visible(l.pos, 6))
+              // The highlighted star sign carries its own (accent) label; don't name it twice.
+              .filter((l) => visible(l.pos, 5) && !(signLabel && signUp && l.id === signLabel.id))
               .map((l) => {
                 const [x, y] = project(l.pos, R);
+                const size = [0, 8.6, 7.2, 6.2][l.rank] ?? 6.2;
+                const cjk = !!langInfo(lang).cjk;
                 return (
-                  <text key={l.id} x={f2(x)} y={f2(y)}>
+                  <text
+                    key={l.id}
+                    x={f2(x)}
+                    y={f2(y)}
+                    fontSize={f2(rs.type(size * k))}
+                    letterSpacing={f2((cjk ? 0.6 : l.rank === 1 ? 2.2 : 1.4) * k)}
+                    fontWeight={l.rank === 1 ? 500 : 400}
+                    opacity={rs.opacity(l.rank === 1 ? 0.82 : l.rank === 2 ? 0.66 : 0.5)}
+                  >
                     {upper(l.names[lang] ?? l.names.en, lang)}
                   </text>
                 );
@@ -488,6 +613,8 @@ export interface PosterProps {
   uid?: string;
   /** Seal-script outlines for the designer's seal (loaded on demand by the studio). */
   sealPaths?: string[] | null;
+  /** Constellation illustrations as data URLs (loaded on demand by the studio). */
+  art?: Record<string, string> | null;
   className?: string;
 }
 
@@ -500,7 +627,7 @@ export function pageSizeMm(config: PosterConfig, profileId = config.profile) {
 }
 
 export const Poster = forwardRef<SVGSVGElement, PosterProps>(function Poster(
-  { config, sky, profileOverride, uid = 'p', className, sealPaths },
+  { config, sky, profileOverride, uid = 'p', className, sealPaths, art },
   ref,
 ) {
   const page = pageSizeMm(config, profileOverride ?? config.profile);
@@ -544,7 +671,7 @@ export const Poster = forwardRef<SVGSVGElement, PosterProps>(function Poster(
       <Frame frame={config.frame} L={L} rs={rs} />
       {config.legend && <Legend sky={sky} L={L} rs={rs} lang={lang} magLimit={config.magLimit} />}
       <g transform={`translate(${L.cx} ${f2(L.cy)})`}>
-        <SkyDisc sky={sky} R={L.Ri} layers={config.layers} magLimit={config.magLimit} rs={rs} lang={lang} uid={uid} />
+        <SkyDisc sky={sky} R={L.Ri} layers={config.layers} magLimit={config.magLimit} rs={rs} lang={lang} uid={uid} art={art} />
         {config.ring === 'clock' ? (
           <ClockRing sky={sky} L={L} rs={rs} lang={lang} font={fonts.body} localHour={localHour} />
         ) : config.ring === 'orbit' ? (

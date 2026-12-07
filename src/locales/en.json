@@ -184,8 +184,11 @@
     },
     "layers": "Layers",
     "layerNames": {
+      "starSign": "Highlight my star sign",
       "constellations": "Constellation lines",
       "constellationNames": "Constellation names",
+      "boundaries": "Constellation boundaries",
+      "figures": "Constellation figures",
       "grid": "Coordinate grid",
       "milkyWay": "Milky Way",
       "ecliptic": "Ecliptic",
@@ -240,7 +243,6 @@
     ],
     "madeBy": "Designed & built by",
     "sourceCode": "Source code",
-    "footer": "Star data: HYG database via d3-celestial. Ephemeris: Astronomy Engine. Places: GeoNames via Open-Meteo and OpenStreetMap Nominatim. Seal script: 崇羲篆體 © Academia Sinica (CC BY-ND 3.0 TW).",
     "error": "Something went wrong",
     "textLayout": "Text layout",
     "textLayouts": {
@@ -264,6 +266,14 @@
     },
     "sealLoading": "Loading seal script (first time only)…",
     "sealMissing": "Some characters have no seal-script form; using regular script",
-    "sealError": "Could not load seal script; using regular script"
+    "sealError": "Could not load seal script; using regular script",
+    "credits": {
+      "stars": "Star data:",
+      "ephemeris": "Ephemeris:",
+      "places": "Places:",
+      "seal": "Seal script:",
+      "art": "Constellation art:"
+    },
+    "signBelow": "{{sign}} was below the horizon at this moment, so it is not drawn. Your sun sign sits near the Sun, so at night it has often set with it."
   }
 }
