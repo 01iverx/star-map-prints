@@ -283,6 +283,17 @@
       "black": "黑色",
       "none": "無"
     },
-    "ruler": "尺規：實際列印區域，{{size}}"
+    "ruler": "尺規：實際列印區域，{{size}}",
+    "sizeCustom": "自訂尺寸…",
+    "width": "寬",
+    "height": "高",
+    "customHint": "只支援直式：寬 {{min}}–{{max}} cm，高是寬的 {{lo}}–{{hi}} 倍。非標準尺寸可能要訂做相框。",
+    "customIssues": {
+      "tooSmall": "寬至少 {{min}} cm，太小文字會擠在一起。",
+      "tooLarge": "寬最多 {{max}} cm。",
+      "tooSquare": "太方了：高至少是寬的 {{lo}} 倍，星圖下方才放得下文字。",
+      "tooTall": "太長了：高最多是寬的 {{hi}} 倍。"
+    },
+    "customBlocked": "先改好上面的自訂尺寸才能下載。預覽裡還是上一個有效尺寸。"
   }
 }

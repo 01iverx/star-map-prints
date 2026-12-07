@@ -283,6 +283,17 @@
       "black": "黑色",
       "none": "无"
     },
-    "ruler": "尺子：实际打印区域，{{size}}"
+    "ruler": "尺子：实际打印区域，{{size}}",
+    "sizeCustom": "自定义尺寸…",
+    "width": "宽",
+    "height": "高",
+    "customHint": "只支持竖版：宽 {{min}}–{{max}} cm，高是宽的 {{lo}}–{{hi}} 倍。非标准尺寸可能要定制相框。",
+    "customIssues": {
+      "tooSmall": "宽至少 {{min}} cm，太小文字会挤在一起。",
+      "tooLarge": "宽最多 {{max}} cm。",
+      "tooSquare": "太方了：高至少是宽的 {{lo}} 倍，星图下面才放得下文字。",
+      "tooTall": "太长了：高最多是宽的 {{hi}} 倍。"
+    },
+    "customBlocked": "先改好上面的自定义尺寸才能下载。预览里还是上一个有效尺寸。"
   }
 }

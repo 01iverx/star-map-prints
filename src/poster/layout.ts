@@ -15,6 +15,9 @@ export interface Layout {
   detailsY: number;
 }
 
+/** Height (poster units) kept free under the chart for the title, subtitle and details. */
+const MIN_WORDS = 320;
+
 export function computeLayout(ring: RingId, legend: boolean, ratio: number): Layout {
   const W = 1000;
   const H = W * ratio;
@@ -29,8 +32,15 @@ export function computeLayout(ring: RingId, legend: boolean, ratio: number): Lay
   }[ring];
   // A legend sits in the top corners, so the chart moves down to make room.
   const cyShare = legend ? 0.415 : ring === 'plain' ? 0.37 : 0.385;
-  const cy = Math.max(cyShare * H, inset + shape.Ro + (legend ? 115 : ring === 'clock' || ring === 'orbit' ? 58 : 45));
-  const bottom = cy + shape.Ro;
+  const pad = legend ? 115 : ring === 'clock' || ring === 'orbit' ? 58 : 45;
+  // On squarer sheets (4 : 5) the words would be squeezed under the chart: shrink the chart
+  // (both radii by the same amount, so the ring band keeps its width) to keep MIN_WORDS free.
+  const fit = (H - 2 * inset - pad - MIN_WORDS) / 2;
+  const shrink = Math.max(0, Math.min(shape.Ro - fit, shape.Ro * 0.12));
+  const Ro = shape.Ro - shrink;
+  const Ri = shape.Ri - shrink;
+  const cy = Math.max(cyShare * H, inset + Ro + pad);
+  const bottom = cy + Ro;
   const space = H - inset - bottom;
   return {
     W,
@@ -38,8 +48,8 @@ export function computeLayout(ring: RingId, legend: boolean, ratio: number): Lay
     inset,
     cx: W / 2,
     cy,
-    Ro: shape.Ro,
-    Ri: shape.Ri,
+    Ro,
+    Ri,
     titleY: bottom + space * 0.3,
     subtitleY: bottom + space * 0.3 + 40,
     dividerY: bottom + space * 0.53,

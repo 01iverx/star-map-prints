@@ -283,6 +283,17 @@
       "black": "Schwarz",
       "none": "Keins"
     },
-    "ruler": "Lineal: Druckbereich in echter Größe, {{size}}"
+    "ruler": "Lineal: Druckbereich in echter Größe, {{size}}",
+    "sizeCustom": "Eigene Größe…",
+    "width": "Breite",
+    "height": "Höhe",
+    "customHint": "Nur Hochformat: Breite {{min}}–{{max}} cm, Höhe {{lo}}–{{hi}} × die Breite. Ein Sondermaß braucht eventuell einen Rahmen nach Maß.",
+    "customIssues": {
+      "tooSmall": "Mindestens {{min}} cm breit, sonst drängen sich die Beschriftungen.",
+      "tooLarge": "Höchstens {{max}} cm breit.",
+      "tooSquare": "Zu quadratisch: Die Höhe muss mindestens {{lo}} × die Breite sein, damit der Text unter die Karte passt.",
+      "tooTall": "Zu hoch: Die Höhe darf höchstens {{hi}} × die Breite sein."
+    },
+    "customBlocked": "Korrigiere oben die eigene Größe, um herunterzuladen. Die Vorschau zeigt noch die letzte gültige Größe."
   }
 }

@@ -5,7 +5,7 @@ import { linePath, project, ringsPath } from '../astro/projection';
 import {
   PROFILES,
   resolveStyle,
-  sizeById,
+  printSize,
   themeById,
   type Layers,
   type PosterConfig,
@@ -624,7 +624,7 @@ export interface PosterProps {
 
 /** Physical page size for a config + profile, in mm (trim + bleed + slug). */
 export function pageSizeMm(config: PosterConfig, profileId = config.profile) {
-  const size = sizeById(config.sizeId);
+  const size = printSize(config);
   const p = PROFILES[profileId];
   const slug = p.cropMarks ? 8 : 0;
   return { w: size.w + 2 * (p.bleedMm + slug), h: size.h + 2 * (p.bleedMm + slug), trim: size, bleed: p.bleedMm, slug };

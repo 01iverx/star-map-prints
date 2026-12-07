@@ -283,6 +283,17 @@
       "black": "Negro",
       "none": "Ninguno"
     },
-    "ruler": "Regla: zona impresa a tamaño real, {{size}}"
+    "ruler": "Regla: zona impresa a tamaño real, {{size}}",
+    "sizeCustom": "Tamaño personalizado…",
+    "width": "Ancho",
+    "height": "Alto",
+    "customHint": "Solo vertical: ancho {{min}}–{{max}} cm, alto {{lo}}–{{hi}} × el ancho. Un tamaño no estándar puede necesitar un marco a medida.",
+    "customIssues": {
+      "tooSmall": "Al menos {{min}} cm de ancho, o los textos se amontonan.",
+      "tooLarge": "Como máximo {{max}} cm de ancho.",
+      "tooSquare": "Demasiado cuadrado: el alto debe ser al menos {{lo}} × el ancho para que el texto quepa bajo el mapa.",
+      "tooTall": "Demasiado alto: el alto debe ser como máximo {{hi}} × el ancho."
+    },
+    "customBlocked": "Corrige el tamaño personalizado de arriba para descargar. La vista previa aún muestra el último tamaño válido."
   }
 }

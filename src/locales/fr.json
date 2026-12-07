@@ -283,6 +283,17 @@
       "black": "Noir",
       "none": "Aucun"
     },
-    "ruler": "Règle : zone imprimée à taille réelle, {{size}}"
+    "ruler": "Règle : zone imprimée à taille réelle, {{size}}",
+    "sizeCustom": "Format personnalisé…",
+    "width": "Largeur",
+    "height": "Hauteur",
+    "customHint": "Portrait uniquement : largeur {{min}}–{{max}} cm, hauteur {{lo}}–{{hi}} × la largeur. Un format non standard peut demander un cadre sur mesure.",
+    "customIssues": {
+      "tooSmall": "Au moins {{min}} cm de large, sinon les textes se chevauchent.",
+      "tooLarge": "Au plus {{max}} cm de large.",
+      "tooSquare": "Trop carré : la hauteur doit faire au moins {{lo}} × la largeur pour que le texte tienne sous la carte.",
+      "tooTall": "Trop haut : la hauteur doit faire au plus {{hi}} × la largeur."
+    },
+    "customBlocked": "Corrigez le format personnalisé ci-dessus pour télécharger. L’aperçu montre encore le dernier format valide."
   }
 }
