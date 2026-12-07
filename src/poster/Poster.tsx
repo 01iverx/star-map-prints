@@ -10,7 +10,8 @@ import {
   type Layers,
   type PosterConfig,
   type ResolvedStyle,
-  type StyleId,
+  type FrameId,
+  type RingId,
 } from './config';
 import { computeLayout, fitFontSize, type Layout } from './layout';
 import { moonLitPath } from './moon';
@@ -255,12 +256,12 @@ function Ticks({ r1, r2, step, rs, width }: { r1: number; r2: number; step: numb
 const WINDS_EN = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
 const WINDS_ZH = ['北', '北东北', '东北', '东东北', '东', '东东南', '东南', '南东南', '南', '南西南', '西南', '西西南', '西', '西西北', '西北', '北西北'];
 
-function ChartRings({ style, L, rs, lang, fonts }: { style: StyleId; L: Layout; rs: ResolvedStyle; lang: 'en' | 'zh'; fonts: { display: string; body: string } }) {
+function ChartRings({ ring, L, rs, lang, fonts }: { ring: RingId; L: Layout; rs: ResolvedStyle; lang: 'en' | 'zh'; fonts: { display: string; body: string } }) {
   const a = rs.palette.accent;
-  if (style === 'classic') {
+  if (ring === 'plain') {
     return <circle r={L.Ri} fill="none" stroke={a} strokeWidth={rs.stroke(3.2)} />;
   }
-  if (style === 'atlas') {
+  if (ring === 'compass') {
     const mid = (L.Ro + L.Ri) / 2;
     return (
       <g>
@@ -303,13 +304,14 @@ function ChartRings({ style, L, rs, lang, fonts }: { style: StyleId; L: Layout; 
   );
 }
 
-function Frame({ style, L, rs }: { style: StyleId; L: Layout; rs: ResolvedStyle }) {
+function Frame({ frame, L, rs }: { frame: FrameId; L: Layout; rs: ResolvedStyle }) {
   const a = rs.palette.accent;
   const i = L.inset;
-  if (style === 'classic') {
+  if (frame === 'none') return null;
+  if (frame === 'bold') {
     return <rect x={i} y={i} width={L.W - 2 * i} height={L.H - 2 * i} fill="none" stroke={a} strokeWidth={rs.stroke(3.2)} />;
   }
-  if (style === 'atlas') {
+  if (frame === 'hairline') {
     return <rect x={i} y={i} width={L.W - 2 * i} height={L.H - 2 * i} fill="none" stroke={a} strokeWidth={rs.stroke(1.3)} />;
   }
   return (
@@ -451,7 +453,7 @@ export const Poster = forwardRef<SVGSVGElement, PosterProps>(function Poster(
   const page = pageSizeMm(config, profileOverride ?? config.profile);
   const profile = PROFILES[profileOverride ?? config.profile];
   const rs = resolveStyle(themeById(config.theme), profile, page.trim.w);
-  const L = computeLayout(config.style, page.trim.h / page.trim.w);
+  const L = computeLayout(config.ring, config.legend, page.trim.h / page.trim.w);
   const lang = config.posterLang;
   const fonts = FONT_STACKS[config.font];
   const c = rs.palette;
@@ -482,11 +484,11 @@ export const Poster = forwardRef<SVGSVGElement, PosterProps>(function Poster(
       <style>{'text{font-variant-numeric:lining-nums}'}</style>
       {slug > 0 && <rect x={-off} y={-off} width={L.W + 2 * off} height={L.H + 2 * off} fill="#ffffff" />}
       <rect x={-b} y={-b} width={L.W + 2 * b} height={L.H + 2 * b} fill={c.paper} />
-      <Frame style={config.style} L={L} rs={rs} />
-      {config.style === 'atlas' && <Legend sky={sky} L={L} rs={rs} lang={lang} magLimit={config.magLimit} />}
+      <Frame frame={config.frame} L={L} rs={rs} />
+      {config.legend && <Legend sky={sky} L={L} rs={rs} lang={lang} magLimit={config.magLimit} />}
       <g transform={`translate(${L.cx} ${f2(L.cy)})`}>
         <SkyDisc sky={sky} R={L.Ri} layers={config.layers} magLimit={config.magLimit} rs={rs} lang={lang} uid={uid} />
-        <ChartRings style={config.style} L={L} rs={rs} lang={lang} fonts={fonts} />
+        <ChartRings ring={config.ring} L={L} rs={rs} lang={lang} fonts={fonts} />
       </g>
       <g textAnchor="middle" fill={c.ink}>
         {config.title && (

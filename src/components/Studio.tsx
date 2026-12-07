@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
+import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import tzlookup from '@photostructure/tz-lookup';
 import { computeSky, moonPhaseName, type Sky } from '../astro/sky';
 import { formatUtcOffset, isValidTimeZone, timeZoneOffsetMinutes, zonedTimeToUtc } from '../astro/time';
@@ -12,7 +12,12 @@ import {
   type Layers,
   type PosterConfig,
   type ProfileId,
-  type StyleId,
+  DESIGNS,
+  matchDesign,
+  type DesignId,
+  type DesignParts,
+  type FrameId,
+  type RingId,
 } from '../poster/config';
 import { Poster, pageSizeMm } from '../poster/Poster';
 import { formatCoordinates, formatMoment } from '../poster/format';
@@ -81,29 +86,68 @@ function CoordInput({ value, min, max, onCommit }: { value: number; min: number;
   );
 }
 
-function StyleIcon({ id }: { id: StyleId }) {
+/** Small drawing of a chart ring style. */
+function RingIcon({ id }: { id: RingId }) {
   return (
-    <svg viewBox="0 0 60 80" aria-hidden="true">
-      <rect x="4" y="4" width="52" height="72" fill="none" stroke="currentColor" strokeWidth={id === 'classic' ? 2 : 0.8} />
-      {id === 'heritage' && <rect x="7" y="7" width="46" height="66" fill="none" stroke="currentColor" strokeWidth="0.5" />}
-      <circle cx="30" cy={id === 'atlas' ? 36 : 31} r={id === 'classic' ? 18 : 19} fill="none" stroke="currentColor" strokeWidth={id === 'classic' ? 1.6 : 0.7} />
-      {id !== 'classic' && <circle cx="30" cy={id === 'atlas' ? 36 : 31} r={id === 'atlas' ? 16.5 : 14} fill="none" stroke="currentColor" strokeWidth="1" />}
-      {id === 'atlas' && (
-        <g fill="currentColor">
-          <circle cx="12" cy="12" r="1" />
-          <circle cx="16" cy="12" r="0.8" />
-          <circle cx="44" cy="12" r="1.4" />
-          <circle cx="48" cy="12" r="0.9" />
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r={id === 'heritage' ? 21 : 20} fill="none" stroke="currentColor" strokeWidth={id === 'plain' ? 2 : 0.8} />
+      {id === 'compass' && <circle cx="24" cy="24" r="16.5" fill="none" stroke="currentColor" strokeWidth="1.2" />}
+      {id === 'heritage' && (
+        <>
+          <circle cx="24" cy="24" r="17.5" fill="none" stroke="currentColor" strokeWidth="0.6" />
+          <circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" strokeWidth="0.6" />
+          <circle cx="24" cy="24" r="12.5" fill="none" stroke="currentColor" strokeWidth="1.2" />
+        </>
+      )}
+      {id !== 'plain' && (
+        <g stroke="currentColor" strokeWidth="0.7">
+          {[0, 45, 90, 135, 180, 225, 270, 315].map((d) => (
+            <line key={d} x1="24" y1={id === 'compass' ? 4.5 : 3.5} x2="24" y2={id === 'compass' ? 7 : 6} transform={`rotate(${d} 24 24)`} />
+          ))}
         </g>
       )}
-      <g fill="currentColor">
-        <rect x="20" y={id === 'atlas' ? 60 : 58} width="20" height="1.6" />
-        <rect x="23" y="66" width="14" height="1" opacity="0.6" />
-        <rect x="24" y="69" width="12" height="1" opacity="0.6" />
-      </g>
     </svg>
   );
 }
+
+/** Small drawing of a frame style. */
+function FrameIcon({ id }: { id: FrameId }) {
+  return (
+    <svg viewBox="0 0 36 48" aria-hidden="true">
+      <rect x="1" y="1" width="34" height="46" fill="currentColor" opacity="0.08" />
+      {id === 'hairline' && <rect x="5" y="5" width="26" height="38" fill="none" stroke="currentColor" strokeWidth="0.7" />}
+      {id === 'bold' && <rect x="5" y="5" width="26" height="38" fill="none" stroke="currentColor" strokeWidth="2" />}
+      {id === 'double' && (
+        <>
+          <rect x="4.5" y="4.5" width="27" height="39" fill="none" stroke="currentColor" strokeWidth="1.3" />
+          <rect x="7" y="7" width="22" height="34" fill="none" stroke="currentColor" strokeWidth="0.5" />
+        </>
+      )}
+    </svg>
+  );
+}
+
+/** One preset rendered for real, small, as a clickable thumbnail. */
+const DesignThumb = memo(function DesignThumb({ config, sky, parts, id, label, on, onPick }: {
+  config: PosterConfig;
+  sky: Sky;
+  parts: DesignParts;
+  id: DesignId;
+  label: string;
+  on: boolean;
+  onPick: (parts: DesignParts) => void;
+}) {
+  const preview = useMemo<PosterConfig>(
+    () => ({ ...config, ...parts, magLimit: 4.6, profile: 'screen', layers: { ...config.layers, glow: false, constellationNames: false, bodyLabels: false } }),
+    [config, parts],
+  );
+  return (
+    <button type="button" className={on ? 'design on' : 'design'} aria-pressed={on} onClick={() => onPick(parts)}>
+      <Poster config={preview} sky={sky} className="design-poster" uid={`d-${id}`} />
+      <span>{label}</span>
+    </button>
+  );
+});
 
 function SkyFacts({ sky, t, lang, stars }: { sky: Sky; t: UIText; lang: Lang; stars: number }) {
   const planets = sky.planets.filter((p) => p.alt > 0).map((p) => (lang === 'zh' ? ({ Mercury: '水星', Venus: '金星', Mars: '火星', Jupiter: '木星', Saturn: '土星' } as Record<string, string>)[p.name] : p.name));
@@ -143,6 +187,33 @@ export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
   const [busy, setBusy] = useState<ExportFormat | null>(null);
   const [message, setMessage] = useState('');
   const [zoom, setZoom] = useState(false);
+  const current = matchDesign(config);
+  const pickDesign = useCallback((parts: DesignParts) => setConfig((c) => ({ ...c, ...parts })), []);
+  // Thumbnails only depend on the words and place, not on the design being edited.
+  const thumbBase = useMemo(
+    () => config,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [config.title, config.subtitle, config.placeLabel, config.locationLine, config.dateLine, config.date, config.time, config.posterLang, config.showCoordinates, config.sizeId],
+  );
+
+  // "Browse designs" links elsewhere on the page open the Design tab.
+  useEffect(() => {
+    const open = () => {
+      if (location.hash === '#designs') {
+        setTab('design');
+        requestAnimationFrame(() => document.getElementById('create')?.scrollIntoView({ behavior: 'smooth' }));
+      }
+    };
+    const onClick = (e: MouseEvent) => {
+      if (!(e.target as Element).closest?.('a[href="#designs"]')) return;
+      e.preventDefault();
+      history.replaceState(null, '', '#designs');
+      open();
+    };
+    open();
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
   const closeZoom = useCallback(() => setZoom(false), []);
 
   // The poster follows the site language until the user picks one in the Words tab.
@@ -347,13 +418,62 @@ export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
 
         {tab === 'design' && (
           <div className="tab-body">
-            <Field label={t.style} group>
-              <div className="style-grid">
-                {(['classic', 'atlas', 'heritage'] as StyleId[]).map((s) => (
-                  <button key={s} type="button" className={config.style === s ? 'card on' : 'card'} onClick={() => set('style', s)}>
-                    <StyleIcon id={s} />
-                    <strong>{t.styles[s]}</strong>
-                    <span>{t.styleNotes[s]}</span>
+            <section className="designs" id="designs" aria-labelledby="designs-title">
+              <div className="section-head">
+                <h3 id="designs-title">{t.designs}</h3>
+                <span>{t.designsHint}</span>
+              </div>
+              {sky && (
+                <div className="design-grid">
+                  {DESIGNS.map((d) => (
+                    <DesignThumb
+                      key={d.id}
+                      id={d.id}
+                      config={thumbBase}
+                      sky={sky}
+                      parts={d.parts}
+                      label={t.designNames[d.id]}
+                      on={current === d.id}
+                      onPick={pickDesign}
+                    />
+                  ))}
+                </div>
+              )}
+            </section>
+
+            <section className="custom" aria-labelledby="custom-title">
+              <div className="section-head">
+                <h3 id="custom-title">{t.customize}</h3>
+                <span className={current ? 'badge' : 'badge on'}>{current ? t.designNames[current] : t.customBadge}</span>
+              </div>
+              <p className="note subtle">{t.customizeHint}</p>
+            </section>
+
+            <Field label={t.ring} group>
+              <div className="option-grid three">
+                {(['plain', 'compass', 'heritage'] as RingId[]).map((r) => (
+                  <button key={r} type="button" className={config.ring === r ? 'option on' : 'option'} aria-pressed={config.ring === r} onClick={() => set('ring', r)}>
+                    <RingIcon id={r} />
+                    <span>{t.rings[r]}</span>
+                  </button>
+                ))}
+              </div>
+            </Field>
+            <Field label={t.frame} group>
+              <div className="option-grid four">
+                {(['none', 'hairline', 'bold', 'double'] as FrameId[]).map((f) => (
+                  <button key={f} type="button" className={config.frame === f ? 'option on' : 'option'} aria-pressed={config.frame === f} onClick={() => set('frame', f)}>
+                    <FrameIcon id={f} />
+                    <span>{t.frames[f]}</span>
+                  </button>
+                ))}
+              </div>
+            </Field>
+            <Field label={t.legend} hint={t.legendHint} group>
+              <div className="segmented">
+                {[true, false].map((v) => (
+                  <button key={String(v)} type="button" className={config.legend === v ? 'on' : ''} onClick={() => set('legend', v)}>
+                    {v ? t.on : t.off}
                   </button>
                 ))}
               </div>

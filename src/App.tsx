@@ -40,9 +40,14 @@ export function App() {
           <p className="kicker">{t.heroKicker}</p>
           <h1>{t.heroTitle}</h1>
           <p className="lead">{t.heroLead}</p>
-          <a className="btn primary" href="#create">
-            {t.heroCta}
-          </a>
+          <div className="hero-ctas">
+            <a className="btn primary" href="#create">
+              {t.heroCta}
+            </a>
+            <a className="btn" href="#designs">
+              {t.browseDesigns}
+            </a>
+          </div>
         </section>
 
         <Studio t={t} lang={lang} />
