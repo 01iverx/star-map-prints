@@ -16,6 +16,7 @@ import {
 import { computeLayout, fitFontSize, type Layout } from './layout';
 import { moonLitPath } from './moon';
 import { ClockRing, DecoFrame, OrbitRing } from './Originals';
+import { Signature } from './Signature';
 import { formatCoordinates, formatMoment } from './format';
 import { cjkFamilies, langInfo, posterWords, upper, type Lang } from '../i18n';
 
@@ -577,6 +578,7 @@ export const Poster = forwardRef<SVGSVGElement, PosterProps>(function Poster(
         </g>
       </g>
       )}
+      {config.showSignature && <Signature name={config.signature} L={L} rs={rs} lang={lang} serifCjk={cjkFamilies(lang)[0]} />}
       {profile.cropMarks && <CropMarks W={L.W} H={L.H} b={b} slug={slug} color="#000000" />}
     </svg>
   );

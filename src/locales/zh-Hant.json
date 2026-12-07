@@ -75,7 +75,8 @@
       "prefix": true
     },
     "sunrise": "日出",
-    "sunset": "日落"
+    "sunset": "日落",
+    "designedBy": "{{name}} 設計"
   },
   "ui": {
     "brand": "Star Map Prints",
@@ -172,6 +173,7 @@
       "navy": "海軍藍",
       "emerald": "墨綠",
       "dusk": "暮色",
+      "bordeaux": "酒紅",
       "ivory": "象牙白"
     },
     "typeface": "字體",
@@ -244,7 +246,9 @@
       "centered": "置中",
       "editorial": "雜誌"
     },
-    "ownBadge": "原創",
-    "ownHint": "本站原創：晝夜錶盤、標出每顆行星方位的軌環、裝飾藝術邊角和雜誌式排版。"
+    "signatureToggle": "加上設計者落款",
+    "signature": "設計者",
+    "signaturePlaceholder": "你的名字",
+    "signatureHint": "在右下角蓋一枚小印，寫上「某某 設計」。中文名會刻成一方朱紅印章。"
   }
 }

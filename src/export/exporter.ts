@@ -15,7 +15,7 @@ const LATIN = {
 /** Google Fonts families for a poster: Jost (labels), the Latin face, and the language's CJK faces. */
 function families(font: FontId, lang: Lang): string[] {
   const cjk = [...cjkFamilies(lang), 'Noto Serif SC', 'Noto Sans SC'].map((f) => f.replace(/ /g, '+') + W);
-  return Array.from(new Set(['Jost' + W, ...LATIN[font], ...cjk]));
+  return Array.from(new Set(['Jost' + W, ...LATIN[font], 'Pinyon+Script', ...cjk]));
 }
 
 const blobToDataUrl = (blob: Blob) =>

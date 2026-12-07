@@ -75,7 +75,8 @@
       "prefix": true
     },
     "sunrise": "일출",
-    "sunset": "일몰"
+    "sunset": "일몰",
+    "designedBy": "{{name}} 디자인"
   },
   "ui": {
     "brand": "Star Map Prints",
@@ -172,6 +173,7 @@
       "navy": "네이비",
       "emerald": "에메랄드",
       "dusk": "황혼",
+      "bordeaux": "보르도",
       "ivory": "아이보리"
     },
     "typeface": "글꼴",
@@ -244,7 +246,9 @@
       "centered": "가운데",
       "editorial": "에디토리얼"
     },
-    "ownBadge": "오리지널",
-    "ownHint": "여기서만: 낮과 밤 다이얼, 행성의 방향을 보여 주는 링, 아르데코 모서리, 에디토리얼 문구 배치."
+    "signatureToggle": "디자이너 낙관 넣기",
+    "signature": "디자이너 이름",
+    "signaturePlaceholder": "이름",
+    "signatureHint": "오른쪽 아래에 작은 낙관과 \"○○ 디자인\"을 넣습니다. 한글·한자 이름은 붉은 인장으로 새겨집니다."
   }
 }

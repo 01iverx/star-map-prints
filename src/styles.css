@@ -802,30 +802,7 @@ input[type='range'] {
   line-height: 1.25;
 }
 
-.design-frame {
-  position: relative;
-  display: block;
-  width: 100%;
-}
 
-.design-own {
-  position: absolute;
-  top: 6px;
-  left: 6px;
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: var(--gold);
-  color: #14110a;
-  font-style: normal;
-  font-size: 9.5px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.own-hint {
-  margin: -6px 0 14px;
-}
 
 .option {
   display: flex;
@@ -860,7 +837,7 @@ input[type='range'] {
 /* palette */
 .swatches {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(7, 1fr);
   gap: 8px;
 }
 
@@ -1278,4 +1255,15 @@ input[type='range'] {
   * {
     transition: none !important;
   }
+}
+
+/* designer's mark (Words tab) */
+.signature-box {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--gold);
+  background: rgba(207, 180, 124, 0.04);
 }

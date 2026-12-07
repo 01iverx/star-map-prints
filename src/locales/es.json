@@ -75,7 +75,8 @@
       "prefix": false
     },
     "sunrise": "Amanecer",
-    "sunset": "Atardecer"
+    "sunset": "Atardecer",
+    "designedBy": "Diseñado por {{name}}"
   },
   "ui": {
     "brand": "Star Map Prints",
@@ -172,6 +173,7 @@
       "navy": "Marino",
       "emerald": "Esmeralda",
       "dusk": "Ocaso",
+      "bordeaux": "Burdeos",
       "ivory": "Marfil"
     },
     "typeface": "Tipografía",
@@ -244,7 +246,9 @@
       "centered": "Centrada",
       "editorial": "Editorial"
     },
-    "ownBadge": "Originales",
-    "ownHint": "Creados aquí: una esfera de día y noche, un anillo que sitúa cada planeta, esquinas art déco y tipografía editorial."
+    "signatureToggle": "Añadir la firma del diseñador",
+    "signature": "Nombre del diseñador",
+    "signaturePlaceholder": "Tu nombre",
+    "signatureHint": "Un pequeño sello en la esquina con «Diseñado por …». Los nombres en chino, japonés y coreano se graban en un sello rojo."
   }
 }

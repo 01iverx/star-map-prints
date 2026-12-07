@@ -152,27 +152,22 @@ function FrameIcon({ id }: { id: FrameId }) {
 }
 
 /** One preset rendered for real, small, as a clickable thumbnail. */
-const DesignThumb = memo(function DesignThumb({ config, sky, parts, id, label, own, on, onPick }: {
+const DesignThumb = memo(function DesignThumb({ config, sky, parts, id, label, on, onPick }: {
   config: PosterConfig;
   sky: Sky;
   parts: DesignParts;
   id: DesignId;
   label: string;
-  /** Badge text for our own designs. */
-  own?: string;
   on: boolean;
   onPick: (parts: DesignParts) => void;
 }) {
   const preview = useMemo<PosterConfig>(
-    () => ({ ...config, ...parts, magLimit: 4.6, profile: 'screen', layers: { ...config.layers, glow: false, constellationNames: false, bodyLabels: false } }),
+    () => ({ ...config, ...parts, showSignature: false, magLimit: 4.6, profile: 'screen', layers: { ...config.layers, glow: false, constellationNames: false, bodyLabels: false } }),
     [config, parts],
   );
   return (
     <button type="button" className={on ? 'design on' : 'design'} aria-pressed={on} onClick={() => onPick(parts)}>
-      <span className="design-frame">
-        <Poster config={preview} sky={sky} className="design-poster" uid={`d-${id}`} />
-        {own && <em className="design-own">{own}</em>}
-      </span>
+      <Poster config={preview} sky={sky} className="design-poster" uid={`d-${id}`} />
       <span>{label}</span>
     </button>
   );
@@ -436,6 +431,17 @@ export function Studio({ t, lang }: { t: UIT; lang: Lang }) {
               <input type="checkbox" checked={config.showCoordinates} onChange={(e) => set('showCoordinates', e.target.checked)} />
               <span>{t('showCoords')}</span>
             </label>
+            <div className="signature-box">
+              <label className="check">
+                <input type="checkbox" checked={config.showSignature} onChange={(e) => set('showSignature', e.target.checked)} />
+                <span>{t('signatureToggle')}</span>
+              </label>
+              {config.showSignature && (
+                <Field label={t('signature')} hint={t('signatureHint')}>
+                  <input value={config.signature} maxLength={24} placeholder={t('signaturePlaceholder')} autoFocus onChange={(e) => set('signature', e.target.value)} />
+                </Field>
+              )}
+            </div>
             <Field label={t('posterLang')}>
               <select
                 value={config.posterLang}
@@ -463,7 +469,6 @@ export function Studio({ t, lang }: { t: UIT; lang: Lang }) {
                 <h3 id="designs-title">{t('designs')}</h3>
                 <span>{t('designsHint')}</span>
               </div>
-              <p className="note subtle own-hint">{t('ownHint')}</p>
               {sky && (
                 <div className="design-grid">
                   {DESIGNS.map((d) => (
@@ -474,7 +479,6 @@ export function Studio({ t, lang }: { t: UIT; lang: Lang }) {
                       sky={sky}
                       parts={d.parts}
                       label={t(`designNames.${d.id}`)}
-                      own={d.own ? t('ownBadge') : undefined}
                       on={current === d.id}
                       onPick={pickDesign}
                     />

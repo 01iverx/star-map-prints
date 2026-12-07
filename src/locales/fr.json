@@ -75,7 +75,8 @@
       "prefix": false
     },
     "sunrise": "Lever",
-    "sunset": "Coucher"
+    "sunset": "Coucher",
+    "designedBy": "Conçu par {{name}}"
   },
   "ui": {
     "brand": "Star Map Prints",
@@ -172,6 +173,7 @@
       "navy": "Marine",
       "emerald": "Émeraude",
       "dusk": "Crépuscule",
+      "bordeaux": "Bordeaux",
       "ivory": "Ivoire"
     },
     "typeface": "Police",
@@ -244,7 +246,9 @@
       "centered": "Centrée",
       "editorial": "Éditoriale"
     },
-    "ownBadge": "Créations",
-    "ownHint": "Créés ici : un cadran jour et nuit, un anneau qui situe chaque planète, des coins Art déco et une typographie éditoriale."
+    "signatureToggle": "Ajouter la signature du créateur",
+    "signature": "Nom du créateur",
+    "signaturePlaceholder": "Votre nom",
+    "signatureHint": "Un petit sceau dans le coin avec « Conçu par … ». Les noms chinois, japonais et coréens deviennent un sceau rouge."
   }
 }

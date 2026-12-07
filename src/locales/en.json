@@ -75,7 +75,8 @@
       "prefix": false
     },
     "sunrise": "Sunrise",
-    "sunset": "Sunset"
+    "sunset": "Sunset",
+    "designedBy": "Designed by {{name}}"
   },
   "ui": {
     "brand": "Star Map Prints",
@@ -172,6 +173,7 @@
       "navy": "Navy",
       "emerald": "Emerald",
       "dusk": "Dusk",
+      "bordeaux": "Bordeaux",
       "ivory": "Ivory"
     },
     "typeface": "Typeface",
@@ -244,7 +246,9 @@
       "centered": "Centered",
       "editorial": "Editorial"
     },
-    "ownBadge": "Our own",
-    "ownHint": "Designed here: a day-and-night dial, a ring that shows where every planet stood, art-deco corners and editorial type."
+    "signatureToggle": "Add a designer's mark",
+    "signature": "Designer's name",
+    "signaturePlaceholder": "Your name",
+    "signatureHint": "A small seal in the corner with “Designed by …”. Chinese, Japanese and Korean names are carved into a red seal."
   }
 }

@@ -75,7 +75,8 @@
       "prefix": true
     },
     "sunrise": "日の出",
-    "sunset": "日の入り"
+    "sunset": "日の入り",
+    "designedBy": "{{name}} デザイン"
   },
   "ui": {
     "brand": "Star Map Prints",
@@ -172,6 +173,7 @@
       "navy": "ネイビー",
       "emerald": "エメラルド",
       "dusk": "夕暮れ",
+      "bordeaux": "ボルドー",
       "ivory": "アイボリー"
     },
     "typeface": "書体",
@@ -244,7 +246,9 @@
       "centered": "中央揃え",
       "editorial": "エディトリアル"
     },
-    "ownBadge": "オリジナル",
-    "ownHint": "ここだけのデザイン：昼夜のダイヤル、惑星の方角を示すリング、アールデコの角飾り、エディトリアルな文字組み。"
+    "signatureToggle": "デザイナーの落款を入れる",
+    "signature": "デザイナー名",
+    "signaturePlaceholder": "お名前",
+    "signatureHint": "右下に小さな落款と「〇〇 デザイン」を入れます。漢字やかなのお名前は朱色の印になります。"
   }
 }

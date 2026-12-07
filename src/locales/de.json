@@ -75,7 +75,8 @@
       "prefix": false
     },
     "sunrise": "Aufgang",
-    "sunset": "Untergang"
+    "sunset": "Untergang",
+    "designedBy": "Gestaltet von {{name}}"
   },
   "ui": {
     "brand": "Star Map Prints",
@@ -172,6 +173,7 @@
       "navy": "Marine",
       "emerald": "Smaragd",
       "dusk": "Abendrot",
+      "bordeaux": "Bordeaux",
       "ivory": "Elfenbein"
     },
     "typeface": "Schrift",
@@ -244,7 +246,9 @@
       "centered": "Zentriert",
       "editorial": "Editorial"
     },
-    "ownBadge": "Eigene",
-    "ownHint": "Hier entworfen: ein Tag-und-Nacht-Zifferblatt, ein Ring mit der Richtung jedes Planeten, Art-déco-Ecken und editoriale Typografie."
+    "signatureToggle": "Gestalter-Signatur hinzufügen",
+    "signature": "Name des Gestalters",
+    "signaturePlaceholder": "Dein Name",
+    "signatureHint": "Ein kleines Siegel in der Ecke mit „Gestaltet von …“. Chinesische, japanische und koreanische Namen werden zu einem roten Siegel."
   }
 }

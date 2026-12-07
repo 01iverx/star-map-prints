@@ -3,7 +3,7 @@
 export type RingId = 'plain' | 'compass' | 'heritage' | 'clock' | 'orbit';
 export type FrameId = 'none' | 'hairline' | 'bold' | 'double' | 'deco';
 export type TextLayout = 'centered' | 'editorial';
-export type ThemeId = 'midnight' | 'noir' | 'navy' | 'emerald' | 'dusk' | 'ivory';
+export type ThemeId = 'midnight' | 'noir' | 'navy' | 'emerald' | 'dusk' | 'bordeaux' | 'ivory';
 export type FontId = 'serif' | 'sans';
 import { LANGS, defaultWords, type Lang } from '../i18n';
 
@@ -58,6 +58,13 @@ export const THEMES: Theme[] = [
     dark: true,
     base: { paper: '#1b1422', ink: '#f6ede8', line: '#cbb5c0', accent: '#dba893', milky: '#ead6dc' },
     paperPrint: { paper: '#ffffff', ink: '#2a1d2c', line: '#6f5a68', accent: '#9a5d48', milky: '#8f7b88' },
+  },
+  {
+    // Deep wine with champagne gold.
+    id: 'bordeaux',
+    dark: true,
+    base: { paper: '#2a0e17', ink: '#f7ebe0', line: '#d2b4ab', accent: '#e2c48f', milky: '#f0dcd2' },
+    paperPrint: { paper: '#ffffff', ink: '#3a121e', line: '#7a525b', accent: '#8a6a30', milky: '#9a7f86' },
   },
   {
     id: 'ivory',
@@ -158,6 +165,9 @@ export interface PosterConfig {
   ring: RingId;
   frame: FrameId;
   textLayout: TextLayout;
+  /** Optional designer's mark: a small seal and "Designed by …" in the corner. */
+  showSignature: boolean;
+  signature: string;
   legend: boolean;
   theme: ThemeId;
   font: FontId;
@@ -176,13 +186,7 @@ export type DesignId =
 
 const C = 'centered' as const;
 const E = 'editorial' as const;
-export const DESIGNS: { id: DesignId; parts: DesignParts; own?: boolean }[] = [
-  // Our own designs: the day & night dial, the planet orbit ring, art-deco corners, the dusk palette, editorial type.
-  { id: 'twilight', own: true, parts: { ring: 'clock', frame: 'deco', legend: false, theme: 'dusk', font: 'serif', textLayout: E } },
-  { id: 'orrery', own: true, parts: { ring: 'orbit', frame: 'hairline', legend: true, theme: 'navy', font: 'serif', textLayout: C } },
-  { id: 'aurora', own: true, parts: { ring: 'orbit', frame: 'deco', legend: false, theme: 'emerald', font: 'sans', textLayout: E } },
-  { id: 'solstice', own: true, parts: { ring: 'clock', frame: 'double', legend: false, theme: 'ivory', font: 'serif', textLayout: C } },
-  // Classic star-chart looks.
+export const DESIGNS: { id: DesignId; parts: DesignParts }[] = [
   { id: 'atlas', parts: { ring: 'compass', frame: 'hairline', legend: true, theme: 'midnight', font: 'serif', textLayout: C } },
   { id: 'classic', parts: { ring: 'plain', frame: 'bold', legend: false, theme: 'midnight', font: 'serif', textLayout: C } },
   { id: 'heritage', parts: { ring: 'heritage', frame: 'double', legend: false, theme: 'navy', font: 'serif', textLayout: C } },
@@ -191,6 +195,10 @@ export const DESIGNS: { id: DesignId; parts: DesignParts; own?: boolean }[] = [
   { id: 'ivory', parts: { ring: 'compass', frame: 'hairline', legend: false, theme: 'ivory', font: 'serif', textLayout: C } },
   { id: 'minimal', parts: { ring: 'plain', frame: 'none', legend: false, theme: 'midnight', font: 'sans', textLayout: C } },
   { id: 'modern', parts: { ring: 'plain', frame: 'hairline', legend: true, theme: 'noir', font: 'sans', textLayout: E } },
+  { id: 'twilight', parts: { ring: 'clock', frame: 'deco', legend: false, theme: 'dusk', font: 'serif', textLayout: E } },
+  { id: 'orrery', parts: { ring: 'orbit', frame: 'hairline', legend: true, theme: 'navy', font: 'serif', textLayout: C } },
+  { id: 'aurora', parts: { ring: 'orbit', frame: 'deco', legend: false, theme: 'emerald', font: 'sans', textLayout: E } },
+  { id: 'solstice', parts: { ring: 'clock', frame: 'double', legend: false, theme: 'ivory', font: 'serif', textLayout: C } },
 ];
 
 /** The preset the config matches exactly, if any. */
@@ -223,12 +231,14 @@ export const DEFAULT_CONFIG: PosterConfig = {
   dateLine: '',
   showCoordinates: true,
   posterLang: 'en',
-  ring: 'clock',
-  frame: 'deco',
-  legend: false,
-  textLayout: 'editorial',
-  theme: 'dusk',
+  ring: 'compass',
+  frame: 'hairline',
+  legend: true,
+  textLayout: 'centered',
+  theme: 'midnight',
   font: 'serif',
+  showSignature: false,
+  signature: '',
   magLimit: 5.8,
   layers: {
     constellations: true,
