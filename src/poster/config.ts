@@ -125,18 +125,26 @@ export interface PrintSize {
   label: string;
   w: number; // mm, portrait
   h: number;
+  /** Unit for the preview ruler (default cm). */
+  unit?: 'cm' | 'in';
 }
 
 export const SIZES: PrintSize[] = [
+  // Small desk / shelf frames (7", 8", 10" photo frames in China; IKEA 13 × 18).
+  { id: '13x18', label: '13 × 18 cm', w: 130, h: 180 },
+  { id: '15x20', label: '15 × 20 cm', w: 150, h: 200 },
+  { id: '20x25', label: '20 × 25 cm', w: 200, h: 250 },
   { id: '30x40', label: '30 × 40 cm', w: 300, h: 400 },
   { id: '45x60', label: '45 × 60 cm', w: 450, h: 600 },
   { id: '50x70', label: '50 × 70 cm', w: 500, h: 700 },
+  { id: 'a5', label: 'A5 · 14.8 × 21 cm', w: 148, h: 210 },
   { id: 'a4', label: 'A4 · 21 × 29.7 cm', w: 210, h: 297 },
   { id: 'a3', label: 'A3 · 29.7 × 42 cm', w: 297, h: 420 },
   { id: 'a2', label: 'A2 · 42 × 59.4 cm', w: 420, h: 594 },
-  { id: '8x10', label: '8 × 10 in', w: 203.2, h: 254 },
-  { id: '12x16', label: '12 × 16 in', w: 304.8, h: 406.4 },
-  { id: '18x24', label: '18 × 24 in', w: 457.2, h: 609.6 },
+  { id: '5x7', label: '5 × 7 in', w: 127, h: 177.8, unit: 'in' },
+  { id: '8x10', label: '8 × 10 in', w: 203.2, h: 254, unit: 'in' },
+  { id: '12x16', label: '12 × 16 in', w: 304.8, h: 406.4, unit: 'in' },
+  { id: '18x24', label: '18 × 24 in', w: 457.2, h: 609.6, unit: 'in' },
 ];
 
 export const sizeById = (id: string) => SIZES.find((s) => s.id === id) ?? SIZES[0];

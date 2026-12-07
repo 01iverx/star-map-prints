@@ -274,6 +274,15 @@
       "seal": "Écriture sigillaire :",
       "art": "Illustrations :"
     },
-    "signBelow": "{{sign}} était sous l’horizon à cet instant, il n’est donc pas dessiné. Votre signe se trouve près du Soleil : la nuit, il s’est souvent couché avec lui."
+    "signBelow": "{{sign}} était sous l’horizon à cet instant, il n’est donc pas dessiné. Votre signe se trouve près du Soleil : la nuit, il s’est souvent couché avec lui.",
+    "mat": "Passe-partout",
+    "mats": {
+      "white": "Blanc",
+      "cream": "Ivoire",
+      "grey": "Gris",
+      "black": "Noir",
+      "none": "Aucun"
+    },
+    "ruler": "Règle : zone imprimée à taille réelle, {{size}}"
   }
 }

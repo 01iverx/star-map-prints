@@ -299,16 +299,120 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .hero h1 {
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: calc(100vh - 190px);
+  max-height: calc(100vh - 290px);
   min-height: 420px;
   aspect-ratio: auto;
+  /* The mount (--mat) is a preview-only border around the print; it is never exported. */
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.5),
     0 30px 60px -20px rgba(0, 0, 0, 0.7),
-    0 0 0 10px #f4f1ea,
-    0 0 0 11px rgba(0, 0, 0, 0.25),
+    0 0 0 var(--mat-w) var(--mat),
+    0 0 0 calc(var(--mat-w) + 1px) rgba(236, 231, 220, 0.16),
     0 40px 80px -30px rgba(0, 0, 0, 0.8);
-  margin: 11px;
+}
+
+/* The printed area: the rulers are positioned against this box. */
+.poster-box {
+  position: relative;
+  display: block;
+  margin: calc(var(--mat-w) + 1px);
+  line-height: 0;
+}
+
+.rulers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: var(--muted);
+  font-size: 9.5px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.ruler,
+.tick {
+  position: absolute;
+  border: 0 solid currentColor;
+}
+
+.ruler-x {
+  top: calc(100% + var(--mat-w) + 7px);
+  border-top-width: 1px;
+  opacity: 0.7;
+}
+
+.tick-x {
+  top: calc(100% + var(--mat-w) + 7px);
+  height: 4px;
+  border-left-width: 1px;
+}
+
+.tick-y {
+  right: calc(100% + var(--mat-w) + 7px);
+  width: 4px;
+  border-top-width: 1px;
+}
+
+.ruler-y {
+  right: calc(100% + var(--mat-w) + 7px);
+  border-left-width: 1px;
+  opacity: 0.7;
+}
+
+.tick-x.major {
+  height: 7px;
+}
+
+.tick-y.major {
+  width: 7px;
+}
+
+.tick-x .tick-label {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.tick-y .tick-label {
+  position: absolute;
+  right: 10px;
+  top: 0;
+  transform: translateY(-50%);
+}
+
+.mat-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.mat-label {
+  margin-right: 4px;
+}
+
+.mat-swatch {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  cursor: pointer;
+}
+
+.mat-swatch.on {
+  outline: 1px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* "None": a crossed-out empty swatch. */
+.mat-none {
+  background: linear-gradient(135deg, transparent 46%, rgba(255, 255, 255, 0.5) 47% 53%, transparent 54%);
 }
 
 .poster-empty {
@@ -341,18 +445,26 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .hero h1 {
 
 /* ---------- zoom ---------- */
 .poster-button {
+  --mat: #f4f1ea;
+  --mat-w: clamp(28px, 3vw, 44px);
   position: relative;
   display: block;
-  padding: 0;
+  /* Room for the rulers below and to the left of the print. */
+  padding: 0 0 24px 30px;
   border: 0;
   background: none;
   cursor: zoom-in;
 }
 
+.poster-button.no-mat {
+  --mat-w: 0px;
+}
+
 .zoom-hint {
   position: absolute;
-  right: 22px;
-  bottom: 22px;
+  /* Inside the print's bottom-right corner, clear of the mount and the ruler gutter. */
+  right: calc(var(--mat-w) + 13px);
+  bottom: calc(24px + var(--mat-w) + 13px);
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1244,8 +1356,14 @@ input[type='range'] {
   }
 
   .profile-switch,
+  .mat-switch,
+  .rulers,
   .zoom-hint {
     display: none;
+  }
+
+  .poster-button {
+    padding: 0;
   }
 
   .how-grid {

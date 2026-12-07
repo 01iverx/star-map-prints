@@ -459,6 +459,10 @@ function Legend({ sky, L, rs, lang, magLimit }: { sky: Sky; L: Layout; rs: Resol
   const right = L.W - L.inset - 90;
   const top = L.inset + 42;
   const label = { fontFamily: LABEL_FONT, fill: c.ink, textAnchor: 'middle' as const, letterSpacing: 1.6 };
+  // Small labels have a 6 pt floor on small sheets; keep each heading at least that big so
+  // it never ends up smaller than the label under it (and no bigger, so the legend stays compact).
+  const small = rs.type(8.5);
+  const head = Math.max(11, small);
 
   // Star sign figure, normalised into a 78 x 52 box (RA increases to the left).
   const fig = constellationFigure(sky.zodiac.id);
@@ -484,22 +488,22 @@ function Legend({ sky, L, rs, lang, magLimit }: { sky: Sky; L: Layout; rs: Resol
   return (
     <g>
       {/* Left: stars, constellations, ecliptic */}
-      <text x={left} y={top} fontSize={11} {...label}>{u(P.stars)}</text>
+      <text x={left} y={top} fontSize={head} {...label}>{u(P.stars)}</text>
       <g fill={c.ink}>
         {mags.map((m, i) => (
           <circle key={m} cx={left - 57 + i * 19} cy={top + 25} r={rs.dot(starRadius(m, Math.max(magLimit, 5.5), 1) * 0.85)} />
         ))}
       </g>
-      <text x={left - 57} y={top + 50} fontSize={rs.type(8.5)} {...label} textAnchor="start" letterSpacing={0.8}>{u(P.brightest)}</text>
-      <text x={left + 57} y={top + 50} fontSize={rs.type(8.5)} {...label} textAnchor="end" letterSpacing={0.8}>{u(P.faintest)}</text>
-      <text x={left} y={top + 78} fontSize={11} {...label}>{u(P.constellations)}</text>
+      <text x={left - 57} y={top + 50} fontSize={small} {...label} textAnchor="start" letterSpacing={0.8}>{u(P.brightest)}</text>
+      <text x={left + 57} y={top + 50} fontSize={small} {...label} textAnchor="end" letterSpacing={0.8}>{u(P.faintest)}</text>
+      <text x={left} y={top + 78} fontSize={head} {...label}>{u(P.constellations)}</text>
       <g transform={`translate(${left} ${top + 98})`}>
         <path d="M-55 -4L-18 6L18 1L52 9" fill="none" stroke={c.ink} strokeWidth={rs.stroke(0.8)} opacity={rs.opacity(0.7)} />
         {[[-55, -4, 2.4], [-18, 6, 1.7], [18, 1, 2.1], [52, 9, 3]].map(([x, y, r]) => (
           <circle key={x} cx={x} cy={y} r={r} fill={c.ink} />
         ))}
       </g>
-      <text x={left} y={top + 132} fontSize={11} {...label}>{u(P.ecliptic)}</text>
+      <text x={left} y={top + 132} fontSize={head} {...label}>{u(P.ecliptic)}</text>
       <path
         d={`M${left - 58} ${top + 148}Q${left} ${top + 168} ${left + 58} ${top + 148}`}
         fill="none"
@@ -510,7 +514,7 @@ function Legend({ sky, L, rs, lang, magLimit }: { sky: Sky; L: Layout; rs: Resol
       />
 
       {/* Right: moon phase, star sign */}
-      <text x={right} y={top} fontSize={11} {...label}>{u(P.moonPhase)}</text>
+      <text x={right} y={top} fontSize={head} {...label}>{u(P.moonPhase)}</text>
       <g transform={`translate(${right} ${top + 25})`}>
         {phases.map((p, i) => {
           const r = i === cur ? 9 : 4.8;
@@ -523,8 +527,8 @@ function Legend({ sky, L, rs, lang, magLimit }: { sky: Sky; L: Layout; rs: Resol
           );
         })}
       </g>
-      <text x={right} y={top + 50} fontSize={rs.type(8.5)} {...label} letterSpacing={0.8}>{u(P.phase[phaseKey])}</text>
-      <text x={right} y={top + 78} fontSize={11} {...label}>{u(P.starSign)}</text>
+      <text x={right} y={top + 50} fontSize={small} {...label} letterSpacing={0.8}>{u(P.phase[phaseKey])}</text>
+      <text x={right} y={top + 78} fontSize={head} {...label}>{u(P.starSign)}</text>
       <g transform={`translate(${right} ${top + 120})`}>
         <path d={figPath} fill="none" stroke={c.ink} strokeWidth={rs.stroke(0.8)} opacity={rs.opacity(0.75)} strokeLinejoin="round" />
         {figStars.map((p, i) => {
@@ -532,7 +536,7 @@ function Legend({ sky, L, rs, lang, magLimit }: { sky: Sky; L: Layout; rs: Resol
           return <circle key={i} cx={f2(x)} cy={f2(y)} r={1.8} fill={c.ink} />;
         })}
       </g>
-      <text x={right} y={top + 166} fontSize={rs.type(8.5)} {...label} letterSpacing={0.8}>
+      <text x={right} y={top + 166} fontSize={small} {...label} letterSpacing={0.8}>
         {u(P.zodiac[sky.zodiac.id])}
       </text>
     </g>
