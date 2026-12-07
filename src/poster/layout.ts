@@ -1,4 +1,4 @@
-import type { StyleId } from './config';
+import type { RingId } from './config';
 
 /** Poster geometry in poster units: width is always 1000, height follows the paper ratio. */
 export interface Layout {
@@ -15,17 +15,19 @@ export interface Layout {
   detailsY: number;
 }
 
-export function computeLayout(style: StyleId, ratio: number): Layout {
+export function computeLayout(ring: RingId, legend: boolean, ratio: number): Layout {
   const W = 1000;
   const H = W * ratio;
   const inset = 50;
   // Taller sheets get a slightly larger share of height for the chart.
   const shape = {
-    classic: { Ro: 375, Ri: 375, cy: 0.37 },
-    atlas: { Ro: 390, Ri: 352, cy: 0.415 },
-    heritage: { Ro: 368, Ri: 296, cy: 0.375 },
-  }[style];
-  const cy = Math.max(shape.cy * H, inset + shape.Ro + (style === 'atlas' ? 115 : 45));
+    plain: { Ro: 375, Ri: 375 },
+    compass: { Ro: 390, Ri: 352 },
+    heritage: { Ro: 368, Ri: 296 },
+  }[ring];
+  // A legend sits in the top corners, so the chart moves down to make room.
+  const cyShare = legend ? 0.415 : ring === 'plain' ? 0.37 : 0.385;
+  const cy = Math.max(cyShare * H, inset + shape.Ro + (legend ? 115 : 45));
   const bottom = cy + shape.Ro;
   const space = H - inset - bottom;
   return {

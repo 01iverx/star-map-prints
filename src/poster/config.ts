@@ -1,6 +1,7 @@
 // Poster configuration, colour system and output profiles.
 
-export type StyleId = 'classic' | 'atlas' | 'heritage';
+export type RingId = 'plain' | 'compass' | 'heritage';
+export type FrameId = 'none' | 'hairline' | 'bold' | 'double';
 export type ThemeId = 'midnight' | 'noir' | 'navy' | 'emerald' | 'ivory';
 export type FontId = 'serif' | 'sans';
 export type PosterLang = 'en' | 'zh';
@@ -137,12 +138,16 @@ export interface PosterConfig {
   // Words
   title: string;
   subtitle: string;
+  /** False until the user edits title or message; until then they follow the poster language. */
+  wordsEdited: boolean;
   locationLine: string; // '' = auto
   dateLine: string; // '' = auto
   showCoordinates: boolean;
   posterLang: PosterLang;
   // Design
-  style: StyleId;
+  ring: RingId;
+  frame: FrameId;
+  legend: boolean;
   theme: ThemeId;
   font: FontId;
   magLimit: number;
@@ -150,6 +155,38 @@ export interface PosterConfig {
   // Print
   sizeId: string;
   profile: ProfileId;
+}
+
+/** The parts of a design that a preset sets together. */
+export type DesignParts = Pick<PosterConfig, 'ring' | 'frame' | 'legend' | 'theme' | 'font'>;
+export type DesignId = 'atlas' | 'classic' | 'heritage' | 'noir' | 'minimal' | 'observatory' | 'ivory' | 'modern';
+
+export const DESIGNS: { id: DesignId; parts: DesignParts }[] = [
+  { id: 'atlas', parts: { ring: 'compass', frame: 'hairline', legend: true, theme: 'midnight', font: 'serif' } },
+  { id: 'classic', parts: { ring: 'plain', frame: 'bold', legend: false, theme: 'midnight', font: 'serif' } },
+  { id: 'heritage', parts: { ring: 'heritage', frame: 'double', legend: false, theme: 'navy', font: 'serif' } },
+  { id: 'noir', parts: { ring: 'compass', frame: 'double', legend: false, theme: 'noir', font: 'serif' } },
+  { id: 'observatory', parts: { ring: 'heritage', frame: 'hairline', legend: true, theme: 'emerald', font: 'serif' } },
+  { id: 'ivory', parts: { ring: 'compass', frame: 'hairline', legend: false, theme: 'ivory', font: 'serif' } },
+  { id: 'minimal', parts: { ring: 'plain', frame: 'none', legend: false, theme: 'midnight', font: 'sans' } },
+  { id: 'modern', parts: { ring: 'plain', frame: 'hairline', legend: true, theme: 'noir', font: 'sans' } },
+];
+
+/** The preset the config matches exactly, if any. */
+export function matchDesign(c: PosterConfig): DesignId | null {
+  const d = DESIGNS.find(({ parts }) => (Object.keys(parts) as (keyof DesignParts)[]).every((k) => parts[k] === c[k]));
+  return d ? d.id : null;
+}
+
+/** Default title and message for each poster language. */
+export const DEFAULT_WORDS: Record<PosterLang, { title: string; subtitle: string }> = {
+  en: { title: 'A Moment in the Universe', subtitle: 'Your story begins at this moment' },
+  zh: { title: '宇宙中的这一刻', subtitle: '你的故事，从这一刻开始' },
+};
+
+/** Switches poster language; untouched default words follow it. */
+export function withPosterLang(c: PosterConfig, lang: PosterLang): PosterConfig {
+  return c.wordsEdited ? { ...c, posterLang: lang } : { ...c, posterLang: lang, ...DEFAULT_WORDS[lang] };
 }
 
 export const DEFAULT_CONFIG: PosterConfig = {
@@ -160,12 +197,15 @@ export const DEFAULT_CONFIG: PosterConfig = {
   longitude: 114.0579,
   placeLabel: 'Shenzhen, Guangdong, China',
   title: 'A Moment in the Universe',
-  subtitle: '你的故事，从这一刻开始',
+  subtitle: 'Your story begins at this moment',
+  wordsEdited: false,
   locationLine: '',
   dateLine: '',
   showCoordinates: true,
   posterLang: 'en',
-  style: 'atlas',
+  ring: 'compass',
+  frame: 'hairline',
+  legend: true,
   theme: 'midnight',
   font: 'serif',
   magLimit: 5.8,
