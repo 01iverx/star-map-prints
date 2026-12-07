@@ -7,7 +7,9 @@ import {
   withPosterLang,
   PROFILES,
   SIZES,
-  sizeById,
+  printSize,
+  customSizeIssue,
+  CUSTOM_LIMITS,
   THEMES,
   themeById,
   type Layers,
@@ -105,6 +107,61 @@ function Field({ label, hint, group, children }: { label: string; hint?: string;
       {children}
       {hint && <span className="field-hint">{hint}</span>}
     </label>
+  );
+}
+
+const sizeSlug = (c: PosterConfig) => {
+  const s = printSize(c);
+  return s.id === 'custom' ? `${s.w / 10}x${s.h / 10}cm` : s.id;
+};
+
+/**
+ * Width and height in cm. Each edit is checked against CUSTOM_LIMITS; only a valid pair
+ * reaches the config, so the preview and exports never see an unsupported sheet.
+ */
+function CustomSize({ t, value, disabled, onCommit, onValidity }: {
+  t: UIT;
+  value: { w: number; h: number };
+  disabled: boolean;
+  onCommit: (v: { w: number; h: number }) => void;
+  /** Reports whether the typed size is usable, so exports can be held back while it is not. */
+  onValidity: (ok: boolean) => void;
+}) {
+  const [w, setW] = useState(String(value.w / 10));
+  const [h, setH] = useState(String(value.h / 10));
+  const wMm = Math.round(parseFloat(w) * 10);
+  const hMm = Math.round(parseFloat(h) * 10);
+  const issue = customSizeIssue(wMm, hMm);
+  useEffect(() => {
+    if (!issue && (wMm !== value.w || hMm !== value.h)) onCommit({ w: wMm, h: hMm });
+  }, [issue, wMm, hMm, value.w, value.h, onCommit]);
+  useEffect(() => {
+    onValidity(!issue);
+  }, [issue, onValidity]);
+  // Leaving custom size (unmount) makes the size valid again.
+  useEffect(() => () => onValidity(true), [onValidity]);
+  const L = CUSTOM_LIMITS;
+  const vars = { min: L.minW / 10, max: L.maxW / 10, lo: L.minRatio, hi: L.maxRatio };
+  return (
+    <div className="field custom-size">
+      <div className="custom-size-row">
+        <label>
+          <span className="field-label">{t('width')}</span>
+          <input type="number" inputMode="decimal" min={vars.min} max={vars.max} step={0.1} value={w} disabled={disabled} onChange={(e) => setW(e.target.value)} />
+        </label>
+        <span className="custom-size-x" aria-hidden="true">×</span>
+        <label>
+          <span className="field-label">{t('height')}</span>
+          <input type="number" inputMode="decimal" step={0.1} value={h} disabled={disabled} onChange={(e) => setH(e.target.value)} />
+        </label>
+        <span className="custom-size-unit">cm</span>
+      </div>
+      {issue ? (
+        <span className="field-hint error" role="alert">{t(`customIssues.${issue}`, vars)}</span>
+      ) : (
+        <span className="field-hint">{t('customHint', vars)}</span>
+      )}
+    </div>
   );
 }
 
@@ -255,6 +312,9 @@ export function Studio({ t, lang }: { t: UIT; lang: Lang }) {
   const [busy, setBusy] = useState<ExportFormat | null>(null);
   const [message, setMessage] = useState('');
   const [zoom, setZoom] = useState(false);
+  // False while a typed custom size is out of range: the preview keeps the last valid size,
+  // so exporting then would silently produce a different sheet than the one typed.
+  const [sizeOk, setSizeOk] = useState(true);
   const [mat, setMatState] = useState<MatId>(() => {
     try {
       const v = localStorage.getItem(MAT_KEY);
@@ -313,7 +373,7 @@ export function Studio({ t, lang }: { t: UIT; lang: Lang }) {
   const thumbBase = useMemo(
     () => config,
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [config.title, config.subtitle, config.placeLabel, config.locationLine, config.dateLine, config.date, config.time, config.posterLang, config.showCoordinates, config.sizeId],
+    [config.title, config.subtitle, config.placeLabel, config.locationLine, config.dateLine, config.date, config.time, config.posterLang, config.showCoordinates, config.sizeId, config.customSize],
   );
 
   // "Browse designs" links elsewhere on the page open the Design tab.
@@ -381,7 +441,7 @@ export function Studio({ t, lang }: { t: UIT; lang: Lang }) {
   };
 
   const doExport = async (format: ExportFormat) => {
-    if (!svgRef.current) return;
+    if (!svgRef.current || !sizeOk) return;
     setBusy(format);
     setMessage('');
     try {
@@ -398,7 +458,7 @@ export function Studio({ t, lang }: { t: UIT; lang: Lang }) {
         heightMm: page.h,
         dpi,
         paper: svgRef.current.querySelector('rect')?.getAttribute('fill') ?? '#000',
-        filename: `star-map-${config.date}-${config.sizeId}-${config.profile}`,
+        filename: `star-map-${config.date}-${sizeSlug(config)}-${config.profile}`,
         title: config.title || 'Star map',
       });
       if (format !== 'svg' && used < dpi - 1) setMessage(`${used} dpi`);
@@ -420,18 +480,18 @@ export function Studio({ t, lang }: { t: UIT; lang: Lang }) {
   return (
     <section className="studio" id="create">
       <div className="stage">
-        <div className="stage-inner">
+        <div className={sizeOk ? 'stage-inner' : 'stage-inner stale'}>
           {sky ? (
             <button
               type="button"
               className={mat === 'none' ? 'poster-button no-mat' : 'poster-button'}
               style={mat === 'none' ? undefined : ({ '--mat': MATS[mat] } as CSSProperties)}
               onClick={() => setZoom(true)}
-              aria-label={`${t('zoom')} · ${t('ruler', { size: sizeById(config.sizeId).label })}`}
+              aria-label={`${t('zoom')} · ${t('ruler', { size: printSize(config).label })}`}
             >
               <span className="poster-box">
                 <Poster ref={svgRef} config={config} sky={sky} className="poster" uid="live" sealPaths={sealPathsNow} art={art} />
-                <Rulers page={pageSizeMm(config)} unit={sizeById(config.sizeId).unit ?? 'cm'} />
+                <Rulers page={pageSizeMm(config)} unit={printSize(config).unit ?? 'cm'} />
               </span>
               <span className="zoom-hint" aria-hidden="true">
                 <svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.3" /><path d="M12.5 12.5L17 17M6 8.5h5M8.5 6v5" stroke="currentColor" strokeWidth="1.3" /></svg>
@@ -734,8 +794,12 @@ export function Studio({ t, lang }: { t: UIT; lang: Lang }) {
                     {s.label}
                   </option>
                 ))}
+                <option value="custom">{t('sizeCustom')}</option>
               </select>
             </Field>
+            {config.sizeId === 'custom' && (
+              <CustomSize t={t} value={config.customSize} disabled={!!busy} onCommit={(v) => set('customSize', v)} onValidity={setSizeOk} />
+            )}
             <Field label={t('output')} hint={t('previewing')} group>
               <div className="profiles">
                 {(Object.keys(PROFILES) as ProfileId[]).map((p) => (
@@ -748,11 +812,12 @@ export function Studio({ t, lang }: { t: UIT; lang: Lang }) {
             </Field>
             <div className="downloads">
               {FORMATS[config.profile].map((f, i) => (
-                <button key={f} type="button" className={i === 0 ? 'btn primary' : 'btn'} disabled={!!busy || !sky} onClick={() => doExport(f)}>
+                <button key={f} type="button" className={i === 0 ? 'btn primary' : 'btn'} disabled={!!busy || !sky || !sizeOk} onClick={() => doExport(f)}>
                   {busy === f ? t('working') : `${t('download')} ${t(`formats.${f}`)}`}
                 </button>
               ))}
             </div>
+            {!sizeOk && <p className="note error">{t('customBlocked')}</p>}
             {message && <p className="note">{message}</p>}
             <p className="note subtle">{t('exportNote')}</p>
             <p className="note subtle">

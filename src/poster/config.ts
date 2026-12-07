@@ -149,6 +149,36 @@ export const SIZES: PrintSize[] = [
 
 export const sizeById = (id: string) => SIZES.find((s) => s.id === id) ?? SIZES[0];
 
+/**
+ * Limits for a custom size (mm). The layouts are drawn for portrait sheets: the chart has a
+ * fixed share of the width and the words sit below it, so a sheet squarer than 1 : 1.25 has no
+ * room for them, and one taller than 1 : 1.5 leaves an empty band. Below 10 cm the 6 pt type
+ * floor crowds the labels; above 1 m the export gets huge (and Safari lowers its dpi).
+ */
+export const CUSTOM_LIMITS = { minW: 100, maxW: 1000, minRatio: 1.25, maxRatio: 1.5 };
+export type CustomSizeIssue = 'tooSmall' | 'tooLarge' | 'tooSquare' | 'tooTall';
+
+export function customSizeIssue(w: number, h: number): CustomSizeIssue | null {
+  const L = CUSTOM_LIMITS;
+  if (!(w >= L.minW)) return 'tooSmall';
+  if (!(w <= L.maxW)) return 'tooLarge';
+  const r = h / w;
+  if (!(r >= L.minRatio - 1e-9)) return 'tooSquare';
+  if (!(r <= L.maxRatio + 1e-9)) return 'tooTall';
+  return null;
+}
+
+const cm = (mm: number) => String(Math.round(mm) / 10);
+
+/** The sheet for a config: a preset, or the custom size when `sizeId` is 'custom'. */
+export function printSize(c: Pick<PosterConfig, 'sizeId' | 'customSize'>): PrintSize {
+  if (c.sizeId !== 'custom') return sizeById(c.sizeId);
+  const { w, h } = c.customSize;
+  // Always valid in practice (the UI only commits valid sizes); fall back to the default if not.
+  if (customSizeIssue(w, h)) return SIZES.find((s) => s.id === '30x40')!;
+  return { id: 'custom', label: `${cm(w)} × ${cm(h)} cm`, w, h };
+}
+
 export interface Layers {
   constellations: boolean;
   constellationNames: boolean;
@@ -200,7 +230,8 @@ export interface PosterConfig {
   magLimit: number;
   layers: Layers;
   // Print
-  sizeId: string;
+  sizeId: string; // a SIZES id, or 'custom'
+  customSize: { w: number; h: number }; // mm, used when sizeId is 'custom'
   profile: ProfileId;
 }
 
@@ -284,6 +315,7 @@ export const DEFAULT_CONFIG: PosterConfig = {
     glow: true,
   },
   sizeId: '30x40',
+  customSize: { w: 250, h: 350 },
   profile: 'screen',
 };
 

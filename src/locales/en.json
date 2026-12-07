@@ -283,6 +283,17 @@
       "black": "Black",
       "none": "None"
     },
-    "ruler": "Ruler: the printed area at real size, {{size}}"
+    "ruler": "Ruler: the printed area at real size, {{size}}",
+    "sizeCustom": "Custom size…",
+    "width": "Width",
+    "height": "Height",
+    "customHint": "Portrait only: width {{min}}–{{max}} cm, height {{lo}}–{{hi}} × the width. A non-standard size may need a made-to-measure frame.",
+    "customIssues": {
+      "tooSmall": "At least {{min}} cm wide, or the labels crowd together.",
+      "tooLarge": "At most {{max}} cm wide.",
+      "tooSquare": "Too square: make the height at least {{lo}} × the width, so the words fit under the chart.",
+      "tooTall": "Too tall: make the height at most {{hi}} × the width."
+    },
+    "customBlocked": "Fix the custom size above to download. The preview still shows the last valid size."
   }
 }

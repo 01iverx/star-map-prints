@@ -383,6 +383,37 @@ html:is(:lang(zh), :lang(ja), :lang(ko)) .hero h1 {
   transform: translateY(-50%);
 }
 
+.custom-size-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.custom-size-row label {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.custom-size-x,
+.custom-size-unit {
+  padding-bottom: 10px;
+  color: var(--muted);
+}
+
+.field-hint.error,
+.note.error {
+  color: #e8a598;
+}
+
+/* The preview still shows the last valid size while the typed one is out of range. */
+.stage-inner.stale .poster-button {
+  opacity: 0.35;
+  transition: opacity 0.2s;
+}
+
 .mat-switch {
   display: inline-flex;
   align-items: center;
