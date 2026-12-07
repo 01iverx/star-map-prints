@@ -251,6 +251,11 @@
     "signature": "Nom du créateur",
     "signaturePlaceholder": "Votre nom",
     "signatureHint": "Signé dans le coin inférieur droit : « Conçu par … ».",
-    "sealToggle": "Ajouter un sceau"
+    "sealToggle": "Ajouter un sceau",
+    "sealColor": "Couleur du sceau",
+    "sealColors": {
+      "theme": "Couleur de l’affiche",
+      "cinnabar": "Rouge cinabre"
+    }
   }
 }

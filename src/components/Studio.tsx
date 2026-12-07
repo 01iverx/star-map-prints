@@ -19,11 +19,13 @@ import {
   type FrameId,
   type RingId,
   type TextLayout,
+  type SealColor,
 } from '../poster/config';
 import { Poster, pageSizeMm } from '../poster/Poster';
 import { formatCoordinates, formatMoment } from '../poster/format';
 import { exportPoster, type ExportFormat } from '../export/exporter';
-import { LANGS, ensureLangFont, posterWords, type Lang, type UIT } from '../i18n';
+import { LANGS, ensureFont, ensureLangFont, posterWords, type Lang, type UIT } from '../i18n';
+import { sealFontSpec } from '../poster/Signature';
 import { PlaceSearch } from './PlaceSearch';
 import { Lightbox } from './Lightbox';
 
@@ -212,6 +214,11 @@ export function Studio({ t, lang }: { t: UIT; lang: Lang }) {
   const [busy, setBusy] = useState<ExportFormat | null>(null);
   const [message, setMessage] = useState('');
   const [zoom, setZoom] = useState(false);
+
+  // The signature and seal use a regular-script (楷书) face; load it when needed.
+  useEffect(() => {
+    if (config.showSignature) ensureFont(sealFontSpec(config.posterLang));
+  }, [config.showSignature, config.posterLang]);
   const current = matchDesign(config);
   const pickDesign = useCallback((parts: DesignParts) => setConfig((c) => ({ ...c, ...parts })), []);
   // Thumbnails only depend on the words and place, not on the design being edited.
@@ -295,6 +302,7 @@ export function Studio({ t, lang }: { t: UIT; lang: Lang }) {
         svg: svgRef.current,
         font: config.font,
         lang: config.posterLang,
+        extraFonts: config.showSignature ? [sealFontSpec(config.posterLang)] : [],
         format,
         widthMm: page.w,
         heightMm: page.h,
@@ -445,6 +453,17 @@ export function Studio({ t, lang }: { t: UIT; lang: Lang }) {
                     <input type="checkbox" checked={config.showSeal} onChange={(e) => set('showSeal', e.target.checked)} />
                     <span>{t('sealToggle')}</span>
                   </label>
+                  {config.showSeal && (
+                    <Field label={t('sealColor')} group>
+                      <div className="segmented">
+                        {(['theme', 'cinnabar'] as SealColor[]).map((v) => (
+                          <button key={v} type="button" className={config.sealColor === v ? 'on' : ''} onClick={() => set('sealColor', v)}>
+                            {t(`sealColors.${v}`)}
+                          </button>
+                        ))}
+                      </div>
+                    </Field>
+                  )}
                 </>
               )}
             </div>

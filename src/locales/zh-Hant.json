@@ -251,6 +251,11 @@
     "signature": "設計者",
     "signaturePlaceholder": "你的名字",
     "signatureHint": "在右下角落款「某某 設計」。",
-    "sealToggle": "加一枚印章"
+    "sealToggle": "加一枚印章",
+    "sealColor": "印章顏色",
+    "sealColors": {
+      "theme": "跟隨海報",
+      "cinnabar": "朱砂紅"
+    }
   }
 }

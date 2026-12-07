@@ -578,7 +578,7 @@ export const Poster = forwardRef<SVGSVGElement, PosterProps>(function Poster(
         </g>
       </g>
       )}
-      {config.showSignature && <Signature name={config.signature} seal={config.showSeal} L={L} rs={rs} lang={lang} serifCjk={cjkFamilies(lang)[0]} />}
+      {config.showSignature && <Signature name={config.signature} seal={config.showSeal} sealColor={config.sealColor} L={L} rs={rs} lang={lang} />}
       {profile.cropMarks && <CropMarks W={L.W} H={L.H} b={b} slug={slug} color="#000000" />}
     </svg>
   );

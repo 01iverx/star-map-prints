@@ -251,6 +251,11 @@
     "signature": "Nombre del diseñador",
     "signaturePlaceholder": "Tu nombre",
     "signatureHint": "Firmado en la esquina inferior derecha: «Diseñado por …».",
-    "sealToggle": "Añadir un sello"
+    "sealToggle": "Añadir un sello",
+    "sealColor": "Color del sello",
+    "sealColors": {
+      "theme": "Color de la lámina",
+      "cinnabar": "Rojo cinabrio"
+    }
   }
 }

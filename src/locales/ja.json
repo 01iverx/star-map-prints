@@ -251,6 +251,11 @@
     "signature": "デザイナー名",
     "signaturePlaceholder": "お名前",
     "signatureHint": "右下に「〇〇 デザイン」と記します。",
-    "sealToggle": "落款印を添える"
+    "sealToggle": "落款印を添える",
+    "sealColor": "印の色",
+    "sealColors": {
+      "theme": "ポスターに合わせる",
+      "cinnabar": "朱色"
+    }
   }
 }

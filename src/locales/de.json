@@ -251,6 +251,11 @@
     "signature": "Name des Gestalters",
     "signaturePlaceholder": "Dein Name",
     "signatureHint": "Unten rechts signiert: „Gestaltet von …“.",
-    "sealToggle": "Siegel hinzufügen"
+    "sealToggle": "Siegel hinzufügen",
+    "sealColor": "Siegelfarbe",
+    "sealColors": {
+      "theme": "Posterfarbe",
+      "cinnabar": "Zinnoberrot"
+    }
   }
 }

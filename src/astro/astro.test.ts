@@ -7,6 +7,7 @@ import { Rotation_EQD_HOR } from 'astronomy-engine';
 import { moonLitPath } from '../poster/moon';
 import { liftBlack } from '../poster/config';
 import { formatCoordinates, formatMoment } from '../poster/format';
+import { monogram, sealText } from '../poster/Signature';
 
 describe('time zones', () => {
   it('converts the Shenzhen sample to UTC', () => {
@@ -86,6 +87,23 @@ describe('sky computation', () => {
     expect(moonPhaseName(90)).toBe('firstQuarter');
     expect(moonPhaseName(180)).toBe('full');
     expect(moonPhaseName(350)).toBe('new');
+  });
+});
+
+describe('seal and monogram', () => {
+  it('pads names to four seal characters the traditional way', () => {
+    expect(sealText('段云逸')).toEqual(['段', '云', '逸', '印']);
+    expect(sealText('张三')).toEqual(['张', '三', '之', '印']);
+    expect(sealText('李')).toEqual(['李', '印']);
+    expect(sealText('欧阳修文')).toEqual(['欧', '阳', '修', '文']);
+    expect(sealText('홍길동')).toEqual(['홍', '길', '동', '인']);
+    expect(sealText('さくら')).toEqual(['さ', 'く', 'ら']);
+  });
+
+  it('uses first and last initials for Latin names', () => {
+    expect(monogram('Chen Kun')).toBe('CK');
+    expect(monogram('Ada')).toBe('A');
+    expect(monogram('jean luc picard')).toBe('JP');
   });
 });
 

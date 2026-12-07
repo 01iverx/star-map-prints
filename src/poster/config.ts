@@ -3,6 +3,7 @@
 export type RingId = 'plain' | 'compass' | 'heritage' | 'clock' | 'orbit';
 export type FrameId = 'none' | 'hairline' | 'bold' | 'double' | 'deco';
 export type TextLayout = 'centered' | 'editorial';
+export type SealColor = 'theme' | 'cinnabar';
 export type ThemeId = 'midnight' | 'noir' | 'navy' | 'emerald' | 'dusk' | 'bordeaux' | 'champagne' | 'ivory';
 export type FontId = 'serif' | 'sans';
 import { LANGS, defaultWords, type Lang } from '../i18n';
@@ -177,6 +178,8 @@ export interface PosterConfig {
   signature: string;
   /** Add a small seal beside the signature. */
   showSeal: boolean;
+  /** Seal colour: the poster's accent (default) or traditional cinnabar red. */
+  sealColor: SealColor;
   legend: boolean;
   theme: ThemeId;
   font: FontId;
@@ -249,6 +252,7 @@ export const DEFAULT_CONFIG: PosterConfig = {
   showSignature: false,
   signature: '',
   showSeal: false,
+  sealColor: 'theme',
   magLimit: 5.8,
   layers: {
     constellations: true,

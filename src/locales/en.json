@@ -251,6 +251,11 @@
     "signature": "Designer's name",
     "signaturePlaceholder": "Your name",
     "signatureHint": "Signed in the lower-right corner as “Designed by …”.",
-    "sealToggle": "Add a seal"
+    "sealToggle": "Add a seal",
+    "sealColor": "Seal colour",
+    "sealColors": {
+      "theme": "Poster accent",
+      "cinnabar": "Cinnabar red"
+    }
   }
 }

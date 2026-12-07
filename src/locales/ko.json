@@ -251,6 +251,11 @@
     "signature": "디자이너 이름",
     "signaturePlaceholder": "이름",
     "signatureHint": "오른쪽 아래에 \"○○ 디자인\"으로 서명합니다.",
-    "sealToggle": "인장 추가"
+    "sealToggle": "인장 추가",
+    "sealColor": "인장 색",
+    "sealColors": {
+      "theme": "포스터 색상",
+      "cinnabar": "주홍색"
+    }
   }
 }

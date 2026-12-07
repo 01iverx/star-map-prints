@@ -74,6 +74,18 @@ const CJK_FAMILIES = {
 export const cjkOf = (lang: Lang) => langInfo(lang).cjk ?? 'SC';
 export const cjkFamilies = (lang: Lang) => CJK_FAMILIES[cjkOf(lang)];
 
+/** Loads one Google Fonts family (`spec` like "Ma+Shan+Zheng") once. */
+export function ensureFont(spec: string) {
+  if (typeof document === 'undefined') return;
+  const id = `font-${spec.split(':')[0]}`;
+  if (document.getElementById(id)) return;
+  const link = document.createElement('link');
+  link.id = id;
+  link.rel = 'stylesheet';
+  link.href = `https://fonts.googleapis.com/css2?family=${spec}&display=swap`;
+  document.head.appendChild(link);
+}
+
 /** Loads the language's CJK web fonts on first use (Simplified Chinese ships in index.html). */
 export function ensureLangFont(lang: Lang) {
   const cjk = langInfo(lang).cjk;
