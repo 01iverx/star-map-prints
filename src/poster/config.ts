@@ -1,0 +1,233 @@
+// Poster configuration, colour system and output profiles.
+
+export type StyleId = 'classic' | 'atlas' | 'heritage';
+export type ThemeId = 'midnight' | 'noir' | 'navy' | 'emerald' | 'ivory';
+export type FontId = 'serif' | 'sans';
+export type PosterLang = 'en' | 'zh';
+export type ProfileId = 'screen' | 'photo' | 'press' | 'home';
+
+export interface Palette {
+  paper: string; // background
+  ink: string; // stars, text
+  line: string; // grid, constellation lines
+  accent: string; // frame, rings, title
+  milky: string; // Milky Way tint
+}
+
+export interface Theme {
+  id: ThemeId;
+  dark: boolean;
+  /** Screen/photo/press palette. */
+  base: Palette;
+  /** Ink-saving light palette for home printers (white paper, dark ink). */
+  paperPrint: Palette;
+}
+
+export const THEMES: Theme[] = [
+  {
+    id: 'midnight',
+    dark: true,
+    base: { paper: '#0e121a', ink: '#f5f2ea', line: '#c6ccd8', accent: '#f5f2ea', milky: '#dfe5f2' },
+    paperPrint: { paper: '#ffffff', ink: '#111723', line: '#5a6375', accent: '#111723', milky: '#7b8597' },
+  },
+  {
+    id: 'noir',
+    dark: true,
+    base: { paper: '#0b0b0d', ink: '#f1e8d3', line: '#b9a87d', accent: '#d5bd86', milky: '#e8d9b4' },
+    paperPrint: { paper: '#ffffff', ink: '#17150f', line: '#7a6a45', accent: '#8a6c33', milky: '#9c8a62' },
+  },
+  {
+    id: 'navy',
+    dark: true,
+    base: { paper: '#0f1b2e', ink: '#f2ede1', line: '#aeb9cb', accent: '#e3d09f', milky: '#dbe3f0' },
+    paperPrint: { paper: '#ffffff', ink: '#0f1b2e', line: '#56657c', accent: '#7d6634', milky: '#7c8aa0' },
+  },
+  {
+    id: 'emerald',
+    dark: true,
+    base: { paper: '#0d1c18', ink: '#efe9da', line: '#a9bcb3', accent: '#cdb57e', milky: '#d7e6df' },
+    paperPrint: { paper: '#ffffff', ink: '#0d1c18', line: '#536b62', accent: '#7f6a3a', milky: '#7d948b' },
+  },
+  {
+    id: 'ivory',
+    dark: false,
+    base: { paper: '#f3eee4', ink: '#1b2130', line: '#5d6678', accent: '#8b6d3a', milky: '#7d8698' },
+    paperPrint: { paper: '#ffffff', ink: '#1b2130', line: '#5d6678', accent: '#8b6d3a', milky: '#7d8698' },
+  },
+];
+
+export const themeById = (id: ThemeId) => THEMES.find((t) => t.id === id) ?? THEMES[0];
+
+/**
+ * Output profiles adapt the same design to how it will be reproduced.
+ * Thin, faint artwork that looks fine on a backlit screen disappears in ink,
+ * and large dark areas behave differently on photo paper, offset press and
+ * office printers, so each profile sets physical minimums and palette rules.
+ */
+export interface OutputProfile {
+  id: ProfileId;
+  /** Minimum line width in millimetres on the printed sheet. */
+  minStrokeMm: number;
+  /** Minimum star dot diameter in millimetres. */
+  minDotMm: number;
+  /** Lowest opacity used for fine artwork (grid, faint lines). */
+  opacityFloor: number;
+  /** Darkest allowed background, 0..255 per channel (avoid crushed blacks). */
+  blackLift: number;
+  /** Use the light ink-saving palette. */
+  lightPaper: boolean;
+  /** Bleed added around the trim size, in millimetres. */
+  bleedMm: number;
+  cropMarks: boolean;
+  dpi: number;
+}
+
+export const PROFILES: Record<ProfileId, OutputProfile> = {
+  // Phones, monitors, social sharing.
+  screen: { id: 'screen', minStrokeMm: 0, minDotMm: 0, opacityFloor: 0, blackLift: 0, lightPaper: false, bleedMm: 0, cropMarks: false, dpi: 150 },
+  // Photo lab (silver halide / inkjet photo paper): keeps shadows from plugging.
+  photo: { id: 'photo', minStrokeMm: 0.12, minDotMm: 0.18, opacityFloor: 0.3, blackLift: 10, lightPaper: false, bleedMm: 0, cropMarks: false, dpi: 300 },
+  // Print shop (offset / large-format): bleed, crop marks, halftone-safe minimums.
+  press: { id: 'press', minStrokeMm: 0.1, minDotMm: 0.2, opacityFloor: 0.4, blackLift: 6, lightPaper: false, bleedMm: 3, cropMarks: true, dpi: 300 },
+  // Office / home printer: white paper, dark ink, no full-page ink flood.
+  home: { id: 'home', minStrokeMm: 0.15, minDotMm: 0.22, opacityFloor: 0.45, blackLift: 0, lightPaper: true, bleedMm: 0, cropMarks: false, dpi: 300 },
+};
+
+export interface PrintSize {
+  id: string;
+  label: string;
+  w: number; // mm, portrait
+  h: number;
+}
+
+export const SIZES: PrintSize[] = [
+  { id: '30x40', label: '30 × 40 cm', w: 300, h: 400 },
+  { id: '45x60', label: '45 × 60 cm', w: 450, h: 600 },
+  { id: '50x70', label: '50 × 70 cm', w: 500, h: 700 },
+  { id: 'a4', label: 'A4 · 21 × 29.7 cm', w: 210, h: 297 },
+  { id: 'a3', label: 'A3 · 29.7 × 42 cm', w: 297, h: 420 },
+  { id: 'a2', label: 'A2 · 42 × 59.4 cm', w: 420, h: 594 },
+  { id: '8x10', label: '8 × 10 in', w: 203.2, h: 254 },
+  { id: '12x16', label: '12 × 16 in', w: 304.8, h: 406.4 },
+  { id: '18x24', label: '18 × 24 in', w: 457.2, h: 609.6 },
+];
+
+export const sizeById = (id: string) => SIZES.find((s) => s.id === id) ?? SIZES[0];
+
+export interface Layers {
+  constellations: boolean;
+  constellationNames: boolean;
+  grid: boolean;
+  milkyWay: boolean;
+  ecliptic: boolean;
+  bodies: boolean; // Sun, Moon, planets
+  bodyLabels: boolean;
+  trueColor: boolean; // tint stars by B-V colour index
+  glow: boolean;
+}
+
+export interface PosterConfig {
+  // Moment & place
+  date: string; // YYYY-MM-DD, local civil date at the birthplace
+  time: string; // HH:mm
+  timeZone: string; // IANA
+  latitude: number;
+  longitude: number;
+  placeLabel: string;
+  // Words
+  title: string;
+  subtitle: string;
+  locationLine: string; // '' = auto
+  dateLine: string; // '' = auto
+  showCoordinates: boolean;
+  posterLang: PosterLang;
+  // Design
+  style: StyleId;
+  theme: ThemeId;
+  font: FontId;
+  magLimit: number;
+  layers: Layers;
+  // Print
+  sizeId: string;
+  profile: ProfileId;
+}
+
+export const DEFAULT_CONFIG: PosterConfig = {
+  date: '2026-10-24',
+  time: '18:06',
+  timeZone: 'Asia/Shanghai',
+  latitude: 22.5431,
+  longitude: 114.0579,
+  placeLabel: 'Shenzhen, Guangdong, China',
+  title: 'A Moment in the Universe',
+  subtitle: '你的故事，从这一刻开始',
+  locationLine: '',
+  dateLine: '',
+  showCoordinates: true,
+  posterLang: 'en',
+  style: 'atlas',
+  theme: 'midnight',
+  font: 'serif',
+  magLimit: 5.8,
+  layers: {
+    constellations: true,
+    constellationNames: false,
+    grid: true,
+    milkyWay: true,
+    ecliptic: true,
+    bodies: true,
+    bodyLabels: false,
+    trueColor: false,
+    glow: true,
+  },
+  sizeId: '30x40',
+  profile: 'screen',
+};
+
+// --- colour utilities --------------------------------------------------------
+
+const hex = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+const toHex = (rgb: number[]) =>
+  '#' + rgb.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+
+/** Raises every channel to at least `floor`, preserving hue as far as possible. */
+export function liftBlack(color: string, floor: number): string {
+  if (floor <= 0) return color;
+  const rgb = hex(color);
+  const min = Math.min(...rgb);
+  if (min >= floor) return color;
+  const k = (255 - floor) / 255;
+  return toHex(rgb.map((v) => floor + v * k));
+}
+
+export interface ResolvedStyle {
+  palette: Palette;
+  dark: boolean;
+  profile: OutputProfile;
+  /** Converts a millimetre minimum into poster units (poster width = 1000 units). */
+  unitsPerMm: number;
+  stroke: (w: number) => number;
+  opacity: (o: number) => number;
+  dot: (r: number) => number;
+  /** Font size with a 6 pt physical floor, so fine labels stay legible on small sheets. */
+  type: (size: number) => number;
+}
+
+const MIN_TYPE_PT = 6;
+
+export function resolveStyle(theme: Theme, profile: OutputProfile, widthMm: number): ResolvedStyle {
+  const unitsPerMm = 1000 / widthMm;
+  const light = profile.lightPaper;
+  const p = light ? theme.paperPrint : theme.base;
+  const palette = { ...p, paper: liftBlack(p.paper, profile.blackLift) };
+  return {
+    palette,
+    dark: light ? false : theme.dark,
+    profile,
+    unitsPerMm,
+    stroke: (w) => Math.max(w, profile.minStrokeMm * unitsPerMm),
+    opacity: (o) => Math.max(o, profile.opacityFloor),
+    dot: (r) => Math.max(r, (profile.minDotMm / 2) * unitsPerMm),
+    type: (size) => Math.max(size, MIN_TYPE_PT * (25.4 / 72) * unitsPerMm),
+  };
+}
