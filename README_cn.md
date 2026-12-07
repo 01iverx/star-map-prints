@@ -1,5 +1,7 @@
 # Star Map Prints
 
+<p align="center"><em>✦ 献给云逸 ✦</em></p>
+
 [English](README.md) | 中文
 
 为任意地点、任意时刻，生成一张真实星空的艺术海报。

@@ -1,5 +1,7 @@
 # Star Map Prints
 
+<p align="center"><em>✦ Made for 云逸 ✦</em></p>
+
 English | [中文](README_cn.md)
 
 Design a fine-art poster of the real night sky above any place, at any moment.
