@@ -22,10 +22,30 @@ function trailingSlash(): Plugin {
   };
 }
 
+/**
+ * Page-view analytics (GoatCounter, dashboard: https://01iverx.goatcounter.com), added to
+ * production builds only so local dev is never counted. count.js is served from this site
+ * (public/js/goatcounter.js, from arp242/goatcounter, ISC licence) because the official CDN
+ * gc.zgo.at is unreachable from mainland China. Same setup as 01iverx.github.io.
+ */
+function analytics(): Plugin {
+  return {
+    name: 'goatcounter',
+    apply: 'build',
+    transformIndexHtml: () => [
+      {
+        tag: 'script',
+        attrs: { 'data-goatcounter': 'https://01iverx.goatcounter.com/count', async: true, src: `${BASE}js/goatcounter.js` },
+        injectTo: 'head',
+      },
+    ],
+  };
+}
+
 // Served from https://01iverx.github.io/star-map-prints/ on GitHub Pages.
 export default defineConfig({
   base: BASE,
-  plugins: [trailingSlash(), react()],
+  plugins: [trailingSlash(), react(), analytics()],
   server: { host: '127.0.0.1' },
   preview: { host: '127.0.0.1' },
 });
