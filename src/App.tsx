@@ -83,7 +83,9 @@ export function App() {
         </nav>
       </header>
 
-      <main id="top">
+      {/* No id="top" here: with no such element, "#top" scrolls to the very top (HTML spec),
+          instead of to <main>, which sits below the sticky header. */}
+      <main>
         <section className="hero">
           <p className="kicker">{t('heroKicker')}</p>
           <h1>{t('heroTitle')}</h1>
