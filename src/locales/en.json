@@ -274,6 +274,15 @@
       "seal": "Seal script:",
       "art": "Constellation art:"
     },
-    "signBelow": "{{sign}} was below the horizon at this moment, so it is not drawn. Your sun sign sits near the Sun, so at night it has often set with it."
+    "signBelow": "{{sign}} was below the horizon at this moment, so it is not drawn. Your sun sign sits near the Sun, so at night it has often set with it.",
+    "mat": "Mount",
+    "mats": {
+      "white": "White",
+      "cream": "Ivory",
+      "grey": "Grey",
+      "black": "Black",
+      "none": "None"
+    },
+    "ruler": "Ruler: the printed area at real size, {{size}}"
   }
 }

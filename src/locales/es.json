@@ -274,6 +274,15 @@
       "seal": "Escritura sigilar:",
       "art": "Ilustraciones:"
     },
-    "signBelow": "{{sign}} estaba bajo el horizonte en ese momento, así que no se dibuja. Tu signo está cerca del Sol: de noche suele haberse puesto con él."
+    "signBelow": "{{sign}} estaba bajo el horizonte en ese momento, así que no se dibuja. Tu signo está cerca del Sol: de noche suele haberse puesto con él.",
+    "mat": "Paspartú",
+    "mats": {
+      "white": "Blanco",
+      "cream": "Marfil",
+      "grey": "Gris",
+      "black": "Negro",
+      "none": "Ninguno"
+    },
+    "ruler": "Regla: zona impresa a tamaño real, {{size}}"
   }
 }

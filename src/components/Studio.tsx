@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
+import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import tzlookup from '@photostructure/tz-lookup';
 import { computeSky, moonPhaseName, type Sky } from '../astro/sky';
 import { formatUtcOffset, isValidTimeZone, timeZoneOffsetMinutes, zonedTimeToUtc } from '../astro/time';
@@ -7,6 +7,7 @@ import {
   withPosterLang,
   PROFILES,
   SIZES,
+  sizeById,
   THEMES,
   themeById,
   type Layers,
@@ -33,6 +34,43 @@ import { PlaceSearch } from './PlaceSearch';
 import { Lightbox } from './Lightbox';
 
 type Tab = 'moment' | 'words' | 'design' | 'print';
+
+/** Preview-only mount colour around the poster (never printed). */
+const MATS = { white: '#ffffff', cream: '#f4f1ea', grey: '#c8c8c4', black: '#101114', none: '' } as const;
+type MatId = keyof typeof MATS;
+const MAT_KEY = 'smp.mat';
+
+/**
+ * Rulers along the bottom and left of the printed (trim) area, in cm or inches.
+ * Positions are percentages of the poster box, so they track the responsive preview.
+ */
+function Rulers({ page, unit }: { page: ReturnType<typeof pageSizeMm>; unit: 'cm' | 'in' }) {
+  const mm = unit === 'in' ? 25.4 : 10;
+  const off = page.bleed + page.slug;
+  const axis = (len: number, total: number) => {
+    const n = Math.floor(len / mm + 1e-6);
+    const step = unit === 'in' ? (n <= 10 ? 1 : 2) : n <= 25 ? 5 : 10;
+    return Array.from({ length: n + 1 }, (_, i) => ({ i, at: ((off + i * mm) / total) * 100, major: i % step === 0 }));
+  };
+  const pct = (v: number) => `${v.toFixed(3)}%`;
+  return (
+    <span className="rulers" aria-hidden="true">
+      <span className="ruler ruler-x" style={{ left: pct((off / page.w) * 100), right: pct((off / page.w) * 100) }} />
+      {axis(page.trim.w, page.w).map(({ i, at, major }) => (
+        <span key={`x${i}`} className={major ? 'tick tick-x major' : 'tick tick-x'} style={{ left: pct(at) }}>
+          {major && <span className="tick-label">{i === 0 ? `0 ${unit}` : i}</span>}
+        </span>
+      ))}
+      <span className="ruler ruler-y" style={{ top: pct((off / page.h) * 100), bottom: pct((off / page.h) * 100) }} />
+      {axis(page.trim.h, page.h).map(({ i, at, major }) => (
+        // The vertical ruler counts up from the bottom edge, like the horizontal one from the left.
+        <span key={`y${i}`} className={major ? 'tick tick-y major' : 'tick tick-y'} style={{ top: pct(100 - at) }}>
+          {major && i > 0 && <span className="tick-label">{i}</span>}
+        </span>
+      ))}
+    </span>
+  );
+}
 
 const FORMATS: Record<ProfileId, ExportFormat[]> = {
   screen: ['png', 'svg'],
@@ -217,6 +255,22 @@ export function Studio({ t, lang }: { t: UIT; lang: Lang }) {
   const [busy, setBusy] = useState<ExportFormat | null>(null);
   const [message, setMessage] = useState('');
   const [zoom, setZoom] = useState(false);
+  const [mat, setMatState] = useState<MatId>(() => {
+    try {
+      const v = localStorage.getItem(MAT_KEY);
+      return v && v in MATS ? (v as MatId) : 'cream';
+    } catch {
+      return 'cream';
+    }
+  });
+  const setMat = (m: MatId) => {
+    setMatState(m);
+    try {
+      localStorage.setItem(MAT_KEY, m);
+    } catch {
+      /* private mode: keep it for this visit only */
+    }
+  };
 
   // Seal script outlines, fetched (once, ~21 MB) only when a CJK seal in 篆书 is shown.
   const [seal, setSeal] = useState<{ key: string; paths: string[] | null; state: 'idle' | 'loading' | 'ready' | 'missing' | 'error' }>({ key: '', paths: null, state: 'idle' });
@@ -368,8 +422,17 @@ export function Studio({ t, lang }: { t: UIT; lang: Lang }) {
       <div className="stage">
         <div className="stage-inner">
           {sky ? (
-            <button type="button" className="poster-button" onClick={() => setZoom(true)} aria-label={t('zoom')}>
-              <Poster ref={svgRef} config={config} sky={sky} className="poster" uid="live" sealPaths={sealPathsNow} art={art} />
+            <button
+              type="button"
+              className={mat === 'none' ? 'poster-button no-mat' : 'poster-button'}
+              style={mat === 'none' ? undefined : ({ '--mat': MATS[mat] } as CSSProperties)}
+              onClick={() => setZoom(true)}
+              aria-label={`${t('zoom')} · ${t('ruler', { size: sizeById(config.sizeId).label })}`}
+            >
+              <span className="poster-box">
+                <Poster ref={svgRef} config={config} sky={sky} className="poster" uid="live" sealPaths={sealPathsNow} art={art} />
+                <Rulers page={pageSizeMm(config)} unit={sizeById(config.sizeId).unit ?? 'cm'} />
+              </span>
               <span className="zoom-hint" aria-hidden="true">
                 <svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.3" /><path d="M12.5 12.5L17 17M6 8.5h5M8.5 6v5" stroke="currentColor" strokeWidth="1.3" /></svg>
                 {t('zoom')}
@@ -390,6 +453,22 @@ export function Studio({ t, lang }: { t: UIT; lang: Lang }) {
             <Poster config={config} sky={sky} className="poster-zoom" uid="zoom" sealPaths={sealPathsNow} art={art} />
           </Lightbox>
         )}
+        <div className="mat-switch" role="radiogroup" aria-label={t('mat')}>
+          <span className="mat-label">{t('mat')}</span>
+          {(Object.keys(MATS) as MatId[]).map((m) => (
+            <button
+              key={m}
+              type="button"
+              role="radio"
+              aria-checked={mat === m}
+              title={t(`mats.${m}`)}
+              aria-label={t(`mats.${m}`)}
+              className={mat === m ? `mat-swatch mat-${m} on` : `mat-swatch mat-${m}`}
+              style={m === 'none' ? undefined : { background: MATS[m] }}
+              onClick={() => setMat(m)}
+            />
+          ))}
+        </div>
         <div className="profile-switch" role="radiogroup" aria-label={t('output')}>
           {(Object.keys(PROFILES) as ProfileId[]).map((p) => (
             <button key={p} type="button" role="radio" aria-checked={config.profile === p} className={config.profile === p ? 'on' : ''} disabled={!!busy} onClick={() => set('profile', p)}>

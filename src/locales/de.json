@@ -274,6 +274,15 @@
       "seal": "Siegelschrift:",
       "art": "Sternbildfiguren:"
     },
-    "signBelow": "{{sign}} stand in diesem Moment unter dem Horizont und wird daher nicht gezeichnet. Dein Sternzeichen steht nahe der Sonne und ist nachts oft mit ihr untergegangen."
+    "signBelow": "{{sign}} stand in diesem Moment unter dem Horizont und wird daher nicht gezeichnet. Dein Sternzeichen steht nahe der Sonne und ist nachts oft mit ihr untergegangen.",
+    "mat": "Passepartout",
+    "mats": {
+      "white": "Weiß",
+      "cream": "Elfenbein",
+      "grey": "Grau",
+      "black": "Schwarz",
+      "none": "Keins"
+    },
+    "ruler": "Lineal: Druckbereich in echter Größe, {{size}}"
   }
 }
