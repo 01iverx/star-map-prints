@@ -1,0 +1,250 @@
+{
+  "words": {
+    "title": "宇宙中的這一刻",
+    "subtitle": "你的故事，從這一刻開始",
+    "place": "深圳, 廣東, 中國"
+  },
+  "poster": {
+    "north": "北",
+    "east": "東",
+    "south": "南",
+    "west": "西",
+    "stars": "恆星",
+    "brightest": "最亮",
+    "faintest": "最暗",
+    "constellations": "星座",
+    "ecliptic": "黃道",
+    "moonPhase": "月相",
+    "starSign": "太陽星座",
+    "phase": {
+      "new": "新月",
+      "waxingCrescent": "蛾眉月",
+      "firstQuarter": "上弦月",
+      "waxingGibbous": "盈凸月",
+      "full": "滿月",
+      "waningGibbous": "虧凸月",
+      "lastQuarter": "下弦月",
+      "waningCrescent": "殘月"
+    },
+    "bodies": {
+      "Sun": "太陽",
+      "Moon": "月球",
+      "Mercury": "水星",
+      "Venus": "金星",
+      "Mars": "火星",
+      "Jupiter": "木星",
+      "Saturn": "土星"
+    },
+    "zodiac": {
+      "Ari": "牡羊座",
+      "Tau": "金牛座",
+      "Gem": "雙子座",
+      "Cnc": "巨蟹座",
+      "Leo": "獅子座",
+      "Vir": "處女座",
+      "Lib": "天秤座",
+      "Sco": "天蠍座",
+      "Sgr": "射手座",
+      "Cap": "摩羯座",
+      "Aqr": "水瓶座",
+      "Psc": "雙魚座"
+    },
+    "winds": [
+      "北",
+      "北東北",
+      "東北",
+      "東東北",
+      "東",
+      "東東南",
+      "東南",
+      "南東南",
+      "南",
+      "南西南",
+      "西南",
+      "西西南",
+      "西",
+      "西西北",
+      "西北",
+      "北西北"
+    ],
+    "hemi": {
+      "n": "北緯",
+      "s": "南緯",
+      "e": "東經",
+      "w": "西經",
+      "prefix": true
+    },
+    "sunrise": "日出",
+    "sunset": "日落"
+  },
+  "ui": {
+    "brand": "Star Map Prints",
+    "navCreate": "開始訂製",
+    "navHow": "原理",
+    "language": "語言",
+    "heroKicker": "真實天文計算 · 藝術級印刷",
+    "heroTitle": "那一刻的星空，分毫不差。",
+    "heroLead": "選一個時刻、一個地點。我們算出那片地平線上的每一顆星、月亮和行星，再把它們排成一張值得珍藏的海報。",
+    "heroCta": "訂製你的星圖",
+    "browseDesigns": "瀏覽設計款式",
+    "tabMoment": "時刻",
+    "tabWords": "文字",
+    "tabDesign": "設計",
+    "tabPrint": "列印",
+    "date": "日期",
+    "time": "當地時間",
+    "place": "地點",
+    "placeHint": "搜尋城市、鄉鎮或地址",
+    "searching": "搜尋中…",
+    "noResults": "找不到地點",
+    "searchUnavailable": "地點搜尋暫時無法連線，請在下方直接輸入經緯度。",
+    "latitude": "緯度",
+    "longitude": "經度",
+    "timeZone": "時區",
+    "utcIs": "世界時",
+    "adjustCoords": "經緯度與時區",
+    "skyFacts": "那片天空",
+    "starsDrawn": "顆星在地平線以上",
+    "sunAlt": "太陽高度",
+    "moon": "月亮",
+    "planetsUp": "可見行星",
+    "none": "無",
+    "listSep": "、",
+    "viewNote": "當地天空視圖：以天頂為中心的整個可見天穹，相當於躺下仰望、頭朝北方。",
+    "twilight": {
+      "day": "白天：太陽在地平線上，星星都在頭頂，只是被日光遮住。",
+      "civil": "民用曙暮光：肉眼只能看到最亮的星和行星。",
+      "nautical": "航海曙暮光：亮星正陸續出現。",
+      "astronomical": "天文曙暮光：天色幾乎全黑。",
+      "night": "完全入夜：天空已全黑。"
+    },
+    "title": "標題",
+    "subtitle": "寄語",
+    "locationLine": "地點行",
+    "dateLine": "日期行",
+    "auto": "留空則自動產生",
+    "placeLineHint": "留空則使用搜尋到的地名。搜尋結果依海報語言顯示。",
+    "showCoords": "印上經緯度",
+    "posterLang": "海報語言",
+    "designs": "設計款式",
+    "designsHint": "先選一款，再依喜好調整",
+    "designNames": {
+      "twilight": "暮光",
+      "orrery": "星儀",
+      "aurora": "極光",
+      "solstice": "至日",
+      "atlas": "星圖集",
+      "classic": "經典",
+      "heritage": "典藏",
+      "noir": "黑金",
+      "observatory": "天文台",
+      "ivory": "畫廊",
+      "minimal": "極簡",
+      "modern": "現代"
+    },
+    "customize": "自訂設計",
+    "customBadge": "專屬設計",
+    "customizeHint": "星圖外環、邊框、圖例、配色和字體可以任意組合，變更會即時顯示在預覽中。",
+    "ring": "星圖外環",
+    "rings": {
+      "plain": "素圈",
+      "compass": "方位刻度",
+      "heritage": "多重刻度",
+      "clock": "晝夜錶盤",
+      "orbit": "行星軌環"
+    },
+    "frame": "邊框",
+    "frames": {
+      "none": "無",
+      "hairline": "細線",
+      "bold": "粗線",
+      "double": "雙線",
+      "deco": "裝飾藝術"
+    },
+    "legend": "圖例",
+    "legendHint": "在上方兩角顯示星等、月相和太陽星座",
+    "on": "顯示",
+    "off": "隱藏",
+    "palette": "配色",
+    "themes": {
+      "midnight": "午夜",
+      "noir": "黑金",
+      "navy": "海軍藍",
+      "emerald": "墨綠",
+      "dusk": "暮色",
+      "ivory": "象牙白"
+    },
+    "typeface": "字體",
+    "fonts": {
+      "serif": "襯線 · Cormorant",
+      "sans": "無襯線 · Jost"
+    },
+    "layers": "圖層",
+    "layerNames": {
+      "constellations": "星座連線",
+      "constellationNames": "星座名稱",
+      "grid": "座標網格",
+      "milkyWay": "銀河",
+      "ecliptic": "黃道",
+      "bodies": "月亮與行星",
+      "bodyLabels": "行星名稱",
+      "trueColor": "恆星真實顏色",
+      "glow": "亮星光暈"
+    },
+    "depth": "星等深度",
+    "depthHint": "畫到多暗的星。6 等是暗夜裡肉眼的極限。",
+    "size": "列印尺寸",
+    "output": "用途",
+    "profiles": {
+      "screen": "螢幕",
+      "photo": "相片沖印",
+      "press": "印刷廠",
+      "home": "家用印表機"
+    },
+    "profileNotes": {
+      "screen": "手機、螢幕和分享。顏色原樣，檔案小。",
+      "photo": "沖印店和相紙。300 dpi，略提暗部避免死黑，細線加粗以免印不出來。",
+      "press": "專業印刷。附 3 mm 出血和裁切線的 PDF，300 dpi，線寬和透明度符合網點印刷。",
+      "home": "辦公室和家用印表機。改成白紙深色墨水，列印清晰，不會整頁鋪滿墨。"
+    },
+    "previewing": "預覽即為該用途的效果。",
+    "download": "下載",
+    "formats": {
+      "png": "PNG 圖片",
+      "jpg": "JPEG 圖片",
+      "pdf": "列印 PDF",
+      "svg": "SVG 向量"
+    },
+    "working": "產生中…",
+    "exportNote": "顏色為 sRGB。印刷廠會轉換成自己的 CMYK；大尺寸建議先打樣。",
+    "zoom": "查看大圖",
+    "close": "關閉",
+    "zoomHint": "滾輪或 + / − 縮放 · 拖曳移動 · Esc 關閉",
+    "howTitle": "原理",
+    "how": [
+      [
+        "真實位置",
+        "5000 多顆星表恆星，依你的日期做歲差修正；太陽、月亮和行星來自 Astronomy Engine 星曆。"
+      ],
+      [
+        "你的文字",
+        "名字、寄語和地點，可選經典襯線或現代無襯線，支援八種語言。"
+      ],
+      [
+        "直接列印",
+        "針對螢幕、沖印、印刷廠和家用印表機分別最佳化，從 A4 到 50 × 70 cm。"
+      ]
+    ],
+    "madeBy": "設計與開發",
+    "sourceCode": "原始碼",
+    "footer": "星表：HYG 資料庫（經 d3-celestial）。星曆：Astronomy Engine。地點：GeoNames（經 Open-Meteo）與 OpenStreetMap Nominatim。",
+    "error": "發生錯誤",
+    "textLayout": "文字排版",
+    "textLayouts": {
+      "centered": "置中",
+      "editorial": "雜誌"
+    },
+    "ownBadge": "原創",
+    "ownHint": "本站原創：晝夜錶盤、標出每顆行星方位的軌環、裝飾藝術邊角和雜誌式排版。"
+  }
+}

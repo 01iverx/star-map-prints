@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { PlaceSearchUnavailable, searchPlaces, type Place } from '../services/geocode';
-import type { UIText } from '../i18n';
+import type { UIT } from '../i18n';
 
 interface Props {
   value: string;
   lang: string;
-  t: UIText;
+  t: UIT;
   onPick: (place: Place) => void;
 }
 
@@ -37,7 +37,7 @@ export function PlaceSearch({ value, lang, t, onPick }: Props) {
         setOpen(true);
       } catch (e) {
         if ((e as Error).name === 'AbortError') return;
-        setError(e instanceof PlaceSearchUnavailable ? t.searchUnavailable : `${t.error}: ${(e as Error).message}`);
+        setError(e instanceof PlaceSearchUnavailable ? t('searchUnavailable') : `${t('error')}: ${(e as Error).message}`);
       } finally {
         setBusy(false);
       }
@@ -53,9 +53,9 @@ export function PlaceSearch({ value, lang, t, onPick }: Props) {
       <input
         type="search"
         value={query}
-        placeholder={t.placeHint}
+        placeholder={t('placeHint')}
         autoComplete="off"
-        aria-label={t.place}
+        aria-label={t('place')}
         onChange={(e) => {
           typed.current = true;
           setQuery(e.target.value);
@@ -69,11 +69,11 @@ export function PlaceSearch({ value, lang, t, onPick }: Props) {
           }, 150);
         }}
       />
-      {busy && <span className="place-status">{t.searching}</span>}
+      {busy && <span className="place-status">{t('searching')}</span>}
       {error && <p className="field-error">{error}</p>}
       {open && results && (
-        <ul className="place-results" aria-label={t.place}>
-          {results.length === 0 && <li className="muted">{t.noResults}</li>}
+        <ul className="place-results" aria-label={t('place')}>
+          {results.length === 0 && <li className="muted">{t('noResults')}</li>}
           {results.map((p) => (
             <li key={`${p.latitude},${p.longitude},${p.detail}`}>
               <button

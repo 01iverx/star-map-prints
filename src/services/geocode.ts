@@ -1,3 +1,5 @@
+import { isLang, langInfo } from '../i18n';
+
 // Place search.
 // 1. Open-Meteo geocoding (GeoNames data, CC BY 4.0): fast, keyless, CORS-enabled,
 //    reachable from mainland China, returns the IANA time zone.
@@ -36,7 +38,7 @@ async function openMeteo(q: string, lang: string, signal?: AbortSignal): Promise
   const url = new URL('https://geocoding-api.open-meteo.com/v1/search');
   url.searchParams.set('name', q);
   url.searchParams.set('count', '6');
-  url.searchParams.set('language', lang === 'zh' ? 'zh' : 'en');
+  url.searchParams.set('language', isLang(lang) ? langInfo(lang).geo : 'en');
   url.searchParams.set('format', 'json');
   const res = await fetch(url, { signal: withTimeout(signal) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -79,7 +81,7 @@ async function nominatim(q: string, lang: string, signal?: AbortSignal): Promise
   url.searchParams.set('format', 'jsonv2');
   url.searchParams.set('addressdetails', '1');
   url.searchParams.set('limit', '6');
-  url.searchParams.set('accept-language', lang === 'zh' ? 'zh-CN,zh,en' : 'en');
+  url.searchParams.set('accept-language', isLang(lang) ? langInfo(lang).osm : 'en');
   const res = await fetch(url, { signal: withTimeout(signal), headers: { Accept: 'application/json' } });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const data = (await res.json()) as NominatimResult[];
@@ -102,7 +104,9 @@ export async function searchPlaces(query: string, lang: string, signal?: AbortSi
 
   let places: Place[] = [];
   let failures = 0;
-  for (const provider of [openMeteo, nominatim]) {
+  // Open-Meteo only has Simplified Chinese names, so Traditional asks OpenStreetMap first.
+  const providers = lang === 'zh-Hant' ? [nominatim, openMeteo] : [openMeteo, nominatim];
+  for (const provider of providers) {
     try {
       places = await provider(q, lang, signal);
       if (places.length) break;

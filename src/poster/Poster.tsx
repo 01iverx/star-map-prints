@@ -15,20 +15,19 @@ import {
 } from './config';
 import { computeLayout, fitFontSize, type Layout } from './layout';
 import { moonLitPath } from './moon';
+import { ClockRing, DecoFrame, OrbitRing } from './Originals';
 import { formatCoordinates, formatMoment } from './format';
-import { POSTER_TEXT } from '../i18n';
+import { cjkFamilies, langInfo, posterWords, upper, type Lang } from '../i18n';
 
-export const FONT_STACKS = {
-  serif: {
-    display: "'Cormorant Garamond', 'Noto Serif SC', 'Songti SC', serif",
-    body: "'Cormorant Garamond', 'Noto Serif SC', 'Songti SC', serif",
-  },
-  sans: {
-    display: "'Jost', 'Noto Sans SC', 'PingFang SC', sans-serif",
-    body: "'Jost', 'Noto Sans SC', 'PingFang SC', sans-serif",
-  },
-} as const;
-const LABEL_FONT = "'Jost', 'Noto Sans SC', 'PingFang SC', sans-serif";
+/** Font stacks for a typeface and poster language; the CJK face matches the language's glyph forms. */
+export function fontStacks(font: 'serif' | 'sans', lang: Lang) {
+  const [serifCjk, sansCjk] = cjkFamilies(lang);
+  const stack =
+    font === 'serif'
+      ? `'Cormorant Garamond', '${serifCjk}', 'Noto Serif SC', 'Songti SC', serif`
+      : `'Jost', '${sansCjk}', 'Noto Sans SC', 'PingFang SC', sans-serif`;
+  return { display: stack, body: stack, label: `'Jost', '${sansCjk}', 'Noto Sans SC', 'PingFang SC', sans-serif` };
+}
 
 const f2 = (v: number) => Math.round(v * 100) / 100;
 
@@ -57,7 +56,7 @@ interface DiscProps {
   layers: Layers;
   magLimit: number;
   rs: ResolvedStyle;
-  lang: 'en' | 'zh';
+  lang: Lang;
   uid: string;
 }
 
@@ -78,7 +77,8 @@ const SkyDisc = memo(function SkyDisc({ sky, R, layers, magLimit, rs, lang, uid 
   const litAngle = Math.min(sky.moon.phaseAngle, 360 - sky.moon.phaseAngle);
 
   const visible = (p: HorizontalPoint, m = 0) => p.alt > m;
-  const PLANET_ZH: Record<string, string> = { Mercury: '水星', Venus: '金星', Mars: '火星', Jupiter: '木星', Saturn: '土星', Moon: '月球', Sun: '太阳' };
+  const P = posterWords(lang);
+  const LABEL_FONT = fontStacks('sans', lang).label;
 
   return (
     <g>
@@ -162,7 +162,7 @@ const SkyDisc = memo(function SkyDisc({ sky, R, layers, magLimit, rs, lang, uid 
                 const [x, y] = project(l.pos, R);
                 return (
                   <text key={l.id} x={f2(x)} y={f2(y)}>
-                    {lang === 'zh' ? l.zh : l.en.toUpperCase()}
+                    {upper(l.names[lang] ?? l.names.en, lang)}
                   </text>
                 );
               })}
@@ -178,7 +178,7 @@ const SkyDisc = memo(function SkyDisc({ sky, R, layers, magLimit, rs, lang, uid 
                   <circle r={5 * k} fill="none" stroke={c.ink} strokeWidth={rs.stroke(0.5)} opacity={rs.opacity(0.6)} />
                   {layers.bodyLabels && (
                     <text x={8 * k} y={2.6 * k} fontFamily={LABEL_FONT} fontSize={rs.type(7.5 * k)} letterSpacing={1.2 * k} fill={c.ink} opacity={0.85}>
-                      {lang === 'zh' ? PLANET_ZH[p.name] : p.name.toUpperCase()}
+                      {upper(P.bodies[p.name], lang)}
                     </text>
                   )}
                 </g>
@@ -196,7 +196,7 @@ const SkyDisc = memo(function SkyDisc({ sky, R, layers, magLimit, rs, lang, uid 
                 <path d={moonLitPath(moonR, litAngle)} fill={c.ink} transform={`rotate(${f2(sunAngle)})`} />
                 {layers.bodyLabels && (
                   <text x={moonR + 5 * k} y={2.6 * k} fontFamily={LABEL_FONT} fontSize={rs.type(7.5 * k)} letterSpacing={1.2 * k} fill={c.ink} opacity={0.85}>
-                    {lang === 'zh' ? '月球' : 'MOON'}
+                    {upper(P.bodies.Moon, lang)}
                   </text>
                 )}
               </g>
@@ -216,7 +216,7 @@ const ringRotation = (az: number) => (az > 90 && az < 270 ? 180 - az : -az);
 
 const CARDINALS: Record<number, 'north' | 'east' | 'south' | 'west'> = { 0: 'north', 90: 'east', 180: 'south', 270: 'west' };
 
-function DegreeRing({ R, rs, lang, fontFamily, size = 11 }: { R: number; rs: ResolvedStyle; lang: 'en' | 'zh'; fontFamily: string; size?: number }) {
+function DegreeRing({ R, rs, lang, fontFamily, size = 11 }: { R: number; rs: ResolvedStyle; lang: Lang; fontFamily: string; size?: number }) {
   const items: ReactNode[] = [];
   for (let a = 0; a < 360; a += 10) {
     const card = CARDINALS[a];
@@ -232,7 +232,7 @@ function DegreeRing({ R, rs, lang, fontFamily, size = 11 }: { R: number; rs: Res
         fontSize={rs.type(card ? size * 1.02 : size)}
         letterSpacing={card ? size * 0.12 : 0}
       >
-        {card ? POSTER_TEXT[lang][card] : `${a}°`}
+        {card ? upper(posterWords(lang)[card], lang) : `${a}°`}
       </text>,
     );
   }
@@ -253,10 +253,8 @@ function Ticks({ r1, r2, step, rs, width }: { r1: number; r2: number; step: numb
   return <path d={d} stroke={rs.palette.accent} strokeWidth={rs.stroke(width)} fill="none" />;
 }
 
-const WINDS_EN = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
-const WINDS_ZH = ['北', '北东北', '东北', '东东北', '东', '东东南', '东南', '南东南', '南', '南西南', '西南', '西西南', '西', '西西北', '西北', '北西北'];
 
-function ChartRings({ ring, L, rs, lang, fonts }: { ring: RingId; L: Layout; rs: ResolvedStyle; lang: 'en' | 'zh'; fonts: { display: string; body: string } }) {
+function ChartRings({ ring, L, rs, lang, fonts }: { ring: RingId; L: Layout; rs: ResolvedStyle; lang: Lang; fonts: { display: string; body: string } }) {
   const a = rs.palette.accent;
   if (ring === 'plain') {
     return <circle r={L.Ri} fill="none" stroke={a} strokeWidth={rs.stroke(3.2)} />;
@@ -285,8 +283,8 @@ function ChartRings({ ring, L, rs, lang, fonts }: { ring: RingId; L: Layout; rs:
       <Ticks r1={r1} r2={r1 - 8} step={5} rs={rs} width={0.6} />
       <Ticks r1={r1} r2={r2} step={10} rs={rs} width={0.8} />
       <circle r={r2} fill="none" stroke={a} strokeWidth={rs.stroke(0.9)} />
-      <g fill={a} fontFamily={fonts.body} fontSize={rs.type(lang === 'zh' ? 9 : 9.5)} letterSpacing={1} textAnchor="middle">
-        {(lang === 'zh' ? WINDS_ZH : WINDS_EN).map((w, i) => {
+      <g fill={a} fontFamily={fonts.body} fontSize={rs.type(langInfo(lang).cjk ? 9 : 9.5)} letterSpacing={1} textAnchor="middle">
+        {posterWords(lang).winds.map((w, i) => {
           const az = i * 22.5;
           const rr = (r2 + r3) / 2;
           const x = -rr * Math.sin((az * Math.PI) / 180);
@@ -308,6 +306,7 @@ function Frame({ frame, L, rs }: { frame: FrameId; L: Layout; rs: ResolvedStyle 
   const a = rs.palette.accent;
   const i = L.inset;
   if (frame === 'none') return null;
+  if (frame === 'deco') return <DecoFrame L={L} rs={rs} />;
   if (frame === 'bold') {
     return <rect x={i} y={i} width={L.W - 2 * i} height={L.H - 2 * i} fill="none" stroke={a} strokeWidth={rs.stroke(3.2)} />;
   }
@@ -325,8 +324,10 @@ function Frame({ frame, L, rs }: { frame: FrameId; L: Layout; rs: ResolvedStyle 
 // ---------------------------------------------------------------------------
 // Atlas legend
 
-function Legend({ sky, L, rs, lang, magLimit }: { sky: Sky; L: Layout; rs: ResolvedStyle; lang: 'en' | 'zh'; magLimit: number }) {
-  const t = POSTER_TEXT[lang];
+function Legend({ sky, L, rs, lang, magLimit }: { sky: Sky; L: Layout; rs: ResolvedStyle; lang: Lang; magLimit: number }) {
+  const P = posterWords(lang);
+  const u = (x: string) => upper(x, lang);
+  const LABEL_FONT = fontStacks('sans', lang).label;
   const c = rs.palette;
   const left = L.inset + 90;
   const right = L.W - L.inset - 90;
@@ -357,22 +358,22 @@ function Legend({ sky, L, rs, lang, magLimit }: { sky: Sky; L: Layout; rs: Resol
   return (
     <g>
       {/* Left: stars, constellations, ecliptic */}
-      <text x={left} y={top} fontSize={11} {...label}>{t.stars}</text>
+      <text x={left} y={top} fontSize={11} {...label}>{u(P.stars)}</text>
       <g fill={c.ink}>
         {mags.map((m, i) => (
           <circle key={m} cx={left - 57 + i * 19} cy={top + 25} r={rs.dot(starRadius(m, Math.max(magLimit, 5.5), 1) * 0.85)} />
         ))}
       </g>
-      <text x={left - 57} y={top + 50} fontSize={rs.type(8.5)} {...label} textAnchor="start" letterSpacing={0.8}>{t.brightest}</text>
-      <text x={left + 57} y={top + 50} fontSize={rs.type(8.5)} {...label} textAnchor="end" letterSpacing={0.8}>{t.faintest}</text>
-      <text x={left} y={top + 78} fontSize={11} {...label}>{t.constellations}</text>
+      <text x={left - 57} y={top + 50} fontSize={rs.type(8.5)} {...label} textAnchor="start" letterSpacing={0.8}>{u(P.brightest)}</text>
+      <text x={left + 57} y={top + 50} fontSize={rs.type(8.5)} {...label} textAnchor="end" letterSpacing={0.8}>{u(P.faintest)}</text>
+      <text x={left} y={top + 78} fontSize={11} {...label}>{u(P.constellations)}</text>
       <g transform={`translate(${left} ${top + 98})`}>
         <path d="M-55 -4L-18 6L18 1L52 9" fill="none" stroke={c.ink} strokeWidth={rs.stroke(0.8)} opacity={rs.opacity(0.7)} />
         {[[-55, -4, 2.4], [-18, 6, 1.7], [18, 1, 2.1], [52, 9, 3]].map(([x, y, r]) => (
           <circle key={x} cx={x} cy={y} r={r} fill={c.ink} />
         ))}
       </g>
-      <text x={left} y={top + 132} fontSize={11} {...label}>{t.ecliptic}</text>
+      <text x={left} y={top + 132} fontSize={11} {...label}>{u(P.ecliptic)}</text>
       <path
         d={`M${left - 58} ${top + 148}Q${left} ${top + 168} ${left + 58} ${top + 148}`}
         fill="none"
@@ -383,7 +384,7 @@ function Legend({ sky, L, rs, lang, magLimit }: { sky: Sky; L: Layout; rs: Resol
       />
 
       {/* Right: moon phase, star sign */}
-      <text x={right} y={top} fontSize={11} {...label}>{t.moonPhases}</text>
+      <text x={right} y={top} fontSize={11} {...label}>{u(P.moonPhase)}</text>
       <g transform={`translate(${right} ${top + 25})`}>
         {phases.map((p, i) => {
           const r = i === cur ? 9 : 4.8;
@@ -396,8 +397,8 @@ function Legend({ sky, L, rs, lang, magLimit }: { sky: Sky; L: Layout; rs: Resol
           );
         })}
       </g>
-      <text x={right} y={top + 50} fontSize={rs.type(8.5)} {...label} letterSpacing={0.8}>{t.phase[phaseKey]}</text>
-      <text x={right} y={top + 78} fontSize={11} {...label}>{t.starSign}</text>
+      <text x={right} y={top + 50} fontSize={rs.type(8.5)} {...label} letterSpacing={0.8}>{u(P.phase[phaseKey])}</text>
+      <text x={right} y={top + 78} fontSize={11} {...label}>{u(P.starSign)}</text>
       <g transform={`translate(${right} ${top + 120})`}>
         <path d={figPath} fill="none" stroke={c.ink} strokeWidth={rs.stroke(0.8)} opacity={rs.opacity(0.75)} strokeLinejoin="round" />
         {figStars.map((p, i) => {
@@ -406,13 +407,62 @@ function Legend({ sky, L, rs, lang, magLimit }: { sky: Sky; L: Layout; rs: Resol
         })}
       </g>
       <text x={right} y={top + 166} fontSize={rs.type(8.5)} {...label} letterSpacing={0.8}>
-        {lang === 'zh' ? sky.zodiac.zh : sky.zodiac.en.toUpperCase()}
+        {u(P.zodiac[sky.zodiac.id])}
       </text>
     </g>
   );
 }
 
 // ---------------------------------------------------------------------------
+
+/** Editorial type: a hairline rule, the title left-aligned, details in a right-hand column. */
+function EditorialText({ L, rs, lang, fonts, title, subtitle, details, serif, italic }: {
+  L: Layout;
+  rs: ResolvedStyle;
+  lang: Lang;
+  fonts: { display: string; body: string };
+  title: string;
+  subtitle: string;
+  details: string[];
+  serif: boolean;
+  italic?: 'italic';
+}) {
+  const c = rs.palette;
+  const x0 = L.inset + 64;
+  const x1 = L.W - L.inset - 64;
+  const top = L.cy + L.Ro + (L.H - L.inset - L.cy - L.Ro) * 0.28;
+  const colW = 300;
+  const leftW = x1 - x0 - colW - 36;
+  const shown = serif ? title : upper(title, lang);
+  const tSize = fitFontSize(shown, serif ? 44 : 30, leftW, serif ? 0.01 : 0.12);
+  const sSize = fitFontSize(subtitle, 18, leftW);
+  const tY = top + 26 + tSize * 0.8;
+  const lineGap = 21;
+  return (
+    <g fill={c.ink}>
+      <path d={`M${x0} ${f2(top)}H${x1}`} stroke={c.accent} strokeWidth={rs.stroke(0.7)} opacity={0.8} />
+      <path d="M0 -5L1.3 -1.3L5 0L1.3 1.3L0 5L-1.3 1.3L-5 0L-1.3 -1.3Z" transform={`translate(${x0} ${f2(top)})`} fill={c.accent} />
+      {title && (
+        <text x={x0} y={f2(tY)} fontFamily={fonts.display} fontSize={f2(tSize)} letterSpacing={f2(tSize * (serif ? 0.01 : 0.12))} fontWeight={serif ? 500 : 400} fill={c.accent}>
+          {shown}
+        </text>
+      )}
+      {subtitle && (
+        <text x={x0} y={f2(tY + 16 + sSize)} fontFamily={fonts.body} fontSize={f2(sSize)} fontStyle={italic} fontWeight={serif ? 400 : 300} letterSpacing={0.6}>
+          {subtitle}
+        </text>
+      )}
+      <path d={`M${x1 - colW - 18} ${f2(top + 22)}V${f2(top + 30 + lineGap * Math.max(3, details.length))}`} stroke={c.line} strokeWidth={rs.stroke(0.5)} opacity={0.5} />
+      <g fontFamily={fonts.body} fontSize={rs.type(serif ? 12.5 : 11.5)} letterSpacing={serif ? 2.2 : 1.8} fontWeight={serif ? 500 : 400} textAnchor="end">
+        {details.map((line, i) => (
+          <text key={i} x={x1} y={f2(top + 40 + i * lineGap)}>
+            {line}
+          </text>
+        ))}
+      </g>
+    </g>
+  );
+}
 
 function CropMarks({ W, H, b, slug, color }: { W: number; H: number; b: number; slug: number; color: string }) {
   const len = slug * 0.8;
@@ -455,7 +505,7 @@ export const Poster = forwardRef<SVGSVGElement, PosterProps>(function Poster(
   const rs = resolveStyle(themeById(config.theme), profile, page.trim.w);
   const L = computeLayout(config.ring, config.legend, page.trim.h / page.trim.w);
   const lang = config.posterLang;
-  const fonts = FONT_STACKS[config.font];
+  const fonts = fontStacks(config.font, lang);
   const c = rs.palette;
   const u = rs.unitsPerMm;
   const b = page.bleed * u;
@@ -463,12 +513,16 @@ export const Poster = forwardRef<SVGSVGElement, PosterProps>(function Poster(
   const off = b + slug;
 
   const details = [
-    (config.locationLine || config.placeLabel).toUpperCase(),
-    (config.dateLine || formatMoment(config.date, config.time, lang)).toUpperCase(),
+    upper(config.locationLine || config.placeLabel, lang),
+    upper(config.dateLine || formatMoment(config.date, config.time, lang), lang),
     config.showCoordinates ? formatCoordinates(config.latitude, config.longitude, lang) : '',
   ].filter(Boolean);
 
-  const titleSize = fitFontSize(config.title.toUpperCase(), config.font === 'serif' ? 34 : 28, L.W - 2 * L.inset - 120, 0.16);
+  const [hh, mm] = config.time.split(':').map(Number);
+  const localHour = (hh || 0) + (mm || 0) / 60;
+  const italic = config.font === 'serif' && !/[\u2e80-\u9fff\uac00-\ud7af]/.test(config.subtitle) ? ('italic' as const) : undefined;
+
+  const titleSize = fitFontSize(upper(config.title, lang), config.font === 'serif' ? 34 : 28, L.W - 2 * L.inset - 120, 0.16);
   const subtitleSize = fitFontSize(config.subtitle, 21, L.W - 2 * L.inset - 120);
 
   return (
@@ -488,16 +542,25 @@ export const Poster = forwardRef<SVGSVGElement, PosterProps>(function Poster(
       {config.legend && <Legend sky={sky} L={L} rs={rs} lang={lang} magLimit={config.magLimit} />}
       <g transform={`translate(${L.cx} ${f2(L.cy)})`}>
         <SkyDisc sky={sky} R={L.Ri} layers={config.layers} magLimit={config.magLimit} rs={rs} lang={lang} uid={uid} />
-        <ChartRings ring={config.ring} L={L} rs={rs} lang={lang} fonts={fonts} />
+        {config.ring === 'clock' ? (
+          <ClockRing sky={sky} L={L} rs={rs} lang={lang} font={fonts.body} localHour={localHour} />
+        ) : config.ring === 'orbit' ? (
+          <OrbitRing sky={sky} L={L} rs={rs} lang={lang} font={fontStacks('sans', lang).label} />
+        ) : (
+          <ChartRings ring={config.ring} L={L} rs={rs} lang={lang} fonts={fonts} />
+        )}
       </g>
+      {config.textLayout === 'editorial' ? (
+        <EditorialText L={L} rs={rs} lang={lang} fonts={fonts} title={config.title} subtitle={config.subtitle} details={details} serif={config.font === 'serif'} italic={italic} />
+      ) : (
       <g textAnchor="middle" fill={c.ink}>
         {config.title && (
           <text x={L.cx} y={f2(L.titleY)} fontFamily={fonts.display} fontSize={f2(titleSize)} letterSpacing={f2(titleSize * 0.16)} fontWeight={500} fill={c.accent}>
-            {config.title.toUpperCase()}
+            {upper(config.title, lang)}
           </text>
         )}
         {config.subtitle && (
-          <text x={L.cx} y={f2(L.subtitleY)} fontFamily={fonts.body} fontSize={f2(subtitleSize)} fontStyle={config.font === 'serif' && !/[\u2e80-\u9fff]/.test(config.subtitle) ? 'italic' : undefined} fontWeight={config.font === 'sans' ? 300 : 400} letterSpacing={1}>
+          <text x={L.cx} y={f2(L.subtitleY)} fontFamily={fonts.body} fontSize={f2(subtitleSize)} fontStyle={italic} fontWeight={config.font === 'sans' ? 300 : 400} letterSpacing={1}>
             {config.subtitle}
           </text>
         )}
@@ -513,6 +576,7 @@ export const Poster = forwardRef<SVGSVGElement, PosterProps>(function Poster(
           ))}
         </g>
       </g>
+      )}
       {profile.cropMarks && <CropMarks W={L.W} H={L.H} b={b} slug={slug} color="#000000" />}
     </svg>
   );

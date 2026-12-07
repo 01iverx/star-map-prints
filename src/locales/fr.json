@@ -1,0 +1,250 @@
+{
+  "words": {
+    "title": "Un instant dans l’univers",
+    "subtitle": "Votre histoire commence à cet instant",
+    "place": "Shenzhen, Guangdong, Chine"
+  },
+  "poster": {
+    "north": "Nord",
+    "east": "Est",
+    "south": "Sud",
+    "west": "Ouest",
+    "stars": "Étoiles",
+    "brightest": "Brillantes",
+    "faintest": "Faibles",
+    "constellations": "Constellations",
+    "ecliptic": "Écliptique",
+    "moonPhase": "Phase lunaire",
+    "starSign": "Signe astral",
+    "phase": {
+      "new": "Nouvelle lune",
+      "waxingCrescent": "Premier croissant",
+      "firstQuarter": "Premier quartier",
+      "waxingGibbous": "Gibbeuse croissante",
+      "full": "Pleine lune",
+      "waningGibbous": "Gibbeuse décroissante",
+      "lastQuarter": "Dernier quartier",
+      "waningCrescent": "Dernier croissant"
+    },
+    "bodies": {
+      "Sun": "Soleil",
+      "Moon": "Lune",
+      "Mercury": "Mercure",
+      "Venus": "Vénus",
+      "Mars": "Mars",
+      "Jupiter": "Jupiter",
+      "Saturn": "Saturne"
+    },
+    "zodiac": {
+      "Ari": "Bélier",
+      "Tau": "Taureau",
+      "Gem": "Gémeaux",
+      "Cnc": "Cancer",
+      "Leo": "Lion",
+      "Vir": "Vierge",
+      "Lib": "Balance",
+      "Sco": "Scorpion",
+      "Sgr": "Sagittaire",
+      "Cap": "Capricorne",
+      "Aqr": "Verseau",
+      "Psc": "Poissons"
+    },
+    "winds": [
+      "N",
+      "NNE",
+      "NE",
+      "ENE",
+      "E",
+      "ESE",
+      "SE",
+      "SSE",
+      "S",
+      "SSO",
+      "SO",
+      "OSO",
+      "O",
+      "ONO",
+      "NO",
+      "NNO"
+    ],
+    "hemi": {
+      "n": "N",
+      "s": "S",
+      "e": "E",
+      "w": "O",
+      "prefix": false
+    },
+    "sunrise": "Lever",
+    "sunset": "Coucher"
+  },
+  "ui": {
+    "brand": "Star Map Prints",
+    "navCreate": "Créer",
+    "navHow": "Comment ça marche",
+    "language": "Langue",
+    "heroKicker": "Vraie astronomie · Tirages d’art",
+    "heroTitle": "Le ciel, tel qu’il était.",
+    "heroLead": "Choisissez un instant et un lieu. Nous calculons chaque étoile, la Lune et les planètes au-dessus de cet horizon, puis les composons en une affiche digne du souvenir.",
+    "heroCta": "Créer ma carte du ciel",
+    "browseDesigns": "Voir les designs",
+    "tabMoment": "Instant",
+    "tabWords": "Textes",
+    "tabDesign": "Design",
+    "tabPrint": "Impression",
+    "date": "Date",
+    "time": "Heure locale",
+    "place": "Lieu",
+    "placeHint": "Rechercher une ville ou une adresse",
+    "searching": "Recherche…",
+    "noResults": "Aucun lieu trouvé",
+    "searchUnavailable": "La recherche de lieux est injoignable pour le moment. Saisissez la latitude et la longitude ci-dessous.",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "timeZone": "Fuseau horaire",
+    "utcIs": "Temps universel",
+    "adjustCoords": "Coordonnées et fuseau",
+    "skyFacts": "Ce ciel-là",
+    "starsDrawn": "étoiles au-dessus de l’horizon",
+    "sunAlt": "Hauteur du Soleil",
+    "moon": "Lune",
+    "planetsUp": "Planètes visibles",
+    "none": "aucune",
+    "listSep": ", ",
+    "viewNote": "Vue du ciel local : toute la voûte au-dessus de l’horizon, centrée sur le zénith, comme allongé sur le dos, la tête au nord.",
+    "twilight": {
+      "day": "En journée : le Soleil était levé ; ces étoiles étaient au-dessus de l’horizon mais cachées par le jour.",
+      "civil": "Crépuscule civil : seules les étoiles et planètes les plus brillantes étaient visibles.",
+      "nautical": "Crépuscule nautique : les étoiles brillantes apparaissaient.",
+      "astronomical": "Crépuscule astronomique : presque la nuit noire.",
+      "night": "Pleine nuit : un ciel sombre."
+    },
+    "title": "Titre",
+    "subtitle": "Message",
+    "locationLine": "Ligne du lieu",
+    "dateLine": "Ligne de la date",
+    "auto": "Laisser vide pour le texte automatique",
+    "placeLineHint": "Laisser vide pour utiliser le lieu recherché. Les noms sont donnés dans la langue de l’affiche.",
+    "showCoords": "Imprimer les coordonnées",
+    "posterLang": "Langue de l’affiche",
+    "designs": "Designs",
+    "designsHint": "Partez d’un style, puis personnalisez-le",
+    "designNames": {
+      "twilight": "Crépuscule",
+      "orrery": "Planétaire",
+      "aurora": "Aurore",
+      "solstice": "Solstice",
+      "atlas": "Atlas",
+      "classic": "Classique",
+      "heritage": "Héritage",
+      "noir": "Noir",
+      "observatory": "Observatoire",
+      "ivory": "Galerie",
+      "minimal": "Minimal",
+      "modern": "Moderne"
+    },
+    "customize": "Design sur mesure",
+    "customBadge": "Le vôtre",
+    "customizeHint": "Combinez librement anneau, cadre, légende, palette et police. Chaque changement apparaît dans l’aperçu.",
+    "ring": "Anneau",
+    "rings": {
+      "plain": "Simple",
+      "compass": "Boussole",
+      "heritage": "Gradué",
+      "clock": "Jour et nuit",
+      "orbit": "Planètes"
+    },
+    "frame": "Cadre",
+    "frames": {
+      "none": "Aucun",
+      "hairline": "Fin",
+      "bold": "Épais",
+      "double": "Double",
+      "deco": "Déco"
+    },
+    "legend": "Légende",
+    "legendHint": "Taille des étoiles, phase lunaire et signe dans les coins du haut",
+    "on": "Afficher",
+    "off": "Masquer",
+    "palette": "Palette",
+    "themes": {
+      "midnight": "Minuit",
+      "noir": "Noir & or",
+      "navy": "Marine",
+      "emerald": "Émeraude",
+      "dusk": "Crépuscule",
+      "ivory": "Ivoire"
+    },
+    "typeface": "Police",
+    "fonts": {
+      "serif": "Serif · Cormorant",
+      "sans": "Sans · Jost"
+    },
+    "layers": "Calques",
+    "layerNames": {
+      "constellations": "Tracés des constellations",
+      "constellationNames": "Noms des constellations",
+      "grid": "Grille de coordonnées",
+      "milkyWay": "Voie lactée",
+      "ecliptic": "Écliptique",
+      "bodies": "Lune et planètes",
+      "bodyLabels": "Noms des planètes",
+      "trueColor": "Vraies couleurs des étoiles",
+      "glow": "Halo des étoiles brillantes"
+    },
+    "depth": "Profondeur",
+    "depthHint": "Magnitude la plus faible tracée. 6 est la limite à l’œil nu sous un ciel noir.",
+    "size": "Format",
+    "output": "Destination",
+    "profiles": {
+      "screen": "Écran",
+      "photo": "Tirage photo",
+      "press": "Imprimeur",
+      "home": "Imprimante"
+    },
+    "profileNotes": {
+      "screen": "Téléphones, écrans et partage. Couleurs exactes, fichier léger.",
+      "photo": "Laboratoires et papier photo. 300 dpi, noirs relevés pour garder le détail, filets épaissis.",
+      "press": "Imprimeurs professionnels. PDF avec 3 mm de fond perdu et traits de coupe, 300 dpi, épaisseurs et opacités adaptées à la trame.",
+      "home": "Imprimantes de bureau. Passe en papier blanc et encre foncée pour une impression nette sans saturer la page."
+    },
+    "previewing": "L’aperçu montre ce rendu.",
+    "download": "Télécharger",
+    "formats": {
+      "png": "Image PNG",
+      "jpg": "Image JPEG",
+      "pdf": "PDF d’impression",
+      "svg": "Vecteur SVG"
+    },
+    "working": "Préparation…",
+    "exportNote": "Couleurs en sRVB. Les imprimeurs convertissent dans leur propre profil CMJN ; demandez une épreuve pour les grands formats.",
+    "zoom": "Voir en grand",
+    "close": "Fermer",
+    "zoomHint": "Molette ou + / − pour zoomer · glisser pour déplacer · Échap pour fermer",
+    "howTitle": "Comment ça marche",
+    "how": [
+      [
+        "Positions réelles",
+        "Plus de 5 000 étoiles cataloguées, corrigées de la précession à votre date, avec le Soleil, la Lune et les planètes d’Astronomy Engine."
+      ],
+      [
+        "Vos mots",
+        "Noms, message et lieu en serif classique ou sans moderne, en huit langues."
+      ],
+      [
+        "Prêt à imprimer",
+        "Exports adaptés aux écrans, laboratoires photo, imprimeurs et imprimantes, du A4 au 50 × 70 cm."
+      ]
+    ],
+    "madeBy": "Conçu et développé par",
+    "sourceCode": "Code source",
+    "footer": "Étoiles : base HYG via d3-celestial. Éphémérides : Astronomy Engine. Lieux : GeoNames via Open-Meteo et OpenStreetMap Nominatim.",
+    "error": "Une erreur est survenue",
+    "textLayout": "Mise en page",
+    "textLayouts": {
+      "centered": "Centrée",
+      "editorial": "Éditoriale"
+    },
+    "ownBadge": "Créations",
+    "ownHint": "Créés ici : un cadran jour et nuit, un anneau qui situe chaque planète, des coins Art déco et une typographie éditoriale."
+  }
+}

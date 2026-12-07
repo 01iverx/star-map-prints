@@ -7,6 +7,11 @@
 // Usage: npm run catalog   (needs network access; output is committed)
 
 import { writeFile, mkdir } from 'node:fs/promises';
+import * as OpenCC from 'opencc-js';
+
+// d3-celestial has Simplified Chinese only; derive Traditional (Taiwan) from it.
+const toHant = OpenCC.Converter({ from: 'cn', to: 'tw' });
+const LANGS = ['en', 'zh', 'ja', 'ko', 'fr', 'es', 'de'];
 
 const BASE = 'https://raw.githubusercontent.com/ofrohn/d3-celestial/master/data/';
 const OUT = new URL('../src/data/sky.json', import.meta.url);
@@ -63,13 +68,16 @@ const sky = {
       f.geometry.coordinates.map((line) => line.map(([lo, la]) => [ra(lo), r(la)])),
     ]),
   ),
-  // id -> { en, zh, rank, c: [ra°, dec°] label anchor }
+  // id -> { n: { lang: name }, rank, c: [ra°, dec°] label anchor }
   names: Object.fromEntries(
     names.features.map((f) => [
       f.id,
       {
-        en: f.properties.name,
-        zh: f.properties.zh,
+        n: {
+          ...Object.fromEntries(LANGS.map((l) => [l, f.properties[l] || f.properties.name])),
+          en: f.properties.name,
+          'zh-Hant': toHant(f.properties.zh || f.properties.name),
+        },
         rank: Number(f.properties.rank),
         c: [ra(f.geometry.coordinates[0]), r(f.geometry.coordinates[1])],
       },

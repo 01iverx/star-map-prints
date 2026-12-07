@@ -14,6 +14,29 @@
   color-scheme: dark;
 }
 
+/* Draw CJK text with the glyph forms of the page language. */
+:root:lang(zh-TW) {
+  --serif: 'Cormorant Garamond', 'Noto Serif TC', 'Noto Serif SC', serif;
+  --sans: 'Jost', 'Noto Sans TC', 'Noto Sans SC', system-ui, sans-serif;
+}
+:root:lang(ja) {
+  --serif: 'Cormorant Garamond', 'Noto Serif JP', 'Noto Serif SC', serif;
+  --sans: 'Jost', 'Noto Sans JP', 'Noto Sans SC', system-ui, sans-serif;
+}
+:root:lang(ko) {
+  --serif: 'Cormorant Garamond', 'Noto Serif KR', 'Noto Serif SC', serif;
+  --sans: 'Jost', 'Noto Sans KR', 'Noto Sans SC', system-ui, sans-serif;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -102,16 +125,37 @@ select {
 }
 
 .lang {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   border: 1px solid var(--line-strong);
-  background: none;
-  padding: 5px 12px;
+  padding: 0 10px 0 12px;
   border-radius: 999px;
   cursor: pointer;
-  letter-spacing: 0.1em;
-  font-size: 12px;
+  transition: border-color 0.2s;
 }
 
-.lang:hover {
+.lang svg {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+}
+
+.topbar .lang select {
+  width: auto;
+  height: 30px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.lang:hover,
+.lang:focus-within {
   border-color: var(--gold);
 }
 
@@ -157,7 +201,7 @@ select {
   letter-spacing: -0.01em;
 }
 
-html[lang='zh-CN'] .hero h1 {
+html:is(:lang(zh), :lang(ja), :lang(ko)) .hero h1 {
   max-width: 16ch;
   font-size: clamp(38px, 5.6vw, 70px);
   line-height: 1.2;
@@ -746,6 +790,43 @@ input[type='range'] {
   grid-template-columns: repeat(4, 1fr);
 }
 
+.option-grid.five {
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.option-grid.five .option {
+  padding: 10px 2px 8px;
+  font-size: 11.5px;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.design-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.design-own {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #14110a;
+  font-style: normal;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.own-hint {
+  margin: -6px 0 14px;
+}
+
 .option {
   display: flex;
   flex-direction: column;
@@ -779,7 +860,7 @@ input[type='range'] {
 /* palette */
 .swatches {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 8px;
 }
 
