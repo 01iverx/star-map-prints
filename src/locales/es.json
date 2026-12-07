@@ -240,7 +240,7 @@
     ],
     "madeBy": "Diseñado y creado por",
     "sourceCode": "Código fuente",
-    "footer": "Estrellas: base HYG vía d3-celestial. Efemérides: Astronomy Engine. Lugares: GeoNames vía Open-Meteo y OpenStreetMap Nominatim.",
+    "footer": "Estrellas: base HYG vía d3-celestial. Efemérides: Astronomy Engine. Lugares: GeoNames vía Open-Meteo y OpenStreetMap Nominatim. Escritura sigilar: 崇羲篆體 © Academia Sinica (CC BY-ND 3.0 TW).",
     "error": "Algo salió mal",
     "textLayout": "Disposición",
     "textLayouts": {
@@ -256,6 +256,14 @@
     "sealColors": {
       "theme": "Color de la lámina",
       "cinnabar": "Rojo cinabrio"
-    }
+    },
+    "sealScript": "Escritura del sello",
+    "sealScripts": {
+      "zhuan": "Sigilar",
+      "kai": "Regular"
+    },
+    "sealLoading": "Cargando la escritura sigilar (solo la primera vez)…",
+    "sealMissing": "Algunos caracteres no tienen forma sigilar; se usa la regular",
+    "sealError": "No se pudo cargar la sigilar; se usa la regular"
   }
 }

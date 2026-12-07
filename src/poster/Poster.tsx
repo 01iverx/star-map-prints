@@ -486,6 +486,8 @@ export interface PosterProps {
   /** Overrides the config's output profile (e.g. export uses its own). */
   profileOverride?: PosterConfig['profile'];
   uid?: string;
+  /** Seal-script outlines for the designer's seal (loaded on demand by the studio). */
+  sealPaths?: string[] | null;
   className?: string;
 }
 
@@ -498,7 +500,7 @@ export function pageSizeMm(config: PosterConfig, profileId = config.profile) {
 }
 
 export const Poster = forwardRef<SVGSVGElement, PosterProps>(function Poster(
-  { config, sky, profileOverride, uid = 'p', className },
+  { config, sky, profileOverride, uid = 'p', className, sealPaths },
   ref,
 ) {
   const page = pageSizeMm(config, profileOverride ?? config.profile);
@@ -578,7 +580,7 @@ export const Poster = forwardRef<SVGSVGElement, PosterProps>(function Poster(
         </g>
       </g>
       )}
-      {config.showSignature && <Signature name={config.signature} seal={config.showSeal} sealColor={config.sealColor} L={L} rs={rs} lang={lang} />}
+      {config.showSignature && <Signature name={config.signature} seal={config.showSeal} sealColor={config.sealColor} sealPaths={config.sealScript === 'zhuan' ? sealPaths : null} L={L} rs={rs} lang={lang} />}
       {profile.cropMarks && <CropMarks W={L.W} H={L.H} b={b} slug={slug} color="#000000" />}
     </svg>
   );

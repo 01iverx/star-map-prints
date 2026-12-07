@@ -240,7 +240,7 @@
     ],
     "madeBy": "디자인 · 개발",
     "sourceCode": "소스 코드",
-    "footer": "별 데이터: HYG 데이터베이스(d3-celestial 경유). 천체력: Astronomy Engine. 장소: GeoNames(Open-Meteo 경유), OpenStreetMap Nominatim.",
+    "footer": "별 데이터: HYG 데이터베이스(d3-celestial 경유). 천체력: Astronomy Engine. 장소: GeoNames(Open-Meteo 경유), OpenStreetMap Nominatim. 전서: 崇羲篆體 © 중앙연구원(CC BY-ND 3.0 TW).",
     "error": "문제가 발생했습니다",
     "textLayout": "문구 배치",
     "textLayouts": {
@@ -256,6 +256,14 @@
     "sealColors": {
       "theme": "포스터 색상",
       "cinnabar": "주홍색"
-    }
+    },
+    "sealScript": "인장 글꼴",
+    "sealScripts": {
+      "zhuan": "전서",
+      "kai": "해서"
+    },
+    "sealLoading": "전서 글꼴을 불러오는 중(처음 한 번만)…",
+    "sealMissing": "전서 글자가 없는 글자가 있어 해서를 씁니다",
+    "sealError": "전서 글꼴을 불러오지 못해 해서를 씁니다"
   }
 }

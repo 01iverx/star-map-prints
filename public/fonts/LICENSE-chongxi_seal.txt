@@ -1,0 +1,14 @@
+崇羲篆體 (Chongxi Seal), version 1.00 (2022-06-26)
+Copyright © Academia Sinica (中央研究院). All rights reserved.
+https://xiaoxue.iis.sinica.edu.tw/chongxi/
+
+「崇羲篆體」採「CC授權 姓名標示-禁止改作 3.0 台灣及其後版本 (CC-BY-ND-3.0-TW-or-later)」授權釋出，
+使用者在遵守授權條款規定的前提下，得重製、散布、傳輸本著作（包括商業性利用），
+然使用時應表彰原作者姓名，亦不得修改本著作。
+
+Licensed under Creative Commons Attribution-NoDerivs 3.0 Taiwan or later:
+https://creativecommons.org/licenses/by-nd/3.0/tw/
+
+chongxi_seal.otf in this folder is the unmodified file from the official download
+(https://xiaoxue.iis.sinica.edu.tw/chongxi/files/chongxi_seal.zip),
+SHA-1 907b88fdc2eddc70b0ce2905a5c636e32a65c6bc.

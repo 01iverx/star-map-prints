@@ -240,7 +240,7 @@
     ],
     "madeBy": "Conçu et développé par",
     "sourceCode": "Code source",
-    "footer": "Étoiles : base HYG via d3-celestial. Éphémérides : Astronomy Engine. Lieux : GeoNames via Open-Meteo et OpenStreetMap Nominatim.",
+    "footer": "Étoiles : base HYG via d3-celestial. Éphémérides : Astronomy Engine. Lieux : GeoNames via Open-Meteo et OpenStreetMap Nominatim. Écriture sigillaire : 崇羲篆體 © Academia Sinica (CC BY-ND 3.0 TW).",
     "error": "Une erreur est survenue",
     "textLayout": "Mise en page",
     "textLayouts": {
@@ -256,6 +256,14 @@
     "sealColors": {
       "theme": "Couleur de l’affiche",
       "cinnabar": "Rouge cinabre"
-    }
+    },
+    "sealScript": "Écriture du sceau",
+    "sealScripts": {
+      "zhuan": "Sigillaire",
+      "kai": "Régulière"
+    },
+    "sealLoading": "Chargement de l’écriture sigillaire (une seule fois)…",
+    "sealMissing": "Certains caractères n’existent pas en sigillaire ; écriture régulière utilisée",
+    "sealError": "Écriture sigillaire indisponible ; écriture régulière utilisée"
   }
 }

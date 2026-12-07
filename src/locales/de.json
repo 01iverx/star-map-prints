@@ -240,7 +240,7 @@
     ],
     "madeBy": "Gestaltet & entwickelt von",
     "sourceCode": "Quellcode",
-    "footer": "Sterndaten: HYG-Datenbank über d3-celestial. Ephemeriden: Astronomy Engine. Orte: GeoNames über Open-Meteo und OpenStreetMap Nominatim.",
+    "footer": "Sterndaten: HYG-Datenbank über d3-celestial. Ephemeriden: Astronomy Engine. Orte: GeoNames über Open-Meteo und OpenStreetMap Nominatim. Siegelschrift: 崇羲篆體 © Academia Sinica (CC BY-ND 3.0 TW).",
     "error": "Etwas ist schiefgelaufen",
     "textLayout": "Textlayout",
     "textLayouts": {
@@ -256,6 +256,14 @@
     "sealColors": {
       "theme": "Posterfarbe",
       "cinnabar": "Zinnoberrot"
-    }
+    },
+    "sealScript": "Siegelschrift",
+    "sealScripts": {
+      "zhuan": "Siegelschrift",
+      "kai": "Regelschrift"
+    },
+    "sealLoading": "Siegelschrift wird geladen (nur beim ersten Mal)…",
+    "sealMissing": "Einige Zeichen fehlen in der Siegelschrift; Regelschrift wird verwendet",
+    "sealError": "Siegelschrift nicht ladbar; Regelschrift wird verwendet"
   }
 }

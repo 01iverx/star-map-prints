@@ -240,7 +240,7 @@
     ],
     "madeBy": "デザイン・開発",
     "sourceCode": "ソースコード",
-    "footer": "星表：HYG データベース（d3-celestial 経由）。暦：Astronomy Engine。地名：GeoNames（Open-Meteo 経由）と OpenStreetMap Nominatim。",
+    "footer": "星表：HYG データベース（d3-celestial 経由）。暦：Astronomy Engine。地名：GeoNames（Open-Meteo 経由）と OpenStreetMap Nominatim。 篆書：崇羲篆體 © 中央研究院（CC BY-ND 3.0 TW）。",
     "error": "エラーが発生しました",
     "textLayout": "文字レイアウト",
     "textLayouts": {
@@ -256,6 +256,14 @@
     "sealColors": {
       "theme": "ポスターに合わせる",
       "cinnabar": "朱色"
-    }
+    },
+    "sealScript": "印の書体",
+    "sealScripts": {
+      "zhuan": "篆書",
+      "kai": "楷書"
+    },
+    "sealLoading": "篆書フォントを読み込み中（初回のみ）…",
+    "sealMissing": "篆書のない字があるため楷書にしました",
+    "sealError": "篆書フォントを読み込めず楷書にしました"
   }
 }

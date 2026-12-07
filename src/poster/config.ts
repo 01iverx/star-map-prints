@@ -4,6 +4,7 @@ export type RingId = 'plain' | 'compass' | 'heritage' | 'clock' | 'orbit';
 export type FrameId = 'none' | 'hairline' | 'bold' | 'double' | 'deco';
 export type TextLayout = 'centered' | 'editorial';
 export type SealColor = 'theme' | 'cinnabar';
+export type SealScript = 'zhuan' | 'kai';
 export type ThemeId = 'midnight' | 'noir' | 'navy' | 'emerald' | 'dusk' | 'bordeaux' | 'champagne' | 'ivory';
 export type FontId = 'serif' | 'sans';
 import { LANGS, defaultWords, type Lang } from '../i18n';
@@ -180,6 +181,8 @@ export interface PosterConfig {
   showSeal: boolean;
   /** Seal colour: the poster's accent (default) or traditional cinnabar red. */
   sealColor: SealColor;
+  /** Seal lettering: small seal script (篆书) or regular script (楷书). */
+  sealScript: SealScript;
   legend: boolean;
   theme: ThemeId;
   font: FontId;
@@ -253,6 +256,7 @@ export const DEFAULT_CONFIG: PosterConfig = {
   signature: '',
   showSeal: false,
   sealColor: 'theme',
+  sealScript: 'zhuan',
   magLimit: 5.8,
   layers: {
     constellations: true,

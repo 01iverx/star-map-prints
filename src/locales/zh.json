@@ -240,7 +240,7 @@
     ],
     "madeBy": "设计与开发",
     "sourceCode": "源代码",
-    "footer": "星表：HYG 数据库（经 d3-celestial）。星历：Astronomy Engine。地点：GeoNames（经 Open-Meteo）与 OpenStreetMap Nominatim。",
+    "footer": "星表：HYG 数据库（经 d3-celestial）。星历：Astronomy Engine。地点：GeoNames（经 Open-Meteo）与 OpenStreetMap Nominatim。 篆书：崇羲篆體 © 中央研究院（CC BY-ND 3.0 TW）。",
     "error": "出错了",
     "textLayout": "文字排版",
     "textLayouts": {
@@ -256,6 +256,14 @@
     "sealColors": {
       "theme": "跟随海报",
       "cinnabar": "朱砂红"
-    }
+    },
+    "sealScript": "印文字体",
+    "sealScripts": {
+      "zhuan": "篆书",
+      "kai": "楷书"
+    },
+    "sealLoading": "正在加载篆书字体（仅首次）…",
+    "sealMissing": "有字没有篆书写法，已改用楷书",
+    "sealError": "篆书字体加载失败，已改用楷书"
   }
 }

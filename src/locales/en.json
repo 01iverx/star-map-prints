@@ -240,7 +240,7 @@
     ],
     "madeBy": "Designed & built by",
     "sourceCode": "Source code",
-    "footer": "Star data: HYG database via d3-celestial. Ephemeris: Astronomy Engine. Places: GeoNames via Open-Meteo and OpenStreetMap Nominatim.",
+    "footer": "Star data: HYG database via d3-celestial. Ephemeris: Astronomy Engine. Places: GeoNames via Open-Meteo and OpenStreetMap Nominatim. Seal script: 崇羲篆體 © Academia Sinica (CC BY-ND 3.0 TW).",
     "error": "Something went wrong",
     "textLayout": "Text layout",
     "textLayouts": {
@@ -256,6 +256,14 @@
     "sealColors": {
       "theme": "Poster accent",
       "cinnabar": "Cinnabar red"
-    }
+    },
+    "sealScript": "Seal lettering",
+    "sealScripts": {
+      "zhuan": "Seal script",
+      "kai": "Regular script"
+    },
+    "sealLoading": "Loading seal script (first time only)…",
+    "sealMissing": "Some characters have no seal-script form; using regular script",
+    "sealError": "Could not load seal script; using regular script"
   }
 }

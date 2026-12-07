@@ -72,10 +72,12 @@ function sealChars(name: string): { ch: string; x: number; y: number; size: numb
   return chars.map((ch, i) => ({ ch, x: pos[i][0] * s, y: pos[i][1] * s, size: s * 0.4 }));
 }
 
-export function Signature({ name, seal, sealColor, L, rs, lang }: {
+export function Signature({ name, seal, sealColor, sealPaths, L, rs, lang }: {
   name: string;
   seal: boolean;
   sealColor: SealColor;
+  /** Seal-script outlines for `sealText(name)`; regular script is used when absent. */
+  sealPaths?: string[] | null;
   L: Layout;
   rs: ResolvedStyle;
   lang: Lang;
@@ -128,13 +130,22 @@ export function Signature({ name, seal, sealColor, L, rs, lang }: {
           <g transform={`translate(${sx} ${sy})`}>
             <rect x={-14} y={-14} width={28} height={28} rx={1.6} fill={ink} fillOpacity={0.07} stroke={ink} strokeWidth={rs.stroke(1)} />
             <rect x={-11.8} y={-11.8} width={23.6} height={23.6} fill="none" stroke={ink} strokeWidth={rs.stroke(0.4)} opacity={0.55} />
-            <g fill={ink} fontFamily={kai} textAnchor="middle">
-              {sealChars(n).map((g, i) => (
-                <text key={i} x={f2(g.x * 0.78)} y={f2(g.y * 0.78)} dy="0.36em" fontSize={f2(g.size * 0.82)}>
-                  {g.ch}
-                </text>
-              ))}
-            </g>
+            {sealPaths && sealPaths.length === sealText(n).length ? (
+              // Small seal script (崇羲篆體), drawn as outlines.
+              <g fill={ink}>
+                {sealChars(n).map((g, i) => (
+                  <path key={i} d={sealPaths[i]} transform={`translate(${f2(g.x * 0.78)} ${f2(g.y * 0.78)}) scale(${f2((g.size * 1.12) / 100)})`} />
+                ))}
+              </g>
+            ) : (
+              <g fill={ink} fontFamily={kai} textAnchor="middle">
+                {sealChars(n).map((g, i) => (
+                  <text key={i} x={f2(g.x * 0.78)} y={f2(g.y * 0.78)} dy="0.36em" fontSize={f2(g.size * 0.82)}>
+                    {g.ch}
+                  </text>
+                ))}
+              </g>
+            )}
           </g>
         ) : (
           <g transform={`translate(${sx} ${sy})`}>

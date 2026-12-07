@@ -20,12 +20,14 @@ import {
   type RingId,
   type TextLayout,
   type SealColor,
+  type SealScript,
 } from '../poster/config';
 import { Poster, pageSizeMm } from '../poster/Poster';
 import { formatCoordinates, formatMoment } from '../poster/format';
 import { exportPoster, type ExportFormat } from '../export/exporter';
 import { LANGS, ensureFont, ensureLangFont, posterWords, type Lang, type UIT } from '../i18n';
-import { sealFontSpec } from '../poster/Signature';
+import { sealFontSpec, sealText } from '../poster/Signature';
+import { SEAL_FONT_CREDIT, sealGlyphs } from '../poster/sealScript';
 import { PlaceSearch } from './PlaceSearch';
 import { Lightbox } from './Lightbox';
 
@@ -215,6 +217,26 @@ export function Studio({ t, lang }: { t: UIT; lang: Lang }) {
   const [message, setMessage] = useState('');
   const [zoom, setZoom] = useState(false);
 
+  // Seal script outlines, fetched (once, ~21 MB) only when a CJK seal in 篆书 is shown.
+  const [seal, setSeal] = useState<{ key: string; paths: string[] | null; state: 'idle' | 'loading' | 'ready' | 'missing' | 'error' }>({ key: '', paths: null, state: 'idle' });
+  const sealChars = sealText(config.signature.trim()).join('');
+  const wantZhuan = config.showSignature && config.showSeal && config.sealScript === 'zhuan' && /[\u3400-\u9fff\uf900-\ufaff]/.test(sealChars);
+  useEffect(() => {
+    if (!wantZhuan) return;
+    let live = true;
+    setSeal((s) => (s.key === sealChars && s.state === 'ready' ? s : { key: sealChars, paths: null, state: 'loading' }));
+    const timer = setTimeout(() => {
+      sealGlyphs(Array.from(sealChars))
+        .then((paths) => live && setSeal({ key: sealChars, paths, state: paths ? 'ready' : 'missing' }))
+        .catch(() => live && setSeal({ key: sealChars, paths: null, state: 'error' }));
+    }, 250);
+    return () => {
+      live = false;
+      clearTimeout(timer);
+    };
+  }, [wantZhuan, sealChars]);
+  const sealPathsNow = wantZhuan && seal.key === sealChars ? seal.paths : null;
+
   // The signature and seal use a regular-script (楷书) face; load it when needed.
   useEffect(() => {
     if (config.showSignature) ensureFont(sealFontSpec(config.posterLang));
@@ -333,7 +355,7 @@ export function Studio({ t, lang }: { t: UIT; lang: Lang }) {
         <div className="stage-inner">
           {sky ? (
             <button type="button" className="poster-button" onClick={() => setZoom(true)} aria-label={t('zoom')}>
-              <Poster ref={svgRef} config={config} sky={sky} className="poster" uid="live" />
+              <Poster ref={svgRef} config={config} sky={sky} className="poster" uid="live" sealPaths={sealPathsNow} />
               <span className="zoom-hint" aria-hidden="true">
                 <svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.3" /><path d="M12.5 12.5L17 17M6 8.5h5M8.5 6v5" stroke="currentColor" strokeWidth="1.3" /></svg>
                 {t('zoom')}
@@ -351,7 +373,7 @@ export function Studio({ t, lang }: { t: UIT; lang: Lang }) {
             hint={t('zoomHint')}
             onClose={closeZoom}
           >
-            <Poster config={config} sky={sky} className="poster-zoom" uid="zoom" />
+            <Poster config={config} sky={sky} className="poster-zoom" uid="zoom" sealPaths={sealPathsNow} />
           </Lightbox>
         )}
         <div className="profile-switch" role="radiogroup" aria-label={t('output')}>
@@ -453,6 +475,17 @@ export function Studio({ t, lang }: { t: UIT; lang: Lang }) {
                     <input type="checkbox" checked={config.showSeal} onChange={(e) => set('showSeal', e.target.checked)} />
                     <span>{t('sealToggle')}</span>
                   </label>
+                  {config.showSeal && /[\u2e80-\u9fff\uac00-\ud7af]/.test(config.signature) && (
+                    <Field label={t('sealScript')} hint={config.sealScript === 'zhuan' ? `${seal.state === 'loading' ? t('sealLoading') + ' · ' : seal.state === 'missing' ? t('sealMissing') + ' · ' : seal.state === 'error' ? t('sealError') + ' · ' : ''}${SEAL_FONT_CREDIT}` : undefined} group>
+                      <div className="segmented">
+                        {(['zhuan', 'kai'] as SealScript[]).map((v) => (
+                          <button key={v} type="button" className={config.sealScript === v ? 'on' : ''} onClick={() => set('sealScript', v)}>
+                            {t(`sealScripts.${v}`)}
+                          </button>
+                        ))}
+                      </div>
+                    </Field>
+                  )}
                   {config.showSeal && (
                     <Field label={t('sealColor')} group>
                       <div className="segmented">
