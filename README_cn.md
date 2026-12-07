@@ -1,5 +1,7 @@
 # Star Map Prints
 
+<p align="center"><em>✦ 献给云逸 ✦</em></p>
+
 [English](README.md) | 中文
 
 为任意地点、任意时刻，生成一张真实星空的艺术海报。
@@ -48,5 +50,6 @@ npm run catalog   # 从 d3-celestial 重新生成 src/data/sky.json（需联网�
 - 地点搜索：[Open-Meteo 地理编码](https://open-meteo.com/en/docs/geocoding-api)（GeoNames，CC BY 4.0），备用 [OpenStreetMap Nominatim](https://nominatim.org/) © OpenStreetMap 贡献者。
 - 时区：[@photostructure/tz-lookup](https://github.com/photostructure/tz-lookup)。
 - 字体：Cormorant Garamond、Jost、Noto Serif SC、Noto Sans SC（SIL OFL），经 Google Fonts 提供。
+- 篆书：[崇羲篆體](https://xiaoxue.iis.sinica.edu.tw/chongxi/) © 中央研究院，[CC BY-ND 3.0 TW](https://creativecommons.org/licenses/by-nd/3.0/tw/)。字体文件原样放在 `public/fonts/`，未做任何修改；授权见 `public/fonts/LICENSE-chongxi_seal.txt`。
 
 MIT © 01iverx

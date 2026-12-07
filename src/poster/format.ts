@@ -1,4 +1,5 @@
 import type { PosterLang } from './config';
+import { langInfo, posterWords } from '../i18n';
 
 const MONTHS_EN = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -10,15 +11,23 @@ const ordinal = (n: number) => {
   return `${n}${s}`;
 };
 
-/** "24th October 2026 · 6:06 PM" / "2026年10月24日 18:06" from local wall-clock fields. */
+/** Poster date line from local wall-clock fields, e.g. "24th October 2026 · 6:06 PM",
+ *  "2026年10月24日 18:06", "24 octobre 2026 à 18:06". */
 export function formatMoment(date: string, time: string, lang: PosterLang): string {
   const [y, m, d] = date.split('-').map(Number);
   const [hh, mm] = time.split(':').map(Number);
   if (!y || !m || !d || Number.isNaN(hh) || Number.isNaN(mm)) return '';
   const min = String(mm).padStart(2, '0');
-  if (lang === 'zh') return `${y}年${m}月${d}日 ${String(hh).padStart(2, '0')}:${min}`;
-  const h12 = hh % 12 === 0 ? 12 : hh % 12;
-  return `${ordinal(d)} ${MONTHS_EN[m - 1]} ${y} · ${h12}:${min} ${hh < 12 ? 'AM' : 'PM'}`;
+  if (lang === 'en') {
+    const h12 = hh % 12 === 0 ? 12 : hh % 12;
+    return `${ordinal(d)} ${MONTHS_EN[m - 1]} ${y} · ${h12}:${min} ${hh < 12 ? 'AM' : 'PM'}`;
+  }
+  // Format the wall-clock fields as-is: build them in UTC and print in UTC.
+  const at = new Date(Date.UTC(2000, m - 1, d, hh, mm));
+  at.setUTCFullYear(y, m - 1, d);
+  return new Intl.DateTimeFormat(langInfo(lang).locale, {
+    year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'UTC',
+  }).format(at);
 }
 
 export function formatCoordinates(lat: number, lon: number, lang: PosterLang): string {
@@ -27,6 +36,8 @@ export function formatCoordinates(lat: number, lon: number, lang: PosterLang): s
   lon = Number(lon.toFixed(4));
   const la = `${Math.abs(lat).toFixed(4)}°`;
   const lo = `${Math.abs(lon).toFixed(4)}°`;
-  if (lang === 'zh') return `${lat >= 0 ? '北纬' : '南纬'} ${la} · ${lon >= 0 ? '东经' : '西经'} ${lo}`;
-  return `${la} ${lat >= 0 ? 'N' : 'S'} · ${lo} ${lon >= 0 ? 'E' : 'W'}`;
+  const h = posterWords(lang).hemi;
+  const ns = lat >= 0 ? h.n : h.s;
+  const ew = lon >= 0 ? h.e : h.w;
+  return h.prefix ? `${ns} ${la} · ${ew} ${lo}` : `${la} ${ns} · ${lo} ${ew}`;
 }

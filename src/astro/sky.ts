@@ -6,6 +6,7 @@
 import {
   Body,
   Equator,
+  Horizon,
   Illumination,
   MakeTime,
   MoonPhase,
@@ -34,12 +35,14 @@ export interface SkyInput {
   utc: Date;
   latitude: number;
   longitude: number;
+  /** Local clock time of `utc` in hours (e.g. 18.1). Enables `dayCurve`. */
+  localHour?: number;
 }
 
 export interface Sky {
   stars: Star[];
   constellations: { id: string; lines: Polyline[] }[];
-  labels: { id: string; en: string; zh: string; rank: number; pos: HorizontalPoint }[];
+  labels: { id: string; names: Record<string, string>; rank: number; pos: HorizontalPoint }[];
   milkyWay: Polyline[][]; // level -> rings
   galacticPole: HorizontalPoint; // north galactic pole, outside every Milky Way level
   grid: { meridians: Polyline[]; parallels: Polyline[]; pole: HorizontalPoint };
@@ -48,6 +51,8 @@ export interface Sky {
   moon: BodyPosition & { phaseAngle: number; illuminated: number };
   planets: BodyPosition[];
   twilight: Twilight;
+  /** Sun altitude (deg) every 15 minutes of the local day, from 00:00 to 24:00 (97 values). */
+  dayCurve: number[];
   zodiac: ZodiacSign;
 }
 
@@ -56,7 +61,7 @@ const DEG = Math.PI / 180;
 type Cat = {
   stars: [number, number, number, number][];
   lines: Record<string, [number, number][][]>;
-  names: Record<string, { en: string; zh: string; rank: number; c: [number, number] }>;
+  names: Record<string, { n: Record<string, string>; rank: number; c: [number, number] }>;
   milkyWay: [number, number][][][];
 };
 const CAT = catalog as unknown as Cat;
@@ -120,7 +125,7 @@ const PLANETS: [Body, PlanetName][] = [
   [Body.Saturn, 'Saturn'],
 ];
 
-export function computeSky({ utc, latitude, longitude }: SkyInput): Sky {
+export function computeSky({ utc, latitude, longitude, localHour }: SkyInput): Sky {
   const time = MakeTime(utc);
   const observer = new Observer(latitude, longitude, 0);
   const rotJ = Rotation_EQJ_HOR(time, observer); // J2000 catalog -> horizon
@@ -141,8 +146,7 @@ export function computeSky({ utc, latitude, longitude }: SkyInput): Sky {
 
   const labels = Object.entries(CAT.names).map(([id, n]) => ({
     id,
-    en: n.en,
-    zh: n.zh,
+    names: n.n,
     rank: n.rank,
     pos: hj(n.c[0], n.c[1]),
   }));
@@ -206,8 +210,20 @@ export function computeSky({ utc, latitude, longitude }: SkyInput): Sky {
     moon,
     planets,
     twilight: twilightFor(sun.alt),
+    dayCurve: localHour === undefined ? [] : sunDayCurve(utc, observer, localHour),
     zodiac: zodiacFor(time),
   };
+}
+
+/** Sun altitude through the local civil day of `utc`, sampled every 15 minutes. */
+function sunDayCurve(utc: Date, observer: Observer, localHour: number): number[] {
+  const out: number[] = [];
+  for (let i = 0; i <= 96; i++) {
+    const t = MakeTime(new Date(utc.getTime() + (i / 4 - localHour) * 3600_000));
+    const eq = Equator(Body.Sun, t, observer, true, true);
+    out.push(Horizon(t, observer, eq.ra, eq.dec).altitude);
+  }
+  return out;
 }
 
 export type MoonPhaseName =

@@ -1,5 +1,7 @@
 # Star Map Prints
 
+<p align="center"><em>✦ Made for 云逸 ✦</em></p>
+
 English | [中文](README_cn.md)
 
 Design a fine-art poster of the real night sky above any place, at any moment.
@@ -48,5 +50,6 @@ In the repository settings, set **Pages → Source** to **GitHub Actions** once.
 - Place search: [Open-Meteo geocoding](https://open-meteo.com/en/docs/geocoding-api) (GeoNames, CC BY 4.0), with [OpenStreetMap Nominatim](https://nominatim.org/) © OpenStreetMap contributors as fallback.
 - Time zones: [@photostructure/tz-lookup](https://github.com/photostructure/tz-lookup).
 - Fonts: Cormorant Garamond, Jost, Noto Serif SC, Noto Sans SC (SIL Open Font License) via Google Fonts.
+- Seal script: [崇羲篆體 (Chongxi Seal)](https://xiaoxue.iis.sinica.edu.tw/chongxi/) © Academia Sinica, [CC BY-ND 3.0 TW](https://creativecommons.org/licenses/by-nd/3.0/tw/). Shipped unmodified in `public/fonts/`; see `public/fonts/LICENSE-chongxi_seal.txt`.
 
 MIT © 01iverx

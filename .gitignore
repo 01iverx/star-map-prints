@@ -4,9 +4,6 @@ node_modules/
 # build output
 dist/
 
-# private planning notes (kept local, never committed)
-birth_sky_studio_technical_plan.md
-
 # environment variables
 .env
 .env.*

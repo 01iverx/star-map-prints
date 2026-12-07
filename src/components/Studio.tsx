@@ -18,11 +18,16 @@ import {
   type DesignParts,
   type FrameId,
   type RingId,
+  type TextLayout,
+  type SealColor,
+  type SealScript,
 } from '../poster/config';
 import { Poster, pageSizeMm } from '../poster/Poster';
 import { formatCoordinates, formatMoment } from '../poster/format';
 import { exportPoster, type ExportFormat } from '../export/exporter';
-import { POSTER_TEXT, type Lang, type UIText } from '../i18n';
+import { LANGS, ensureFont, ensureLangFont, posterWords, type Lang, type UIT } from '../i18n';
+import { sealFontSpec, sealText } from '../poster/Signature';
+import { SEAL_FONT_CREDIT, sealGlyphs } from '../poster/sealScript';
 import { PlaceSearch } from './PlaceSearch';
 import { Lightbox } from './Lightbox';
 
@@ -99,7 +104,23 @@ function RingIcon({ id }: { id: RingId }) {
           <circle cx="24" cy="24" r="12.5" fill="none" stroke="currentColor" strokeWidth="1.2" />
         </>
       )}
-      {id !== 'plain' && (
+      {id === 'clock' && (
+        <>
+          <path d="M6.7 30 A18.5 18.5 0 0 1 41.3 30 L37.5 28.8 A14.5 14.5 0 0 0 10.5 28.8 Z" fill="currentColor" opacity="0.45" />
+          <circle cx="24" cy="24" r="14.5" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          <path d="M24 9.5V2.5" stroke="currentColor" strokeWidth="1.4" />
+        </>
+      )}
+      {id === 'orbit' && (
+        <>
+          <circle cx="24" cy="24" r="17.5" fill="none" stroke="currentColor" strokeWidth="0.8" strokeDasharray="1 2.4" />
+          <circle cx="24" cy="24" r="14.5" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          <circle cx="11.6" cy="11.6" r="2.4" fill="currentColor" />
+          <circle cx="40" cy="31" r="1.7" fill="none" stroke="currentColor" strokeWidth="0.8" />
+          <circle cx="31" cy="40.5" r="1.4" fill="currentColor" />
+        </>
+      )}
+      {(id === 'compass' || id === 'heritage') && (
         <g stroke="currentColor" strokeWidth="0.7">
           {[0, 45, 90, 135, 180, 225, 270, 315].map((d) => (
             <line key={d} x1="24" y1={id === 'compass' ? 4.5 : 3.5} x2="24" y2={id === 'compass' ? 7 : 6} transform={`rotate(${d} 24 24)`} />
@@ -123,6 +144,13 @@ function FrameIcon({ id }: { id: FrameId }) {
           <rect x="7" y="7" width="22" height="34" fill="none" stroke="currentColor" strokeWidth="0.5" />
         </>
       )}
+      {id === 'deco' && (
+        <g fill="none" stroke="currentColor">
+          <rect x="4" y="4" width="28" height="40" strokeWidth="0.5" />
+          <path d="M6.5 14V6.5H14M29.5 14V6.5H22M6.5 34V41.5H14M29.5 34V41.5H22" strokeWidth="1.4" />
+          <path d="M18 2.2L19.4 4L18 5.8L16.6 4Z" fill="currentColor" stroke="none" />
+        </g>
+      )}
     </svg>
   );
 }
@@ -138,7 +166,7 @@ const DesignThumb = memo(function DesignThumb({ config, sky, parts, id, label, o
   onPick: (parts: DesignParts) => void;
 }) {
   const preview = useMemo<PosterConfig>(
-    () => ({ ...config, ...parts, magLimit: 4.6, profile: 'screen', layers: { ...config.layers, glow: false, constellationNames: false, bodyLabels: false } }),
+    () => ({ ...config, ...parts, showSignature: false, magLimit: 4.6, profile: 'screen', layers: { ...config.layers, glow: false, constellationNames: false, bodyLabels: false } }),
     [config, parts],
   );
   return (
@@ -149,44 +177,70 @@ const DesignThumb = memo(function DesignThumb({ config, sky, parts, id, label, o
   );
 });
 
-function SkyFacts({ sky, t, lang, stars }: { sky: Sky; t: UIText; lang: Lang; stars: number }) {
-  const planets = sky.planets.filter((p) => p.alt > 0).map((p) => (lang === 'zh' ? ({ Mercury: '水星', Venus: '金星', Mars: '火星', Jupiter: '木星', Saturn: '土星' } as Record<string, string>)[p.name] : p.name));
-  const phase = POSTER_TEXT[lang].phase[moonPhaseName(sky.moon.phaseAngle)];
+function SkyFacts({ sky, t, lang, stars }: { sky: Sky; t: UIT; lang: Lang; stars: number }) {
+  const P = posterWords(lang);
+  const planets = sky.planets.filter((p) => p.alt > 0).map((p) => P.bodies[p.name]);
+  const phase = P.phase[moonPhaseName(sky.moon.phaseAngle)];
   return (
     <div className="facts">
-      <h4>{t.skyFacts}</h4>
+      <h4>{t('skyFacts')}</h4>
       <dl>
         <div>
           <dt>{stars.toLocaleString()}</dt>
-          <dd>{t.starsDrawn}</dd>
+          <dd>{t('starsDrawn')}</dd>
         </div>
         <div>
           <dt>{sky.sun.alt.toFixed(1)}°</dt>
-          <dd>{t.sunAlt}</dd>
+          <dd>{t('sunAlt')}</dd>
         </div>
         <div>
           <dt>{Math.round(sky.moon.illuminated * 100)}%</dt>
           <dd>
-            {t.moon} · {lang === 'zh' ? phase : phase.toLowerCase()} {sky.moon.alt < 0 ? '↓' : ''}
+            {t('moon')} · {phase} {sky.moon.alt < 0 ? '↓' : ''}
           </dd>
         </div>
         <div>
-          <dt>{planets.length ? planets.join(lang === 'zh' ? '、' : ', ') : t.none}</dt>
-          <dd>{t.planetsUp}</dd>
+          <dt>{planets.length ? planets.join(t('listSep')) : t('none')}</dt>
+          <dd>{t('planetsUp')}</dd>
         </div>
       </dl>
-      <p className="note">{t.twilight[sky.twilight]}</p>
-      <p className="note subtle">{t.viewNote}</p>
+      <p className="note">{t(`twilight.${sky.twilight}`)}</p>
+      <p className="note subtle">{t('viewNote')}</p>
     </div>
   );
 }
 
-export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
+export function Studio({ t, lang }: { t: UIT; lang: Lang }) {
   const [config, setConfig] = useState<PosterConfig>(DEFAULT_CONFIG);
   const [tab, setTab] = useState<Tab>('moment');
   const [busy, setBusy] = useState<ExportFormat | null>(null);
   const [message, setMessage] = useState('');
   const [zoom, setZoom] = useState(false);
+
+  // Seal script outlines, fetched (once, ~21 MB) only when a CJK seal in 篆书 is shown.
+  const [seal, setSeal] = useState<{ key: string; paths: string[] | null; state: 'idle' | 'loading' | 'ready' | 'missing' | 'error' }>({ key: '', paths: null, state: 'idle' });
+  const sealChars = sealText(config.signature.trim()).join('');
+  const wantZhuan = config.showSignature && config.showSeal && config.sealScript === 'zhuan' && /[\u3400-\u9fff\uf900-\ufaff]/.test(sealChars);
+  useEffect(() => {
+    if (!wantZhuan) return;
+    let live = true;
+    setSeal((s) => (s.key === sealChars && s.state === 'ready' ? s : { key: sealChars, paths: null, state: 'loading' }));
+    const timer = setTimeout(() => {
+      sealGlyphs(Array.from(sealChars))
+        .then((paths) => live && setSeal({ key: sealChars, paths, state: paths ? 'ready' : 'missing' }))
+        .catch(() => live && setSeal({ key: sealChars, paths: null, state: 'error' }));
+    }, 250);
+    return () => {
+      live = false;
+      clearTimeout(timer);
+    };
+  }, [wantZhuan, sealChars]);
+  const sealPathsNow = wantZhuan && seal.key === sealChars ? seal.paths : null;
+
+  // The signature and seal use a regular-script (楷书) face; load it when needed.
+  useEffect(() => {
+    if (config.showSignature) ensureFont(sealFontSpec(config.posterLang));
+  }, [config.showSignature, config.posterLang]);
   const current = matchDesign(config);
   const pickDesign = useCallback((parts: DesignParts) => setConfig((c) => ({ ...c, ...parts })), []);
   // Thumbnails only depend on the words and place, not on the design being edited.
@@ -236,8 +290,12 @@ export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
   }, [config.date, config.time, config.timeZone]);
 
   const sky = useMemo(
-    () => (utc ? computeSky({ utc, latitude: config.latitude, longitude: config.longitude }) : null),
-    [utc, config.latitude, config.longitude],
+    () => {
+      if (!utc) return null;
+      const [h, m] = config.time.split(':').map(Number);
+      return computeSky({ utc, latitude: config.latitude, longitude: config.longitude, localHour: h + m / 60 });
+    },
+    [utc, config.latitude, config.longitude, config.time],
   );
   const starCount = sky ? sky.stars.filter((s) => s.mag <= config.magLimit).length : 0;
 
@@ -265,6 +323,8 @@ export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
       const used = await exportPoster({
         svg: svgRef.current,
         font: config.font,
+        lang: config.posterLang,
+        extraFonts: config.showSignature ? [sealFontSpec(config.posterLang)] : [],
         format,
         widthMm: page.w,
         heightMm: page.h,
@@ -275,7 +335,7 @@ export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
       });
       if (format !== 'svg' && used < dpi - 1) setMessage(`${used} dpi`);
     } catch (e) {
-      setMessage(`${t.error}: ${(e as Error).message}`);
+      setMessage(`${t('error')}: ${(e as Error).message}`);
     } finally {
       setBusy(null);
     }
@@ -283,10 +343,10 @@ export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
 
   const offset = utc ? formatUtcOffset(timeZoneOffsetMinutes(utc, config.timeZone)) : '';
   const tabs: [Tab, string][] = [
-    ['moment', t.tabMoment],
-    ['words', t.tabWords],
-    ['design', t.tabDesign],
-    ['print', t.tabPrint],
+    ['moment', t('tabMoment')],
+    ['words', t('tabWords')],
+    ['design', t('tabDesign')],
+    ['print', t('tabPrint')],
   ];
 
   return (
@@ -294,32 +354,32 @@ export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
       <div className="stage">
         <div className="stage-inner">
           {sky ? (
-            <button type="button" className="poster-button" onClick={() => setZoom(true)} aria-label={t.zoom}>
-              <Poster ref={svgRef} config={config} sky={sky} className="poster" uid="live" />
+            <button type="button" className="poster-button" onClick={() => setZoom(true)} aria-label={t('zoom')}>
+              <Poster ref={svgRef} config={config} sky={sky} className="poster" uid="live" sealPaths={sealPathsNow} />
               <span className="zoom-hint" aria-hidden="true">
                 <svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.3" /><path d="M12.5 12.5L17 17M6 8.5h5M8.5 6v5" stroke="currentColor" strokeWidth="1.3" /></svg>
-                {t.zoom}
+                {t('zoom')}
               </span>
             </button>
           ) : (
-            <div className="poster-empty">{t.error}</div>
+            <div className="poster-empty">{t('error')}</div>
           )}
         </div>
         {zoom && sky && (
           <Lightbox
             ratio={pageSizeMm(config).h / pageSizeMm(config).w}
-            label={t.zoom}
-            closeLabel={t.close}
-            hint={t.zoomHint}
+            label={t('zoom')}
+            closeLabel={t('close')}
+            hint={t('zoomHint')}
             onClose={closeZoom}
           >
-            <Poster config={config} sky={sky} className="poster-zoom" uid="zoom" />
+            <Poster config={config} sky={sky} className="poster-zoom" uid="zoom" sealPaths={sealPathsNow} />
           </Lightbox>
         )}
-        <div className="profile-switch" role="radiogroup" aria-label={t.output}>
+        <div className="profile-switch" role="radiogroup" aria-label={t('output')}>
           {(Object.keys(PROFILES) as ProfileId[]).map((p) => (
             <button key={p} type="button" role="radio" aria-checked={config.profile === p} className={config.profile === p ? 'on' : ''} disabled={!!busy} onClick={() => set('profile', p)}>
-              {t.profiles[p]}
+              {t(`profiles.${p}`)}
             </button>
           ))}
         </div>
@@ -338,14 +398,14 @@ export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
         {tab === 'moment' && (
           <div className="tab-body">
             <div className="row">
-              <Field label={t.date}>
+              <Field label={t('date')}>
                 <input type="date" value={config.date} onChange={(e) => e.target.value && set('date', e.target.value)} />
               </Field>
-              <Field label={t.time}>
+              <Field label={t('time')}>
                 <input type="time" value={config.time} onChange={(e) => e.target.value && set('time', e.target.value)} />
               </Field>
             </div>
-            <Field label={t.place} group>
+            <Field label={t('place')} group>
               <PlaceSearch
                 value={config.placeLabel}
                 lang={config.posterLang}
@@ -358,18 +418,18 @@ export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
             </Field>
             <details className="advanced">
               <summary>
-                {t.adjustCoords}
+                {t('adjustCoords')}
                 <span>{config.timeZone} · {offset}</span>
               </summary>
               <div className="row">
-                <Field label={t.latitude}>
+                <Field label={t('latitude')}>
                   <CoordInput value={config.latitude} min={-90} max={90} onCommit={(v) => setCoords(v, config.longitude)} />
                 </Field>
-                <Field label={t.longitude}>
+                <Field label={t('longitude')}>
                   <CoordInput value={config.longitude} min={-180} max={180} onCommit={(v) => setCoords(config.latitude, v)} />
                 </Field>
               </div>
-              <Field label={t.timeZone}>
+              <Field label={t('timeZone')}>
                 <input list="tz-list" value={config.timeZone} className={tzError ? 'invalid' : ''} onChange={(e) => set('timeZone', e.target.value)} />
                 <datalist id="tz-list">
                   {TIME_ZONES.map((z) => (
@@ -378,40 +438,84 @@ export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
                 </datalist>
               </Field>
             </details>
-            {utc && <p className="note subtle">{t.utcIs} {utc.toISOString().slice(0, 16).replace('T', ' ')} UTC · {formatCoordinates(config.latitude, config.longitude, lang)}</p>}
+            {utc && <p className="note subtle">{t('utcIs')} {utc.toISOString().slice(0, 16).replace('T', ' ')} UTC · {formatCoordinates(config.latitude, config.longitude, lang)}</p>}
             {sky && <SkyFacts sky={sky} t={t} lang={lang} stars={starCount} />}
           </div>
         )}
 
         {tab === 'words' && (
           <div className="tab-body">
-            <Field label={t.title}>
+            <Field label={t('title')}>
               <input value={config.title} maxLength={60} onChange={(e) => setConfig((c) => ({ ...c, title: e.target.value, wordsEdited: true }))} />
             </Field>
-            <Field label={t.subtitle}>
+            <Field label={t('subtitle')}>
               <input value={config.subtitle} maxLength={80} onChange={(e) => setConfig((c) => ({ ...c, subtitle: e.target.value, wordsEdited: true }))} />
             </Field>
-            <Field label={t.locationLine} hint={t.placeLineHint}>
+            <Field label={t('locationLine')} hint={t('placeLineHint')}>
               <input value={config.locationLine} placeholder={config.placeLabel} maxLength={70} onChange={(e) => set('locationLine', e.target.value)} />
             </Field>
-            <Field label={t.dateLine} hint={t.auto}>
+            <Field label={t('dateLine')} hint={t('auto')}>
               <input value={config.dateLine} placeholder={formatMoment(config.date, config.time, config.posterLang)} maxLength={70} onChange={(e) => set('dateLine', e.target.value)} />
             </Field>
             <label className="check">
               <input type="checkbox" checked={config.showCoordinates} onChange={(e) => set('showCoordinates', e.target.checked)} />
-              <span>{t.showCoords}</span>
+              <span>{t('showCoords')}</span>
             </label>
-            <Field label={t.posterLang} group>
-              <div className="segmented">
-                {(['en', 'zh'] as const).map((l) => (
-                  <button key={l} type="button" className={config.posterLang === l ? 'on' : ''} onClick={() => {
-                      posterLangPicked.current = true;
-                      setConfig((c) => withPosterLang(c, l));
-                    }}>
-                    {l === 'en' ? 'English' : '中文'}
-                  </button>
+            <div className="signature-box">
+              <label className="check">
+                <input type="checkbox" checked={config.showSignature} onChange={(e) => set('showSignature', e.target.checked)} />
+                <span>{t('signatureToggle')}</span>
+              </label>
+              {config.showSignature && (
+                <>
+                  <Field label={t('signature')} hint={t('signatureHint')}>
+                    <input value={config.signature} maxLength={24} placeholder={t('signaturePlaceholder')} autoFocus onChange={(e) => set('signature', e.target.value)} />
+                  </Field>
+                  <label className="check">
+                    <input type="checkbox" checked={config.showSeal} onChange={(e) => set('showSeal', e.target.checked)} />
+                    <span>{t('sealToggle')}</span>
+                  </label>
+                  {config.showSeal && /[\u2e80-\u9fff\uac00-\ud7af]/.test(config.signature) && (
+                    <Field label={t('sealScript')} hint={config.sealScript === 'zhuan' ? `${seal.state === 'loading' ? t('sealLoading') + ' · ' : seal.state === 'missing' ? t('sealMissing') + ' · ' : seal.state === 'error' ? t('sealError') + ' · ' : ''}${SEAL_FONT_CREDIT}` : undefined} group>
+                      <div className="segmented">
+                        {(['zhuan', 'kai'] as SealScript[]).map((v) => (
+                          <button key={v} type="button" className={config.sealScript === v ? 'on' : ''} onClick={() => set('sealScript', v)}>
+                            {t(`sealScripts.${v}`)}
+                          </button>
+                        ))}
+                      </div>
+                    </Field>
+                  )}
+                  {config.showSeal && (
+                    <Field label={t('sealColor')} group>
+                      <div className="segmented">
+                        {(['theme', 'cinnabar'] as SealColor[]).map((v) => (
+                          <button key={v} type="button" className={config.sealColor === v ? 'on' : ''} onClick={() => set('sealColor', v)}>
+                            {t(`sealColors.${v}`)}
+                          </button>
+                        ))}
+                      </div>
+                    </Field>
+                  )}
+                </>
+              )}
+            </div>
+            <Field label={t('posterLang')}>
+              <select
+                value={config.posterLang}
+                onChange={(e) => {
+                  const l = e.target.value as Lang;
+                  posterLangPicked.current = true;
+                  ensureLangFont(l);
+                  setConfig((c) => withPosterLang(c, l));
+                }}
+              >
+                {LANGS.map((l) => (
+                  <option key={l.id} value={l.id} lang={l.html}>
+                    {l.name}
+                  </option>
                 ))}
-              </div>
+              </select>
             </Field>
           </div>
         )}
@@ -420,8 +524,8 @@ export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
           <div className="tab-body">
             <section className="designs" id="designs" aria-labelledby="designs-title">
               <div className="section-head">
-                <h3 id="designs-title">{t.designs}</h3>
-                <span>{t.designsHint}</span>
+                <h3 id="designs-title">{t('designs')}</h3>
+                <span>{t('designsHint')}</span>
               </div>
               {sky && (
                 <div className="design-grid">
@@ -432,7 +536,7 @@ export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
                       config={thumbBase}
                       sky={sky}
                       parts={d.parts}
-                      label={t.designNames[d.id]}
+                      label={t(`designNames.${d.id}`)}
                       on={current === d.id}
                       onPick={pickDesign}
                     />
@@ -443,71 +547,80 @@ export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
 
             <section className="custom" aria-labelledby="custom-title">
               <div className="section-head">
-                <h3 id="custom-title">{t.customize}</h3>
-                <span className={current ? 'badge' : 'badge on'}>{current ? t.designNames[current] : t.customBadge}</span>
+                <h3 id="custom-title">{t('customize')}</h3>
+                <span className={current ? 'badge' : 'badge on'}>{current ? t(`designNames.${current}`) : t('customBadge')}</span>
               </div>
-              <p className="note subtle">{t.customizeHint}</p>
+              <p className="note subtle">{t('customizeHint')}</p>
             </section>
 
-            <Field label={t.ring} group>
-              <div className="option-grid three">
-                {(['plain', 'compass', 'heritage'] as RingId[]).map((r) => (
+            <Field label={t('ring')} group>
+              <div className="option-grid five">
+                {(['clock', 'orbit', 'plain', 'compass', 'heritage'] as RingId[]).map((r) => (
                   <button key={r} type="button" className={config.ring === r ? 'option on' : 'option'} aria-pressed={config.ring === r} onClick={() => set('ring', r)}>
                     <RingIcon id={r} />
-                    <span>{t.rings[r]}</span>
+                    <span>{t(`rings.${r}`)}</span>
                   </button>
                 ))}
               </div>
             </Field>
-            <Field label={t.frame} group>
-              <div className="option-grid four">
-                {(['none', 'hairline', 'bold', 'double'] as FrameId[]).map((f) => (
+            <Field label={t('frame')} group>
+              <div className="option-grid five">
+                {(['deco', 'none', 'hairline', 'bold', 'double'] as FrameId[]).map((f) => (
                   <button key={f} type="button" className={config.frame === f ? 'option on' : 'option'} aria-pressed={config.frame === f} onClick={() => set('frame', f)}>
                     <FrameIcon id={f} />
-                    <span>{t.frames[f]}</span>
+                    <span>{t(`frames.${f}`)}</span>
                   </button>
                 ))}
               </div>
             </Field>
-            <Field label={t.legend} hint={t.legendHint} group>
+            <Field label={t('textLayout')} group>
+              <div className="segmented">
+                {(['centered', 'editorial'] as TextLayout[]).map((v) => (
+                  <button key={v} type="button" className={config.textLayout === v ? 'on' : ''} onClick={() => set('textLayout', v)}>
+                    {t(`textLayouts.${v}`)}
+                  </button>
+                ))}
+              </div>
+            </Field>
+            <Field label={t('legend')} hint={t('legendHint')} group>
               <div className="segmented">
                 {[true, false].map((v) => (
                   <button key={String(v)} type="button" className={config.legend === v ? 'on' : ''} onClick={() => set('legend', v)}>
-                    {v ? t.on : t.off}
+                    {v ? t('on') : t('off')}
                   </button>
                 ))}
               </div>
             </Field>
-            <Field label={t.palette} group>
+            <Field label={t('palette')} group>
               <div className="swatches">
                 {THEMES.map((th) => (
-                  <button key={th.id} type="button" className={config.theme === th.id ? 'swatch on' : 'swatch'} onClick={() => set('theme', th.id)} title={t.themes[th.id]}>
+                  <button key={th.id} type="button" className={config.theme === th.id ? 'swatch on' : 'swatch'} onClick={() => set('theme', th.id)} title={t(`themes.${th.id}`)}>
                     <span className="chip" style={{ background: th.base.paper, borderColor: th.base.accent }}>
                       <span style={{ background: th.base.accent }} />
                     </span>
-                    <em>{t.themes[th.id]}</em>
+                    <em>{t(`themes.${th.id}`)}</em>
                   </button>
                 ))}
               </div>
             </Field>
-            <Field label={t.typeface} group>
+            <Field label={t('typeface')} group>
               <div className="segmented">
                 {(['serif', 'sans'] as const).map((f) => (
                   <button key={f} type="button" className={config.font === f ? `on font-${f}` : `font-${f}`} onClick={() => set('font', f)}>
-                    {t.fonts[f]}
+                    {t(`fonts.${f}`)}
                   </button>
                 ))}
               </div>
             </Field>
-            <Field label={`${t.depth} · ${config.magLimit.toFixed(1)}`} hint={t.depthHint}>
+            <Field label={`${t('depth')} · ${config.magLimit.toFixed(1)}`} hint={t('depthHint')}>
               <input type="range" min={3.5} max={6} step={0.1} value={config.magLimit} onChange={(e) => set('magLimit', parseFloat(e.target.value))} />
             </Field>
             <fieldset className="layers">
-              <legend>{t.layers}</legend>
+              <legend>{t('layers')}</legend>
               {(Object.keys(config.layers) as (keyof Layers)[]).map((k) => (
                 <label key={k} className="check">
                   <input type="checkbox" checked={config.layers[k]} onChange={(e) => setLayer(k, e.target.checked)} />
-                  <span>{t.layerNames[k]}</span>
+                  <span>{t(`layerNames.${k}`)}</span>
                 </label>
               ))}
             </fieldset>
@@ -516,7 +629,7 @@ export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
 
         {tab === 'print' && (
           <div className="tab-body">
-            <Field label={t.size}>
+            <Field label={t('size')}>
               <select value={config.sizeId} disabled={!!busy} onChange={(e) => set('sizeId', e.target.value)}>
                 {SIZES.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -525,12 +638,12 @@ export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
                 ))}
               </select>
             </Field>
-            <Field label={t.output} hint={t.previewing} group>
+            <Field label={t('output')} hint={t('previewing')} group>
               <div className="profiles">
                 {(Object.keys(PROFILES) as ProfileId[]).map((p) => (
                   <button key={p} type="button" className={config.profile === p ? 'profile on' : 'profile'} disabled={!!busy} onClick={() => set('profile', p)}>
-                    <strong>{t.profiles[p]}</strong>
-                    <span>{t.profileNotes[p]}</span>
+                    <strong>{t(`profiles.${p}`)}</strong>
+                    <span>{t(`profileNotes.${p}`)}</span>
                   </button>
                 ))}
               </div>
@@ -538,14 +651,14 @@ export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
             <div className="downloads">
               {FORMATS[config.profile].map((f, i) => (
                 <button key={f} type="button" className={i === 0 ? 'btn primary' : 'btn'} disabled={!!busy || !sky} onClick={() => doExport(f)}>
-                  {busy === f ? t.working : `${t.download} ${t.formats[f]}`}
+                  {busy === f ? t('working') : `${t('download')} ${t(`formats.${f}`)}`}
                 </button>
               ))}
             </div>
             {message && <p className="note">{message}</p>}
-            <p className="note subtle">{t.exportNote}</p>
+            <p className="note subtle">{t('exportNote')}</p>
             <p className="note subtle">
-              {themeById(config.theme).dark && config.profile === 'home' ? t.profileNotes.home : ''}
+              {themeById(config.theme).dark && config.profile === 'home' ? t('profileNotes.home') : ''}
             </p>
           </div>
         )}

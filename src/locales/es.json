@@ -1,0 +1,269 @@
+{
+  "words": {
+    "title": "Un instante en el universo",
+    "subtitle": "Tu historia comienza en este instante",
+    "place": "Shenzhen, Guangdong, China"
+  },
+  "poster": {
+    "north": "Norte",
+    "east": "Este",
+    "south": "Sur",
+    "west": "Oeste",
+    "stars": "Estrellas",
+    "brightest": "Brillantes",
+    "faintest": "Tenues",
+    "constellations": "Constelaciones",
+    "ecliptic": "Eclíptica",
+    "moonPhase": "Fase lunar",
+    "starSign": "Signo zodiacal",
+    "phase": {
+      "new": "Luna nueva",
+      "waxingCrescent": "Creciente",
+      "firstQuarter": "Cuarto creciente",
+      "waxingGibbous": "Gibosa creciente",
+      "full": "Luna llena",
+      "waningGibbous": "Gibosa menguante",
+      "lastQuarter": "Cuarto menguante",
+      "waningCrescent": "Menguante"
+    },
+    "bodies": {
+      "Sun": "Sol",
+      "Moon": "Luna",
+      "Mercury": "Mercurio",
+      "Venus": "Venus",
+      "Mars": "Marte",
+      "Jupiter": "Júpiter",
+      "Saturn": "Saturno"
+    },
+    "zodiac": {
+      "Ari": "Aries",
+      "Tau": "Tauro",
+      "Gem": "Géminis",
+      "Cnc": "Cáncer",
+      "Leo": "Leo",
+      "Vir": "Virgo",
+      "Lib": "Libra",
+      "Sco": "Escorpio",
+      "Sgr": "Sagitario",
+      "Cap": "Capricornio",
+      "Aqr": "Acuario",
+      "Psc": "Piscis"
+    },
+    "winds": [
+      "N",
+      "NNE",
+      "NE",
+      "ENE",
+      "E",
+      "ESE",
+      "SE",
+      "SSE",
+      "S",
+      "SSO",
+      "SO",
+      "OSO",
+      "O",
+      "ONO",
+      "NO",
+      "NNO"
+    ],
+    "hemi": {
+      "n": "N",
+      "s": "S",
+      "e": "E",
+      "w": "O",
+      "prefix": false
+    },
+    "sunrise": "Amanecer",
+    "sunset": "Atardecer",
+    "designedBy": "Diseñado por {{name}}"
+  },
+  "ui": {
+    "brand": "Star Map Prints",
+    "navCreate": "Crear",
+    "navHow": "Cómo funciona",
+    "language": "Idioma",
+    "heroKicker": "Astronomía real · Láminas artísticas",
+    "heroTitle": "El cielo, tal como fue.",
+    "heroLead": "Elige un momento y un lugar. Calculamos cada estrella, la Luna y los planetas sobre ese horizonte y los componemos en una lámina digna del recuerdo.",
+    "heroCta": "Diseña tu mapa estelar",
+    "browseDesigns": "Ver diseños",
+    "tabMoment": "Momento",
+    "tabWords": "Textos",
+    "tabDesign": "Diseño",
+    "tabPrint": "Impresión",
+    "date": "Fecha",
+    "time": "Hora local",
+    "place": "Lugar",
+    "placeHint": "Busca una ciudad o dirección",
+    "searching": "Buscando…",
+    "noResults": "No se encontraron lugares",
+    "searchUnavailable": "La búsqueda de lugares no está disponible ahora. Introduce la latitud y la longitud abajo.",
+    "latitude": "Latitud",
+    "longitude": "Longitud",
+    "timeZone": "Zona horaria",
+    "utcIs": "Tiempo universal",
+    "adjustCoords": "Coordenadas y zona horaria",
+    "skyFacts": "Aquel cielo",
+    "starsDrawn": "estrellas sobre el horizonte",
+    "sunAlt": "Altura del Sol",
+    "moon": "Luna",
+    "planetsUp": "Planetas visibles",
+    "none": "ninguno",
+    "listSep": ", ",
+    "viewNote": "Vista del cielo local: toda la bóveda sobre el horizonte, centrada en el cénit, como tumbado boca arriba con la cabeza al norte.",
+    "twilight": {
+      "day": "De día: el Sol estaba arriba; estas estrellas estaban sobre el horizonte pero ocultas por la luz del día.",
+      "civil": "Crepúsculo civil: solo se verían las estrellas y planetas más brillantes.",
+      "nautical": "Crepúsculo náutico: empezaban a salir las estrellas brillantes.",
+      "astronomical": "Crepúsculo astronómico: casi oscuridad total.",
+      "night": "Plena noche: un cielo oscuro."
+    },
+    "title": "Título",
+    "subtitle": "Mensaje",
+    "locationLine": "Línea del lugar",
+    "dateLine": "Línea de la fecha",
+    "auto": "Déjalo vacío para usar el texto automático",
+    "placeLineHint": "Déjalo vacío para usar el lugar buscado. Los nombres aparecen en el idioma de la lámina.",
+    "showCoords": "Imprimir coordenadas",
+    "posterLang": "Idioma de la lámina",
+    "designs": "Diseños",
+    "designsHint": "Empieza con un estilo y hazlo tuyo",
+    "designNames": {
+      "twilight": "Crepúsculo",
+      "orrery": "Planetario",
+      "aurora": "Aurora",
+      "solstice": "Solsticio",
+      "atlas": "Atlas",
+      "classic": "Clásico",
+      "heritage": "Herencia",
+      "noir": "Noir",
+      "observatory": "Observatorio",
+      "ivory": "Galería",
+      "minimal": "Minimal",
+      "modern": "Moderno"
+    },
+    "customize": "Diseño personalizado",
+    "customBadge": "El tuyo",
+    "customizeHint": "Combina libremente anillo, marco, leyenda, paleta y tipografía. Cada cambio se ve en la vista previa.",
+    "ring": "Anillo",
+    "rings": {
+      "plain": "Liso",
+      "compass": "Brújula",
+      "heritage": "Graduado",
+      "clock": "Día y noche",
+      "orbit": "Planetas"
+    },
+    "frame": "Marco",
+    "frames": {
+      "none": "Ninguno",
+      "hairline": "Fino",
+      "bold": "Grueso",
+      "double": "Doble",
+      "deco": "Déco"
+    },
+    "legend": "Leyenda",
+    "legendHint": "Tamaño de estrellas, fase lunar y signo en las esquinas superiores",
+    "on": "Mostrar",
+    "off": "Ocultar",
+    "palette": "Paleta",
+    "themes": {
+      "midnight": "Medianoche",
+      "noir": "Negro y oro",
+      "navy": "Marino",
+      "emerald": "Esmeralda",
+      "dusk": "Ocaso",
+      "bordeaux": "Burdeos",
+      "champagne": "Champán",
+      "ivory": "Marfil"
+    },
+    "typeface": "Tipografía",
+    "fonts": {
+      "serif": "Serif · Cormorant",
+      "sans": "Sans · Jost"
+    },
+    "layers": "Capas",
+    "layerNames": {
+      "constellations": "Líneas de constelaciones",
+      "constellationNames": "Nombres de constelaciones",
+      "grid": "Cuadrícula de coordenadas",
+      "milkyWay": "Vía Láctea",
+      "ecliptic": "Eclíptica",
+      "bodies": "Luna y planetas",
+      "bodyLabels": "Nombres de planetas",
+      "trueColor": "Colores reales de las estrellas",
+      "glow": "Brillo en estrellas brillantes"
+    },
+    "depth": "Profundidad",
+    "depthHint": "Magnitud más débil dibujada. 6 es el límite a simple vista bajo un cielo oscuro.",
+    "size": "Tamaño",
+    "output": "Destino",
+    "profiles": {
+      "screen": "Pantalla",
+      "photo": "Copia fotográfica",
+      "press": "Imprenta",
+      "home": "Impresora"
+    },
+    "profileNotes": {
+      "screen": "Móviles, monitores y compartir. Colores exactos, archivo ligero.",
+      "photo": "Laboratorios y papel fotográfico. 300 dpi, negros elevados para conservar el detalle, líneas finas engrosadas.",
+      "press": "Imprentas profesionales. PDF con 3 mm de sangrado y marcas de corte, 300 dpi, grosores y opacidades aptos para trama.",
+      "home": "Impresoras de oficina. Cambia a papel blanco y tinta oscura para imprimir nítido sin llenar la página de tinta."
+    },
+    "previewing": "La vista previa muestra este resultado.",
+    "download": "Descargar",
+    "formats": {
+      "png": "Imagen PNG",
+      "jpg": "Imagen JPEG",
+      "pdf": "PDF para imprimir",
+      "svg": "Vector SVG"
+    },
+    "working": "Preparando…",
+    "exportNote": "Colores en sRGB. Las imprentas convierten a su propio perfil CMYK; pide una prueba en tamaños grandes.",
+    "zoom": "Ver a tamaño completo",
+    "close": "Cerrar",
+    "zoomHint": "Rueda o + / − para ampliar · arrastra para mover · Esc para cerrar",
+    "howTitle": "Cómo funciona",
+    "how": [
+      [
+        "Posiciones reales",
+        "Más de 5.000 estrellas catalogadas, corregidas por precesión a tu fecha, con el Sol, la Luna y los planetas de Astronomy Engine."
+      ],
+      [
+        "Tus palabras",
+        "Nombres, un mensaje y el lugar en serif clásica o sans moderna, en ocho idiomas."
+      ],
+      [
+        "Lista para imprimir",
+        "Exportaciones pensadas para pantallas, laboratorios, imprentas e impresoras, de A4 a 50 × 70 cm."
+      ]
+    ],
+    "madeBy": "Diseñado y creado por",
+    "sourceCode": "Código fuente",
+    "footer": "Estrellas: base HYG vía d3-celestial. Efemérides: Astronomy Engine. Lugares: GeoNames vía Open-Meteo y OpenStreetMap Nominatim. Escritura sigilar: 崇羲篆體 © Academia Sinica (CC BY-ND 3.0 TW).",
+    "error": "Algo salió mal",
+    "textLayout": "Disposición",
+    "textLayouts": {
+      "centered": "Centrada",
+      "editorial": "Editorial"
+    },
+    "signatureToggle": "Añadir la firma del diseñador",
+    "signature": "Nombre del diseñador",
+    "signaturePlaceholder": "Tu nombre",
+    "signatureHint": "Firmado en la esquina inferior derecha: «Diseñado por …».",
+    "sealToggle": "Añadir un sello",
+    "sealColor": "Color del sello",
+    "sealColors": {
+      "theme": "Color de la lámina",
+      "cinnabar": "Rojo cinabrio"
+    },
+    "sealScript": "Escritura del sello",
+    "sealScripts": {
+      "zhuan": "Sigilar",
+      "kai": "Regular"
+    },
+    "sealLoading": "Cargando la escritura sigilar (solo la primera vez)…",
+    "sealMissing": "Algunos caracteres no tienen forma sigilar; se usa la regular",
+    "sealError": "No se pudo cargar la sigilar; se usa la regular"
+  }
+}

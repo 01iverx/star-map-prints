@@ -24,10 +24,12 @@ export function computeLayout(ring: RingId, legend: boolean, ratio: number): Lay
     plain: { Ro: 375, Ri: 375 },
     compass: { Ro: 390, Ri: 352 },
     heritage: { Ro: 368, Ri: 296 },
+    clock: { Ro: 388, Ri: 330 },
+    orbit: { Ro: 386, Ri: 336 },
   }[ring];
   // A legend sits in the top corners, so the chart moves down to make room.
   const cyShare = legend ? 0.415 : ring === 'plain' ? 0.37 : 0.385;
-  const cy = Math.max(cyShare * H, inset + shape.Ro + (legend ? 115 : 45));
+  const cy = Math.max(cyShare * H, inset + shape.Ro + (legend ? 115 : ring === 'clock' || ring === 'orbit' ? 58 : 45));
   const bottom = cy + shape.Ro;
   const space = H - inset - bottom;
   return {

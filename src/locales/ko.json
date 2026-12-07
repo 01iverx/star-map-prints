@@ -1,0 +1,269 @@
+{
+  "words": {
+    "title": "우주의 이 순간",
+    "subtitle": "당신의 이야기는 이 순간부터 시작됩니다",
+    "place": "선전, 광둥성, 중국"
+  },
+  "poster": {
+    "north": "북",
+    "east": "동",
+    "south": "남",
+    "west": "서",
+    "stars": "별",
+    "brightest": "밝음",
+    "faintest": "어두움",
+    "constellations": "별자리",
+    "ecliptic": "황도",
+    "moonPhase": "달의 위상",
+    "starSign": "탄생 별자리",
+    "phase": {
+      "new": "삭",
+      "waxingCrescent": "초승달",
+      "firstQuarter": "상현달",
+      "waxingGibbous": "차오르는 달",
+      "full": "보름달",
+      "waningGibbous": "기우는 달",
+      "lastQuarter": "하현달",
+      "waningCrescent": "그믐달"
+    },
+    "bodies": {
+      "Sun": "태양",
+      "Moon": "달",
+      "Mercury": "수성",
+      "Venus": "금성",
+      "Mars": "화성",
+      "Jupiter": "목성",
+      "Saturn": "토성"
+    },
+    "zodiac": {
+      "Ari": "양자리",
+      "Tau": "황소자리",
+      "Gem": "쌍둥이자리",
+      "Cnc": "게자리",
+      "Leo": "사자자리",
+      "Vir": "처녀자리",
+      "Lib": "천칭자리",
+      "Sco": "전갈자리",
+      "Sgr": "궁수자리",
+      "Cap": "염소자리",
+      "Aqr": "물병자리",
+      "Psc": "물고기자리"
+    },
+    "winds": [
+      "북",
+      "북북동",
+      "북동",
+      "동북동",
+      "동",
+      "동남동",
+      "남동",
+      "남남동",
+      "남",
+      "남남서",
+      "남서",
+      "서남서",
+      "서",
+      "서북서",
+      "북서",
+      "북북서"
+    ],
+    "hemi": {
+      "n": "북위",
+      "s": "남위",
+      "e": "동경",
+      "w": "서경",
+      "prefix": true
+    },
+    "sunrise": "일출",
+    "sunset": "일몰",
+    "designedBy": "{{name}} 디자인"
+  },
+  "ui": {
+    "brand": "Star Map Prints",
+    "navCreate": "만들기",
+    "navHow": "작동 원리",
+    "language": "언어",
+    "heroKicker": "실제 천문 계산 · 파인아트 프린트",
+    "heroTitle": "그날의 하늘, 그대로.",
+    "heroLead": "순간과 장소를 고르세요. 그 지평선 위의 모든 별과 달, 행성을 계산해 추억에 어울리는 한 장의 포스터로 담아 드립니다.",
+    "heroCta": "별자리 지도 디자인하기",
+    "browseDesigns": "디자인 둘러보기",
+    "tabMoment": "순간",
+    "tabWords": "문구",
+    "tabDesign": "디자인",
+    "tabPrint": "인쇄",
+    "date": "날짜",
+    "time": "현지 시각",
+    "place": "장소",
+    "placeHint": "도시나 주소로 검색",
+    "searching": "검색 중…",
+    "noResults": "장소를 찾을 수 없습니다",
+    "searchUnavailable": "지금은 장소 검색에 연결할 수 없습니다. 아래에 위도와 경도를 입력하세요.",
+    "latitude": "위도",
+    "longitude": "경도",
+    "timeZone": "시간대",
+    "utcIs": "협정 세계시",
+    "adjustCoords": "좌표와 시간대",
+    "skyFacts": "그날의 하늘",
+    "starsDrawn": "개의 별이 지평선 위에",
+    "sunAlt": "태양 고도",
+    "moon": "달",
+    "planetsUp": "보이는 행성",
+    "none": "없음",
+    "listSep": ", ",
+    "viewNote": "현지 하늘: 천정을 중심으로 지평선 위의 하늘 전체를 담았습니다. 북쪽으로 머리를 두고 누워서 올려다본 모습입니다.",
+    "twilight": {
+      "day": "낮: 해가 떠 있어 별은 지평선 위에 있었지만 햇빛에 가려 보이지 않았습니다.",
+      "civil": "시민 박명: 가장 밝은 별과 행성만 보였을 것입니다.",
+      "nautical": "항해 박명: 밝은 별들이 하나둘 나타나던 때입니다.",
+      "astronomical": "천문 박명: 거의 완전히 어두운 하늘입니다.",
+      "night": "밤: 어두운 밤하늘입니다."
+    },
+    "title": "제목",
+    "subtitle": "메시지",
+    "locationLine": "장소 줄",
+    "dateLine": "날짜 줄",
+    "auto": "비워 두면 자동으로 채워집니다",
+    "placeLineHint": "비워 두면 검색한 지명을 씁니다. 지명은 포스터 언어로 표시됩니다.",
+    "showCoords": "좌표 인쇄",
+    "posterLang": "포스터 언어",
+    "designs": "디자인",
+    "designsHint": "하나를 고른 뒤 취향대로 바꿔 보세요",
+    "designNames": {
+      "twilight": "트와일라잇",
+      "orrery": "오러리",
+      "aurora": "오로라",
+      "solstice": "솔스티스",
+      "atlas": "아틀라스",
+      "classic": "클래식",
+      "heritage": "헤리티지",
+      "noir": "누아르",
+      "observatory": "천문대",
+      "ivory": "갤러리",
+      "minimal": "미니멀",
+      "modern": "모던"
+    },
+    "customize": "맞춤 디자인",
+    "customBadge": "나만의 디자인",
+    "customizeHint": "외곽 링, 테두리, 범례, 색상, 글꼴을 자유롭게 조합하세요. 바꾸는 즉시 미리보기에 나타납니다.",
+    "ring": "외곽 링",
+    "rings": {
+      "plain": "기본",
+      "compass": "방위 눈금",
+      "heritage": "다중 눈금",
+      "clock": "낮과 밤 다이얼",
+      "orbit": "행성 링"
+    },
+    "frame": "테두리",
+    "frames": {
+      "none": "없음",
+      "hairline": "가는 선",
+      "bold": "굵은 선",
+      "double": "이중선",
+      "deco": "아르데코"
+    },
+    "legend": "범례",
+    "legendHint": "위쪽 두 모서리에 별 밝기, 달의 위상, 탄생 별자리 표시",
+    "on": "표시",
+    "off": "숨기기",
+    "palette": "색상",
+    "themes": {
+      "midnight": "미드나잇",
+      "noir": "누아르 & 골드",
+      "navy": "네이비",
+      "emerald": "에메랄드",
+      "dusk": "황혼",
+      "bordeaux": "보르도",
+      "champagne": "샴페인 골드",
+      "ivory": "아이보리"
+    },
+    "typeface": "글꼴",
+    "fonts": {
+      "serif": "명조 · Cormorant",
+      "sans": "고딕 · Jost"
+    },
+    "layers": "레이어",
+    "layerNames": {
+      "constellations": "별자리 선",
+      "constellationNames": "별자리 이름",
+      "grid": "좌표 격자",
+      "milkyWay": "은하수",
+      "ecliptic": "황도",
+      "bodies": "달과 행성",
+      "bodyLabels": "행성 이름",
+      "trueColor": "별의 실제 색",
+      "glow": "밝은 별 빛번짐"
+    },
+    "depth": "별의 깊이",
+    "depthHint": "그릴 가장 어두운 등급. 어두운 하늘에서 맨눈의 한계는 6등급입니다.",
+    "size": "인쇄 크기",
+    "output": "용도",
+    "profiles": {
+      "screen": "화면",
+      "photo": "사진 인화",
+      "press": "인쇄소",
+      "home": "가정용 프린터"
+    },
+    "profileNotes": {
+      "screen": "휴대폰, 모니터, 공유용. 색상 그대로, 가벼운 파일.",
+      "photo": "사진관과 인화지용. 300 dpi, 어두운 부분을 살짝 올려 뭉개짐을 막고 가는 선을 굵게 합니다.",
+      "press": "전문 인쇄소용. 3 mm 도련과 재단선이 있는 PDF, 300 dpi, 망점 인쇄에 맞는 선 굵기와 농도.",
+      "home": "사무실·가정용 프린터. 흰 종이에 진한 잉크로 바꿔 페이지를 잉크로 채우지 않고 선명하게 인쇄합니다."
+    },
+    "previewing": "미리보기는 이 용도의 결과입니다.",
+    "download": "다운로드",
+    "formats": {
+      "png": "PNG 이미지",
+      "jpg": "JPEG 이미지",
+      "pdf": "인쇄용 PDF",
+      "svg": "SVG 벡터"
+    },
+    "working": "만드는 중…",
+    "exportNote": "색상은 sRGB입니다. 인쇄소에서 자체 CMYK로 변환합니다. 큰 크기는 교정 인쇄를 권합니다.",
+    "zoom": "원본 크기로 보기",
+    "close": "닫기",
+    "zoomHint": "스크롤 또는 + / − 로 확대·축소 · 드래그로 이동 · Esc 로 닫기",
+    "howTitle": "작동 원리",
+    "how": [
+      [
+        "실제 위치",
+        "5,000개가 넘는 별을 그날에 맞춰 세차 보정하고, 태양·달·행성은 Astronomy Engine 천체력으로 계산합니다."
+      ],
+      [
+        "당신의 문구",
+        "이름, 메시지, 장소를 클래식 명조나 모던 고딕으로. 8개 언어를 지원합니다."
+      ],
+      [
+        "바로 인쇄",
+        "화면, 사진관, 인쇄소, 가정용 프린터에 각각 맞춰 A4부터 50 × 70 cm까지."
+      ]
+    ],
+    "madeBy": "디자인 · 개발",
+    "sourceCode": "소스 코드",
+    "footer": "별 데이터: HYG 데이터베이스(d3-celestial 경유). 천체력: Astronomy Engine. 장소: GeoNames(Open-Meteo 경유), OpenStreetMap Nominatim. 전서: 崇羲篆體 © 중앙연구원(CC BY-ND 3.0 TW).",
+    "error": "문제가 발생했습니다",
+    "textLayout": "문구 배치",
+    "textLayouts": {
+      "centered": "가운데",
+      "editorial": "에디토리얼"
+    },
+    "signatureToggle": "디자이너 낙관 넣기",
+    "signature": "디자이너 이름",
+    "signaturePlaceholder": "이름",
+    "signatureHint": "오른쪽 아래에 \"○○ 디자인\"으로 서명합니다.",
+    "sealToggle": "인장 추가",
+    "sealColor": "인장 색",
+    "sealColors": {
+      "theme": "포스터 색상",
+      "cinnabar": "주홍색"
+    },
+    "sealScript": "인장 글꼴",
+    "sealScripts": {
+      "zhuan": "전서",
+      "kai": "해서"
+    },
+    "sealLoading": "전서 글꼴을 불러오는 중(처음 한 번만)…",
+    "sealMissing": "전서 글자가 없는 글자가 있어 해서를 씁니다",
+    "sealError": "전서 글꼴을 불러오지 못해 해서를 씁니다"
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "words": {
+    "title": "Ein Augenblick im Universum",
+    "subtitle": "Deine Geschichte beginnt in diesem Augenblick",
+    "place": "Shenzhen, Guangdong, China"
+  },
+  "poster": {
+    "north": "Nord",
+    "east": "Ost",
+    "south": "Süd",
+    "west": "West",
+    "stars": "Sterne",
+    "brightest": "Hell",
+    "faintest": "Schwach",
+    "constellations": "Sternbilder",
+    "ecliptic": "Ekliptik",
+    "moonPhase": "Mondphase",
+    "starSign": "Sternzeichen",
+    "phase": {
+      "new": "Neumond",
+      "waxingCrescent": "Zunehmende Sichel",
+      "firstQuarter": "Erstes Viertel",
+      "waxingGibbous": "Zunehmender Mond",
+      "full": "Vollmond",
+      "waningGibbous": "Abnehmender Mond",
+      "lastQuarter": "Letztes Viertel",
+      "waningCrescent": "Abnehmende Sichel"
+    },
+    "bodies": {
+      "Sun": "Sonne",
+      "Moon": "Mond",
+      "Mercury": "Merkur",
+      "Venus": "Venus",
+      "Mars": "Mars",
+      "Jupiter": "Jupiter",
+      "Saturn": "Saturn"
+    },
+    "zodiac": {
+      "Ari": "Widder",
+      "Tau": "Stier",
+      "Gem": "Zwillinge",
+      "Cnc": "Krebs",
+      "Leo": "Löwe",
+      "Vir": "Jungfrau",
+      "Lib": "Waage",
+      "Sco": "Skorpion",
+      "Sgr": "Schütze",
+      "Cap": "Steinbock",
+      "Aqr": "Wassermann",
+      "Psc": "Fische"
+    },
+    "winds": [
+      "N",
+      "NNO",
+      "NO",
+      "ONO",
+      "O",
+      "OSO",
+      "SO",
+      "SSO",
+      "S",
+      "SSW",
+      "SW",
+      "WSW",
+      "W",
+      "WNW",
+      "NW",
+      "NNW"
+    ],
+    "hemi": {
+      "n": "N",
+      "s": "S",
+      "e": "O",
+      "w": "W",
+      "prefix": false
+    },
+    "sunrise": "Aufgang",
+    "sunset": "Untergang",
+    "designedBy": "Gestaltet von {{name}}"
+  },
+  "ui": {
+    "brand": "Star Map Prints",
+    "navCreate": "Gestalten",
+    "navHow": "So funktioniert’s",
+    "language": "Sprache",
+    "heroKicker": "Echte Astronomie · Kunstdrucke",
+    "heroTitle": "Der Himmel, genau wie er war.",
+    "heroLead": "Wähle einen Moment und einen Ort. Wir berechnen jeden Stern, den Mond und die Planeten über diesem Horizont und setzen sie in einen Druck, der der Erinnerung würdig ist.",
+    "heroCta": "Sternkarte gestalten",
+    "browseDesigns": "Designs ansehen",
+    "tabMoment": "Moment",
+    "tabWords": "Texte",
+    "tabDesign": "Design",
+    "tabPrint": "Druck",
+    "date": "Datum",
+    "time": "Ortszeit",
+    "place": "Ort",
+    "placeHint": "Stadt oder Adresse suchen",
+    "searching": "Suche…",
+    "noResults": "Keine Orte gefunden",
+    "searchUnavailable": "Die Ortssuche ist gerade nicht erreichbar. Gib unten Breiten- und Längengrad ein.",
+    "latitude": "Breitengrad",
+    "longitude": "Längengrad",
+    "timeZone": "Zeitzone",
+    "utcIs": "Weltzeit",
+    "adjustCoords": "Koordinaten & Zeitzone",
+    "skyFacts": "Dieser Himmel",
+    "starsDrawn": "Sterne über dem Horizont",
+    "sunAlt": "Sonnenhöhe",
+    "moon": "Mond",
+    "planetsUp": "Sichtbare Planeten",
+    "none": "keine",
+    "listSep": ", ",
+    "viewNote": "Lokale Himmelsansicht: die ganze Kuppel über dem Horizont, um den Zenit zentriert, wie auf dem Rücken liegend mit dem Kopf nach Norden.",
+    "twilight": {
+      "day": "Tagsüber: Die Sonne stand am Himmel; die Sterne waren über dem Horizont, aber vom Tageslicht verdeckt.",
+      "civil": "Bürgerliche Dämmerung: Nur die hellsten Sterne und Planeten wären zu sehen gewesen.",
+      "nautical": "Nautische Dämmerung: Die hellen Sterne kamen hervor.",
+      "astronomical": "Astronomische Dämmerung: fast völlige Dunkelheit.",
+      "night": "Tiefe Nacht: ein dunkler Himmel."
+    },
+    "title": "Titel",
+    "subtitle": "Botschaft",
+    "locationLine": "Ortszeile",
+    "dateLine": "Datumszeile",
+    "auto": "Leer lassen für den automatischen Text",
+    "placeLineHint": "Leer lassen, um den gesuchten Ort zu verwenden. Ortsnamen erscheinen in der Postersprache.",
+    "showCoords": "Koordinaten drucken",
+    "posterLang": "Postersprache",
+    "designs": "Designs",
+    "designsHint": "Mit einem Stil beginnen und ihn anpassen",
+    "designNames": {
+      "twilight": "Dämmerung",
+      "orrery": "Planetarium",
+      "aurora": "Aurora",
+      "solstice": "Sonnenwende",
+      "atlas": "Atlas",
+      "classic": "Klassisch",
+      "heritage": "Heritage",
+      "noir": "Noir",
+      "observatory": "Sternwarte",
+      "ivory": "Galerie",
+      "minimal": "Minimal",
+      "modern": "Modern"
+    },
+    "customize": "Eigenes Design",
+    "customBadge": "Dein eigenes",
+    "customizeHint": "Ring, Rahmen, Legende, Farben und Schrift frei kombinieren. Jede Änderung erscheint sofort in der Vorschau.",
+    "ring": "Kartenring",
+    "rings": {
+      "plain": "Schlicht",
+      "compass": "Kompass",
+      "heritage": "Skaliert",
+      "clock": "Tag & Nacht",
+      "orbit": "Planeten"
+    },
+    "frame": "Rahmen",
+    "frames": {
+      "none": "Keiner",
+      "hairline": "Fein",
+      "bold": "Kräftig",
+      "double": "Doppelt",
+      "deco": "Art déco"
+    },
+    "legend": "Legende",
+    "legendHint": "Sterngrößen, Mondphase und Sternzeichen in den oberen Ecken",
+    "on": "Zeigen",
+    "off": "Ausblenden",
+    "palette": "Farben",
+    "themes": {
+      "midnight": "Mitternacht",
+      "noir": "Schwarz & Gold",
+      "navy": "Marine",
+      "emerald": "Smaragd",
+      "dusk": "Abendrot",
+      "bordeaux": "Bordeaux",
+      "champagne": "Champagner",
+      "ivory": "Elfenbein"
+    },
+    "typeface": "Schrift",
+    "fonts": {
+      "serif": "Serif · Cormorant",
+      "sans": "Sans · Jost"
+    },
+    "layers": "Ebenen",
+    "layerNames": {
+      "constellations": "Sternbildlinien",
+      "constellationNames": "Sternbildnamen",
+      "grid": "Koordinatennetz",
+      "milkyWay": "Milchstraße",
+      "ecliptic": "Ekliptik",
+      "bodies": "Mond & Planeten",
+      "bodyLabels": "Planetennamen",
+      "trueColor": "Echte Sternfarben",
+      "glow": "Leuchten heller Sterne"
+    },
+    "depth": "Sterntiefe",
+    "depthHint": "Schwächste gezeichnete Helligkeit. 6 ist die Grenze mit bloßem Auge bei dunklem Himmel.",
+    "size": "Druckformat",
+    "output": "Gedacht für",
+    "profiles": {
+      "screen": "Bildschirm",
+      "photo": "Fotoabzug",
+      "press": "Druckerei",
+      "home": "Drucker"
+    },
+    "profileNotes": {
+      "screen": "Handys, Monitore und Teilen. Exakte Farben, kleine Datei.",
+      "photo": "Fotolabore und Fotopapier. 300 dpi, angehobene Tiefen gegen absaufendes Schwarz, verstärkte Haarlinien.",
+      "press": "Professionelle Druckereien. PDF mit 3 mm Beschnitt und Schnittmarken, 300 dpi, rastertaugliche Linienstärken und Deckkraft.",
+      "home": "Büro- und Heimdrucker. Wechselt zu weißem Papier mit dunkler Tinte – scharf, ohne die Seite mit Tinte zu fluten."
+    },
+    "previewing": "Die Vorschau zeigt diese Ausgabe.",
+    "download": "Herunterladen",
+    "formats": {
+      "png": "PNG-Bild",
+      "jpg": "JPEG-Bild",
+      "pdf": "Druck-PDF",
+      "svg": "SVG-Vektor"
+    },
+    "working": "Wird erstellt…",
+    "exportNote": "Farben sind sRGB. Druckereien wandeln in ihr eigenes CMYK-Profil um; bei großen Formaten einen Proof anfordern.",
+    "zoom": "In voller Größe ansehen",
+    "close": "Schließen",
+    "zoomHint": "Scrollen oder + / − zum Zoomen · ziehen zum Verschieben · Esc zum Schließen",
+    "howTitle": "So funktioniert’s",
+    "how": [
+      [
+        "Echte Positionen",
+        "Über 5.000 katalogisierte Sterne, präzessionskorrigiert auf dein Datum, dazu Sonne, Mond und Planeten aus der Astronomy-Engine-Ephemeride."
+      ],
+      [
+        "Deine Worte",
+        "Namen, eine Botschaft und der Ort in klassischer Serif oder moderner Sans, in acht Sprachen."
+      ],
+      [
+        "Druckfertig",
+        "Exporte für Bildschirm, Fotolabor, Druckerei und Heimdrucker, von A4 bis 50 × 70 cm."
+      ]
+    ],
+    "madeBy": "Gestaltet & entwickelt von",
+    "sourceCode": "Quellcode",
+    "footer": "Sterndaten: HYG-Datenbank über d3-celestial. Ephemeriden: Astronomy Engine. Orte: GeoNames über Open-Meteo und OpenStreetMap Nominatim. Siegelschrift: 崇羲篆體 © Academia Sinica (CC BY-ND 3.0 TW).",
+    "error": "Etwas ist schiefgelaufen",
+    "textLayout": "Textlayout",
+    "textLayouts": {
+      "centered": "Zentriert",
+      "editorial": "Editorial"
+    },
+    "signatureToggle": "Gestalter-Signatur hinzufügen",
+    "signature": "Name des Gestalters",
+    "signaturePlaceholder": "Dein Name",
+    "signatureHint": "Unten rechts signiert: „Gestaltet von …“.",
+    "sealToggle": "Siegel hinzufügen",
+    "sealColor": "Siegelfarbe",
+    "sealColors": {
+      "theme": "Posterfarbe",
+      "cinnabar": "Zinnoberrot"
+    },
+    "sealScript": "Siegelschrift",
+    "sealScripts": {
+      "zhuan": "Siegelschrift",
+      "kai": "Regelschrift"
+    },
+    "sealLoading": "Siegelschrift wird geladen (nur beim ersten Mal)…",
+    "sealMissing": "Einige Zeichen fehlen in der Siegelschrift; Regelschrift wird verwendet",
+    "sealError": "Siegelschrift nicht ladbar; Regelschrift wird verwendet"
+  }
+}

@@ -1,19 +1,22 @@
 import { useEffect, useState } from 'react';
-import { UI, type Lang, type UIText } from './i18n';
+import { useTranslation } from 'react-i18next';
+import i18n, { LANGS, ensureLangFont, isLang, langInfo, type Lang } from './i18n';
 import { Studio } from './components/Studio';
 
 const initialLang = (): Lang => {
   const saved = localStorage.getItem('smp-lang');
-  return saved === 'zh' || saved === 'en' ? saved : 'en';
+  return isLang(saved) ? saved : 'en';
 };
 
 export function App() {
   const [lang, setLang] = useState<Lang>(initialLang);
-  const t: UIText = UI[lang];
+  const { t } = useTranslation('translation', { keyPrefix: 'ui' });
 
   useEffect(() => {
     localStorage.setItem('smp-lang', lang);
-    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.documentElement.lang = langInfo(lang).html;
+    ensureLangFont(lang);
+    void i18n.changeLanguage(lang);
   }, [lang]);
 
   return (
@@ -24,28 +27,39 @@ export function App() {
             <circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" strokeWidth="0.8" />
             <path d="M12 5.5L13.4 10.6L18.5 12L13.4 13.4L12 18.5L10.6 13.4L5.5 12L10.6 10.6Z" fill="currentColor" />
           </svg>
-          {t.brand}
+          {t('brand')}
         </a>
         <nav>
-          <a href="#create">{t.navCreate}</a>
-          <a href="#how">{t.navHow}</a>
-          <button type="button" className="lang" onClick={() => setLang(lang === 'en' ? 'zh' : 'en')} aria-label="Switch language">
-            {lang === 'en' ? '中文' : 'EN'}
-          </button>
+          <a href="#create">{t('navCreate')}</a>
+          <a href="#how">{t('navHow')}</a>
+          <label className="lang">
+            <span className="sr-only">{t('language')}</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" />
+              <path d="M1.5 8h13M8 1.5c2 2 2.6 4 2.6 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.4 5.5 5.4 8S6 12.5 8 14.5" fill="none" stroke="currentColor" />
+            </svg>
+            <select value={lang} onChange={(e) => isLang(e.target.value) && setLang(e.target.value)}>
+              {LANGS.map((l) => (
+                <option key={l.id} value={l.id} lang={l.html}>
+                  {l.name}
+                </option>
+              ))}
+            </select>
+          </label>
         </nav>
       </header>
 
       <main id="top">
         <section className="hero">
-          <p className="kicker">{t.heroKicker}</p>
-          <h1>{t.heroTitle}</h1>
-          <p className="lead">{t.heroLead}</p>
+          <p className="kicker">{t('heroKicker')}</p>
+          <h1>{t('heroTitle')}</h1>
+          <p className="lead">{t('heroLead')}</p>
           <div className="hero-ctas">
             <a className="btn primary" href="#create">
-              {t.heroCta}
+              {t('heroCta')}
             </a>
             <a className="btn" href="#designs">
-              {t.browseDesigns}
+              {t('browseDesigns')}
             </a>
           </div>
         </section>
@@ -53,9 +67,9 @@ export function App() {
         <Studio t={t} lang={lang} />
 
         <section className="how" id="how">
-          <h2>{t.howTitle}</h2>
+          <h2>{t('howTitle')}</h2>
           <div className="how-grid">
-            {t.how.map(([title, body], i) => (
+            {(t('how', { returnObjects: true }) as string[][]).map(([title, body], i) => (
               <article key={title}>
                 <span className="how-num">0{i + 1}</span>
                 <h3>{title}</h3>
@@ -68,7 +82,7 @@ export function App() {
 
       <footer className="footer">
         <a className="author" href="https://github.com/01iverx" target="_blank" rel="noopener noreferrer">
-          <span>{t.madeBy}</span>
+          <span>{t('madeBy')}</span>
           <svg viewBox="0 0 16 16" aria-hidden="true">
             <path
               fill="currentColor"
@@ -77,10 +91,10 @@ export function App() {
           </svg>
           <strong>01iverx</strong>
         </a>
-        <p>{t.footer}</p>
+        <p>{t('footer')}</p>
         <p>
           <a href="https://github.com/01iverx/star-map-prints" target="_blank" rel="noopener noreferrer">
-            {t.sourceCode}
+            {t('sourceCode')}
           </a>{' '}
           · MIT © {new Date().getFullYear()} 01iverx
         </p>

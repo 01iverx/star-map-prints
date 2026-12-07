@@ -1,10 +1,15 @@
 // Poster configuration, colour system and output profiles.
 
-export type RingId = 'plain' | 'compass' | 'heritage';
-export type FrameId = 'none' | 'hairline' | 'bold' | 'double';
-export type ThemeId = 'midnight' | 'noir' | 'navy' | 'emerald' | 'ivory';
+export type RingId = 'plain' | 'compass' | 'heritage' | 'clock' | 'orbit';
+export type FrameId = 'none' | 'hairline' | 'bold' | 'double' | 'deco';
+export type TextLayout = 'centered' | 'editorial';
+export type SealColor = 'theme' | 'cinnabar';
+export type SealScript = 'zhuan' | 'kai';
+export type ThemeId = 'midnight' | 'noir' | 'navy' | 'emerald' | 'dusk' | 'bordeaux' | 'champagne' | 'ivory';
 export type FontId = 'serif' | 'sans';
-export type PosterLang = 'en' | 'zh';
+import { LANGS, defaultWords, type Lang } from '../i18n';
+
+export type PosterLang = Lang;
 export type ProfileId = 'screen' | 'photo' | 'press' | 'home';
 
 export interface Palette {
@@ -48,6 +53,27 @@ export const THEMES: Theme[] = [
     dark: true,
     base: { paper: '#0d1c18', ink: '#efe9da', line: '#a9bcb3', accent: '#cdb57e', milky: '#d7e6df' },
     paperPrint: { paper: '#ffffff', ink: '#0d1c18', line: '#536b62', accent: '#7f6a3a', milky: '#7d948b' },
+  },
+  {
+    // Our own: deep plum night with rose-gold ink.
+    id: 'dusk',
+    dark: true,
+    base: { paper: '#1b1422', ink: '#f6ede8', line: '#cbb5c0', accent: '#dba893', milky: '#ead6dc' },
+    paperPrint: { paper: '#ffffff', ink: '#2a1d2c', line: '#6f5a68', accent: '#9a5d48', milky: '#8f7b88' },
+  },
+  {
+    // Deep wine with champagne gold.
+    id: 'bordeaux',
+    dark: true,
+    base: { paper: '#2a0e17', ink: '#f7ebe0', line: '#d2b4ab', accent: '#e2c48f', milky: '#f0dcd2' },
+    paperPrint: { paper: '#ffffff', ink: '#3a121e', line: '#7a525b', accent: '#8a6a30', milky: '#9a7f86' },
+  },
+  {
+    // Champagne gold paper with espresso ink and antique-bronze accents.
+    id: 'champagne',
+    dark: false,
+    base: { paper: '#e6d5b0', ink: '#2a2015', line: '#6b5737', accent: '#7c5a22', milky: '#8a7146' },
+    paperPrint: { paper: '#ffffff', ink: '#2a2015', line: '#6b5737', accent: '#7c5a22', milky: '#8a7146' },
   },
   {
     id: 'ivory',
@@ -147,6 +173,16 @@ export interface PosterConfig {
   // Design
   ring: RingId;
   frame: FrameId;
+  textLayout: TextLayout;
+  /** Optional designer's mark: a small seal and "Designed by …" in the corner. */
+  showSignature: boolean;
+  signature: string;
+  /** Add a small seal beside the signature. */
+  showSeal: boolean;
+  /** Seal colour: the poster's accent (default) or traditional cinnabar red. */
+  sealColor: SealColor;
+  /** Seal lettering: small seal script (篆书) or regular script (楷书). */
+  sealScript: SealScript;
   legend: boolean;
   theme: ThemeId;
   font: FontId;
@@ -158,18 +194,26 @@ export interface PosterConfig {
 }
 
 /** The parts of a design that a preset sets together. */
-export type DesignParts = Pick<PosterConfig, 'ring' | 'frame' | 'legend' | 'theme' | 'font'>;
-export type DesignId = 'atlas' | 'classic' | 'heritage' | 'noir' | 'minimal' | 'observatory' | 'ivory' | 'modern';
+export type DesignParts = Pick<PosterConfig, 'ring' | 'frame' | 'legend' | 'theme' | 'font' | 'textLayout'>;
+export type DesignId =
+  | 'atlas' | 'classic' | 'heritage' | 'noir' | 'minimal' | 'observatory' | 'ivory' | 'modern'
+  | 'twilight' | 'orrery' | 'aurora' | 'solstice';
 
+const C = 'centered' as const;
+const E = 'editorial' as const;
 export const DESIGNS: { id: DesignId; parts: DesignParts }[] = [
-  { id: 'atlas', parts: { ring: 'compass', frame: 'hairline', legend: true, theme: 'midnight', font: 'serif' } },
-  { id: 'classic', parts: { ring: 'plain', frame: 'bold', legend: false, theme: 'midnight', font: 'serif' } },
-  { id: 'heritage', parts: { ring: 'heritage', frame: 'double', legend: false, theme: 'navy', font: 'serif' } },
-  { id: 'noir', parts: { ring: 'compass', frame: 'double', legend: false, theme: 'noir', font: 'serif' } },
-  { id: 'observatory', parts: { ring: 'heritage', frame: 'hairline', legend: true, theme: 'emerald', font: 'serif' } },
-  { id: 'ivory', parts: { ring: 'compass', frame: 'hairline', legend: false, theme: 'ivory', font: 'serif' } },
-  { id: 'minimal', parts: { ring: 'plain', frame: 'none', legend: false, theme: 'midnight', font: 'sans' } },
-  { id: 'modern', parts: { ring: 'plain', frame: 'hairline', legend: true, theme: 'noir', font: 'sans' } },
+  { id: 'atlas', parts: { ring: 'compass', frame: 'hairline', legend: true, theme: 'midnight', font: 'serif', textLayout: C } },
+  { id: 'classic', parts: { ring: 'plain', frame: 'bold', legend: false, theme: 'midnight', font: 'serif', textLayout: C } },
+  { id: 'heritage', parts: { ring: 'heritage', frame: 'double', legend: false, theme: 'navy', font: 'serif', textLayout: C } },
+  { id: 'noir', parts: { ring: 'compass', frame: 'double', legend: false, theme: 'noir', font: 'serif', textLayout: C } },
+  { id: 'observatory', parts: { ring: 'heritage', frame: 'hairline', legend: true, theme: 'emerald', font: 'serif', textLayout: C } },
+  { id: 'ivory', parts: { ring: 'compass', frame: 'hairline', legend: false, theme: 'ivory', font: 'serif', textLayout: C } },
+  { id: 'minimal', parts: { ring: 'plain', frame: 'none', legend: false, theme: 'midnight', font: 'sans', textLayout: C } },
+  { id: 'modern', parts: { ring: 'plain', frame: 'hairline', legend: true, theme: 'noir', font: 'sans', textLayout: E } },
+  { id: 'twilight', parts: { ring: 'clock', frame: 'deco', legend: false, theme: 'dusk', font: 'serif', textLayout: E } },
+  { id: 'orrery', parts: { ring: 'orbit', frame: 'hairline', legend: true, theme: 'navy', font: 'serif', textLayout: C } },
+  { id: 'aurora', parts: { ring: 'orbit', frame: 'deco', legend: false, theme: 'emerald', font: 'sans', textLayout: E } },
+  { id: 'solstice', parts: { ring: 'clock', frame: 'double', legend: false, theme: 'ivory', font: 'serif', textLayout: C } },
 ];
 
 /** The preset the config matches exactly, if any. */
@@ -178,15 +222,14 @@ export function matchDesign(c: PosterConfig): DesignId | null {
   return d ? d.id : null;
 }
 
-/** Default title and message for each poster language. */
-export const DEFAULT_WORDS: Record<PosterLang, { title: string; subtitle: string }> = {
-  en: { title: 'A Moment in the Universe', subtitle: 'Your story begins at this moment' },
-  zh: { title: '宇宙中的这一刻', subtitle: '你的故事，从这一刻开始' },
-};
-
 /** Switches poster language; untouched default words follow it. */
 export function withPosterLang(c: PosterConfig, lang: PosterLang): PosterConfig {
-  return c.wordsEdited ? { ...c, posterLang: lang } : { ...c, posterLang: lang, ...DEFAULT_WORDS[lang] };
+  const next = { ...c, posterLang: lang };
+  // The sample place is translated too, as long as it is still the sample.
+  if (LANGS.some((l) => defaultWords(l.id).place === c.placeLabel)) next.placeLabel = defaultWords(lang).place;
+  if (c.wordsEdited) return next;
+  const { title, subtitle } = defaultWords(lang);
+  return { ...next, title, subtitle };
 }
 
 export const DEFAULT_CONFIG: PosterConfig = {
@@ -206,8 +249,14 @@ export const DEFAULT_CONFIG: PosterConfig = {
   ring: 'compass',
   frame: 'hairline',
   legend: true,
+  textLayout: 'centered',
   theme: 'midnight',
   font: 'serif',
+  showSignature: false,
+  signature: '',
+  showSeal: false,
+  sealColor: 'theme',
+  sealScript: 'zhuan',
   magLimit: 5.8,
   layers: {
     constellations: true,

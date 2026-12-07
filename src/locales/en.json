@@ -1,0 +1,269 @@
+{
+  "words": {
+    "title": "A Moment in the Universe",
+    "subtitle": "Your story begins at this moment",
+    "place": "Shenzhen, Guangdong, China"
+  },
+  "poster": {
+    "north": "North",
+    "east": "East",
+    "south": "South",
+    "west": "West",
+    "stars": "Stars",
+    "brightest": "Brightest",
+    "faintest": "Faintest",
+    "constellations": "Constellations",
+    "ecliptic": "Ecliptic",
+    "moonPhase": "Moon phase",
+    "starSign": "Star sign",
+    "phase": {
+      "new": "New moon",
+      "waxingCrescent": "Waxing crescent",
+      "firstQuarter": "First quarter",
+      "waxingGibbous": "Waxing gibbous",
+      "full": "Full moon",
+      "waningGibbous": "Waning gibbous",
+      "lastQuarter": "Last quarter",
+      "waningCrescent": "Waning crescent"
+    },
+    "bodies": {
+      "Sun": "Sun",
+      "Moon": "Moon",
+      "Mercury": "Mercury",
+      "Venus": "Venus",
+      "Mars": "Mars",
+      "Jupiter": "Jupiter",
+      "Saturn": "Saturn"
+    },
+    "zodiac": {
+      "Ari": "Aries",
+      "Tau": "Taurus",
+      "Gem": "Gemini",
+      "Cnc": "Cancer",
+      "Leo": "Leo",
+      "Vir": "Virgo",
+      "Lib": "Libra",
+      "Sco": "Scorpio",
+      "Sgr": "Sagittarius",
+      "Cap": "Capricorn",
+      "Aqr": "Aquarius",
+      "Psc": "Pisces"
+    },
+    "winds": [
+      "N",
+      "NNE",
+      "NE",
+      "ENE",
+      "E",
+      "ESE",
+      "SE",
+      "SSE",
+      "S",
+      "SSW",
+      "SW",
+      "WSW",
+      "W",
+      "WNW",
+      "NW",
+      "NNW"
+    ],
+    "hemi": {
+      "n": "N",
+      "s": "S",
+      "e": "E",
+      "w": "W",
+      "prefix": false
+    },
+    "sunrise": "Sunrise",
+    "sunset": "Sunset",
+    "designedBy": "Designed by {{name}}"
+  },
+  "ui": {
+    "brand": "Star Map Prints",
+    "navCreate": "Create",
+    "navHow": "How it works",
+    "language": "Language",
+    "heroKicker": "Real astronomy · Fine-art prints",
+    "heroTitle": "The sky, exactly as it was.",
+    "heroLead": "Choose a moment and a place. We compute every star, the Moon and the planets above that horizon, then set them into a print worthy of the memory.",
+    "heroCta": "Design your star map",
+    "browseDesigns": "Browse designs",
+    "tabMoment": "Moment",
+    "tabWords": "Words",
+    "tabDesign": "Design",
+    "tabPrint": "Print",
+    "date": "Date",
+    "time": "Local time",
+    "place": "Place",
+    "placeHint": "Search a city, town or address",
+    "searching": "Searching…",
+    "noResults": "No places found",
+    "searchUnavailable": "Place search is unreachable right now. Enter the latitude and longitude below.",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "timeZone": "Time zone",
+    "utcIs": "Universal time",
+    "adjustCoords": "Coordinates & time zone",
+    "skyFacts": "That sky",
+    "starsDrawn": "stars above the horizon",
+    "sunAlt": "Sun altitude",
+    "moon": "Moon",
+    "planetsUp": "Planets up",
+    "none": "none",
+    "listSep": ", ",
+    "viewNote": "Local sky view: the full dome above the horizon, centred on the zenith, as seen lying on your back facing north.",
+    "twilight": {
+      "day": "Daytime: the Sun was up, so these stars were above the horizon but hidden by daylight.",
+      "civil": "Civil twilight: only the brightest stars and planets would have been visible.",
+      "nautical": "Nautical twilight: bright stars were coming out.",
+      "astronomical": "Astronomical twilight: nearly full darkness.",
+      "night": "Full night: a dark sky."
+    },
+    "title": "Title",
+    "subtitle": "Message",
+    "locationLine": "Place line",
+    "dateLine": "Date line",
+    "auto": "Leave empty to use the automatic text",
+    "placeLineHint": "Leave empty to use the searched place name. Search names come in the poster language.",
+    "showCoords": "Print coordinates",
+    "posterLang": "Poster language",
+    "designs": "Designs",
+    "designsHint": "Start from a look, then make it yours",
+    "designNames": {
+      "twilight": "Twilight",
+      "orrery": "Orrery",
+      "aurora": "Aurora",
+      "solstice": "Solstice",
+      "atlas": "Atlas",
+      "classic": "Classic",
+      "heritage": "Heritage",
+      "noir": "Noir",
+      "observatory": "Observatory",
+      "ivory": "Gallery",
+      "minimal": "Minimal",
+      "modern": "Modern"
+    },
+    "customize": "Custom design",
+    "customBadge": "Your own",
+    "customizeHint": "Mix any chart ring, frame, legend, palette and typeface. Every change shows in the preview.",
+    "ring": "Chart ring",
+    "rings": {
+      "plain": "Plain",
+      "compass": "Compass",
+      "heritage": "Graduated",
+      "clock": "Day & night",
+      "orbit": "Planets"
+    },
+    "frame": "Frame",
+    "frames": {
+      "none": "None",
+      "hairline": "Fine",
+      "bold": "Bold",
+      "double": "Double",
+      "deco": "Deco"
+    },
+    "legend": "Legend",
+    "legendHint": "Star sizes, Moon phase and star sign in the top corners",
+    "on": "Show",
+    "off": "Hide",
+    "palette": "Palette",
+    "themes": {
+      "midnight": "Midnight",
+      "noir": "Noir & Gold",
+      "navy": "Navy",
+      "emerald": "Emerald",
+      "dusk": "Dusk",
+      "bordeaux": "Bordeaux",
+      "champagne": "Champagne",
+      "ivory": "Ivory"
+    },
+    "typeface": "Typeface",
+    "fonts": {
+      "serif": "Serif · Cormorant",
+      "sans": "Sans · Jost"
+    },
+    "layers": "Layers",
+    "layerNames": {
+      "constellations": "Constellation lines",
+      "constellationNames": "Constellation names",
+      "grid": "Coordinate grid",
+      "milkyWay": "Milky Way",
+      "ecliptic": "Ecliptic",
+      "bodies": "Moon & planets",
+      "bodyLabels": "Planet labels",
+      "trueColor": "True star colours",
+      "glow": "Glow on bright stars"
+    },
+    "depth": "Star depth",
+    "depthHint": "Faintest magnitude drawn. 6 is the naked-eye limit under a dark sky.",
+    "size": "Print size",
+    "output": "Made for",
+    "profiles": {
+      "screen": "Screen",
+      "photo": "Photo print",
+      "press": "Print shop",
+      "home": "Home printer"
+    },
+    "profileNotes": {
+      "screen": "Phones, monitors and sharing. Exact colours, light file.",
+      "photo": "Photo labs and photo paper. 300 dpi, lifted blacks so deep shadows keep their detail, hairlines thickened to survive.",
+      "press": "Professional printers. PDF with 3 mm bleed and crop marks, 300 dpi, halftone-safe line weights and opacities.",
+      "home": "Office and home printers. Turns the poster to white paper with dark ink so it prints crisp without flooding the page."
+    },
+    "previewing": "The preview shows this output.",
+    "download": "Download",
+    "formats": {
+      "png": "PNG image",
+      "jpg": "JPEG image",
+      "pdf": "PDF for print",
+      "svg": "SVG vector"
+    },
+    "working": "Preparing…",
+    "exportNote": "Colours are sRGB. Print shops convert to their own CMYK profile; ask for a proof on large sizes.",
+    "zoom": "View full size",
+    "close": "Close",
+    "zoomHint": "Scroll or use + / − to zoom · drag to move · Esc to close",
+    "howTitle": "How it works",
+    "how": [
+      [
+        "Real positions",
+        "Over 5,000 catalogued stars, precessed to your date, with the Sun, Moon and planets from the Astronomy Engine ephemeris."
+      ],
+      [
+        "Your words",
+        "Names, a message and the place in classic serif or modern sans type, in eight languages."
+      ],
+      [
+        "Ready to print",
+        "Exports tuned for screens, photo labs, print shops and home printers, from A4 to 50 × 70 cm."
+      ]
+    ],
+    "madeBy": "Designed & built by",
+    "sourceCode": "Source code",
+    "footer": "Star data: HYG database via d3-celestial. Ephemeris: Astronomy Engine. Places: GeoNames via Open-Meteo and OpenStreetMap Nominatim. Seal script: 崇羲篆體 © Academia Sinica (CC BY-ND 3.0 TW).",
+    "error": "Something went wrong",
+    "textLayout": "Text layout",
+    "textLayouts": {
+      "centered": "Centered",
+      "editorial": "Editorial"
+    },
+    "signatureToggle": "Add a designer's mark",
+    "signature": "Designer's name",
+    "signaturePlaceholder": "Your name",
+    "signatureHint": "Signed in the lower-right corner as “Designed by …”.",
+    "sealToggle": "Add a seal",
+    "sealColor": "Seal colour",
+    "sealColors": {
+      "theme": "Poster accent",
+      "cinnabar": "Cinnabar red"
+    },
+    "sealScript": "Seal lettering",
+    "sealScripts": {
+      "zhuan": "Seal script",
+      "kai": "Regular script"
+    },
+    "sealLoading": "Loading seal script (first time only)…",
+    "sealMissing": "Some characters have no seal-script form; using regular script",
+    "sealError": "Could not load seal script; using regular script"
+  }
+}

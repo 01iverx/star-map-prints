@@ -1,0 +1,269 @@
+{
+  "words": {
+    "title": "宇宙の、この瞬間",
+    "subtitle": "あなたの物語は、この瞬間から始まる",
+    "place": "深圳, 広東省, 中国"
+  },
+  "poster": {
+    "north": "北",
+    "east": "東",
+    "south": "南",
+    "west": "西",
+    "stars": "恒星",
+    "brightest": "明るい",
+    "faintest": "暗い",
+    "constellations": "星座",
+    "ecliptic": "黄道",
+    "moonPhase": "月相",
+    "starSign": "誕生星座",
+    "phase": {
+      "new": "新月",
+      "waxingCrescent": "三日月",
+      "firstQuarter": "上弦の月",
+      "waxingGibbous": "十三夜月",
+      "full": "満月",
+      "waningGibbous": "寝待月",
+      "lastQuarter": "下弦の月",
+      "waningCrescent": "有明月"
+    },
+    "bodies": {
+      "Sun": "太陽",
+      "Moon": "月",
+      "Mercury": "水星",
+      "Venus": "金星",
+      "Mars": "火星",
+      "Jupiter": "木星",
+      "Saturn": "土星"
+    },
+    "zodiac": {
+      "Ari": "牡羊座",
+      "Tau": "牡牛座",
+      "Gem": "双子座",
+      "Cnc": "蟹座",
+      "Leo": "獅子座",
+      "Vir": "乙女座",
+      "Lib": "天秤座",
+      "Sco": "蠍座",
+      "Sgr": "射手座",
+      "Cap": "山羊座",
+      "Aqr": "水瓶座",
+      "Psc": "魚座"
+    },
+    "winds": [
+      "北",
+      "北北東",
+      "北東",
+      "東北東",
+      "東",
+      "東南東",
+      "南東",
+      "南南東",
+      "南",
+      "南南西",
+      "南西",
+      "西南西",
+      "西",
+      "西北西",
+      "北西",
+      "北北西"
+    ],
+    "hemi": {
+      "n": "北緯",
+      "s": "南緯",
+      "e": "東経",
+      "w": "西経",
+      "prefix": true
+    },
+    "sunrise": "日の出",
+    "sunset": "日の入り",
+    "designedBy": "{{name}} デザイン"
+  },
+  "ui": {
+    "brand": "Star Map Prints",
+    "navCreate": "作成する",
+    "navHow": "しくみ",
+    "language": "言語",
+    "heroKicker": "本物の天文計算 · アートプリント",
+    "heroTitle": "あの日の星空を、そのままに。",
+    "heroLead": "日時と場所を選んでください。その地平線の上にあったすべての星、月、惑星を計算し、思い出にふさわしい一枚に仕上げます。",
+    "heroCta": "星図をデザインする",
+    "browseDesigns": "デザインを見る",
+    "tabMoment": "日時",
+    "tabWords": "文字",
+    "tabDesign": "デザイン",
+    "tabPrint": "印刷",
+    "date": "日付",
+    "time": "現地時刻",
+    "place": "場所",
+    "placeHint": "都市名や住所で検索",
+    "searching": "検索中…",
+    "noResults": "場所が見つかりません",
+    "searchUnavailable": "現在、場所検索に接続できません。下に緯度と経度を入力してください。",
+    "latitude": "緯度",
+    "longitude": "経度",
+    "timeZone": "タイムゾーン",
+    "utcIs": "協定世界時",
+    "adjustCoords": "座標とタイムゾーン",
+    "skyFacts": "その夜空",
+    "starsDrawn": "個の星が地平線の上に",
+    "sunAlt": "太陽の高度",
+    "moon": "月",
+    "planetsUp": "見えている惑星",
+    "none": "なし",
+    "listSep": "、",
+    "viewNote": "その場所の空：天頂を中心に地平線より上の空全体を描いています。北を頭にして仰向けに見上げた向きです。",
+    "twilight": {
+      "day": "昼間：太陽が出ていたため、星は地平線の上にあっても日の光で見えませんでした。",
+      "civil": "常用薄明：見えたのは最も明るい星と惑星だけです。",
+      "nautical": "航海薄明：明るい星が見え始める頃です。",
+      "astronomical": "天文薄明：ほぼ真っ暗な空です。",
+      "night": "夜：暗い夜空です。"
+    },
+    "title": "タイトル",
+    "subtitle": "メッセージ",
+    "locationLine": "場所の行",
+    "dateLine": "日付の行",
+    "auto": "空欄なら自動で入ります",
+    "placeLineHint": "空欄なら検索した地名を使います。地名はポスターの言語で表示されます。",
+    "showCoords": "座標を印刷する",
+    "posterLang": "ポスターの言語",
+    "designs": "デザイン",
+    "designsHint": "まず一つ選び、好みに合わせて調整",
+    "designNames": {
+      "twilight": "トワイライト",
+      "orrery": "オーラリー",
+      "aurora": "オーロラ",
+      "solstice": "ソルスティス",
+      "atlas": "アトラス",
+      "classic": "クラシック",
+      "heritage": "ヘリテージ",
+      "noir": "ノワール",
+      "observatory": "天文台",
+      "ivory": "ギャラリー",
+      "minimal": "ミニマル",
+      "modern": "モダン"
+    },
+    "customize": "カスタムデザイン",
+    "customBadge": "オリジナル",
+    "customizeHint": "外周リング、枠、凡例、配色、書体を自由に組み合わせられます。変更はすぐプレビューに反映されます。",
+    "ring": "外周リング",
+    "rings": {
+      "plain": "シンプル",
+      "compass": "方位目盛",
+      "heritage": "多重目盛",
+      "clock": "昼夜ダイヤル",
+      "orbit": "惑星リング"
+    },
+    "frame": "枠",
+    "frames": {
+      "none": "なし",
+      "hairline": "細線",
+      "bold": "太線",
+      "double": "二重線",
+      "deco": "アールデコ"
+    },
+    "legend": "凡例",
+    "legendHint": "上の両隅に星の明るさ、月相、誕生星座を表示",
+    "on": "表示",
+    "off": "非表示",
+    "palette": "配色",
+    "themes": {
+      "midnight": "ミッドナイト",
+      "noir": "ノワール＆ゴールド",
+      "navy": "ネイビー",
+      "emerald": "エメラルド",
+      "dusk": "夕暮れ",
+      "bordeaux": "ボルドー",
+      "champagne": "シャンパンゴールド",
+      "ivory": "アイボリー"
+    },
+    "typeface": "書体",
+    "fonts": {
+      "serif": "明朝 · Cormorant",
+      "sans": "ゴシック · Jost"
+    },
+    "layers": "レイヤー",
+    "layerNames": {
+      "constellations": "星座線",
+      "constellationNames": "星座名",
+      "grid": "座標グリッド",
+      "milkyWay": "天の川",
+      "ecliptic": "黄道",
+      "bodies": "月と惑星",
+      "bodyLabels": "惑星名",
+      "trueColor": "星の本当の色",
+      "glow": "明るい星の光彩"
+    },
+    "depth": "星の深さ",
+    "depthHint": "描く星の最も暗い等級。暗い空での肉眼の限界は 6 等です。",
+    "size": "印刷サイズ",
+    "output": "用途",
+    "profiles": {
+      "screen": "画面",
+      "photo": "写真プリント",
+      "press": "印刷所",
+      "home": "家庭用プリンター"
+    },
+    "profileNotes": {
+      "screen": "スマホ、モニター、共有用。色はそのまま、軽いファイル。",
+      "photo": "写真店や写真用紙向け。300 dpi、暗部を少し持ち上げて潰れを防ぎ、細線を太くして印刷に残します。",
+      "press": "プロの印刷所向け。塗り足し 3 mm とトンボ付きの PDF、300 dpi、網点印刷に耐える線幅と濃度。",
+      "home": "オフィスや家庭用プリンター向け。白い紙に濃いインクで、ページ全体をインクで埋めずにくっきり印刷します。"
+    },
+    "previewing": "プレビューはこの用途の仕上がりです。",
+    "download": "ダウンロード",
+    "formats": {
+      "png": "PNG 画像",
+      "jpg": "JPEG 画像",
+      "pdf": "印刷用 PDF",
+      "svg": "SVG ベクター"
+    },
+    "working": "作成中…",
+    "exportNote": "色は sRGB です。印刷所が自社の CMYK に変換します。大きなサイズは校正刷りをおすすめします。",
+    "zoom": "原寸で見る",
+    "close": "閉じる",
+    "zoomHint": "スクロールまたは + / − で拡大縮小 · ドラッグで移動 · Esc で閉じる",
+    "howTitle": "しくみ",
+    "how": [
+      [
+        "本物の位置",
+        "5,000 を超える恒星をその日付に合わせて歳差補正。太陽、月、惑星は Astronomy Engine の暦から。"
+      ],
+      [
+        "あなたの言葉",
+        "名前、メッセージ、場所をクラシックな明朝体かモダンなゴシック体で。8 つの言語に対応。"
+      ],
+      [
+        "そのまま印刷",
+        "画面、写真店、印刷所、家庭用プリンターそれぞれに最適化。A4 から 50 × 70 cm まで。"
+      ]
+    ],
+    "madeBy": "デザイン・開発",
+    "sourceCode": "ソースコード",
+    "footer": "星表：HYG データベース（d3-celestial 経由）。暦：Astronomy Engine。地名：GeoNames（Open-Meteo 経由）と OpenStreetMap Nominatim。 篆書：崇羲篆體 © 中央研究院（CC BY-ND 3.0 TW）。",
+    "error": "エラーが発生しました",
+    "textLayout": "文字レイアウト",
+    "textLayouts": {
+      "centered": "中央揃え",
+      "editorial": "エディトリアル"
+    },
+    "signatureToggle": "デザイナーの落款を入れる",
+    "signature": "デザイナー名",
+    "signaturePlaceholder": "お名前",
+    "signatureHint": "右下に「〇〇 デザイン」と記します。",
+    "sealToggle": "落款印を添える",
+    "sealColor": "印の色",
+    "sealColors": {
+      "theme": "ポスターに合わせる",
+      "cinnabar": "朱色"
+    },
+    "sealScript": "印の書体",
+    "sealScripts": {
+      "zhuan": "篆書",
+      "kai": "楷書"
+    },
+    "sealLoading": "篆書フォントを読み込み中（初回のみ）…",
+    "sealMissing": "篆書のない字があるため楷書にしました",
+    "sealError": "篆書フォントを読み込めず楷書にしました"
+  }
+}

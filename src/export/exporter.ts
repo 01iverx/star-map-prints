@@ -3,14 +3,20 @@
 // looks the same outside the browser and when rasterised.
 
 import type { FontId } from '../poster/config';
+import { cjkFamilies, type Lang } from '../i18n';
 
 export type ExportFormat = 'svg' | 'png' | 'jpg' | 'pdf';
 
-const FONT_CSS = {
-  serif: ['Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400', 'Noto+Serif+SC:wght@400;500;600'],
-  sans: ['Noto+Sans+SC:wght@300;400;500;600'],
-  always: ['Jost:wght@300;400;500;600', 'Noto+Sans+SC:wght@300;400;500;600'],
+const W = ':wght@300;400;500;600';
+const LATIN = {
+  serif: ['Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400'],
+  sans: [] as string[],
 };
+/** Google Fonts families for a poster: Jost (labels), the Latin face, and the language's CJK faces. */
+function families(font: FontId, lang: Lang, extra: string[]): string[] {
+  const cjk = [...cjkFamilies(lang), 'Noto Serif SC', 'Noto Sans SC'].map((f) => f.replace(/ /g, '+') + W);
+  return Array.from(new Set(['Jost' + W, ...LATIN[font], 'Pinyon+Script', ...cjk, ...extra]));
+}
 
 const blobToDataUrl = (blob: Blob) =>
   new Promise<string>((resolve, reject) => {
@@ -21,12 +27,11 @@ const blobToDataUrl = (blob: Blob) =>
   });
 
 /** Fetches Google Fonts subset to `text` and inlines the font files as data URLs. */
-async function embeddedFontCss(font: FontId, text: string): Promise<string> {
-  const families = Array.from(new Set([...FONT_CSS.always, ...FONT_CSS[font]]));
+async function embeddedFontCss(font: FontId, lang: Lang, text: string, extra: string[]): Promise<string> {
   const chars = Array.from(new Set(Array.from(text + '0123456789°·,.ABCDEFGHIJKLMNOPQRSTUVWXYZ'))).join('');
   const url =
     'https://fonts.googleapis.com/css2?' +
-    families.map((f) => `family=${f}`).join('&') +
+    families(font, lang, extra).map((f) => `family=${f}`).join('&') +
     `&text=${encodeURIComponent(chars)}&display=block`;
   try {
     const css = await (await fetch(url)).text();
@@ -41,11 +46,11 @@ async function embeddedFontCss(font: FontId, text: string): Promise<string> {
   }
 }
 
-export async function serializePoster(svg: SVGSVGElement, font: FontId): Promise<string> {
+export async function serializePoster(svg: SVGSVGElement, font: FontId, lang: Lang = 'en', extraFonts: string[] = []): Promise<string> {
   const clone = svg.cloneNode(true) as SVGSVGElement;
   clone.removeAttribute('class');
   clone.removeAttribute('style');
-  const css = await embeddedFontCss(font, svg.textContent ?? '');
+  const css = await embeddedFontCss(font, lang, svg.textContent ?? '', extraFonts);
   if (css) {
     const style = document.createElementNS('http://www.w3.org/2000/svg', 'style');
     style.textContent = css;
@@ -116,6 +121,9 @@ export function download(blob: Blob, filename: string) {
 export interface ExportJob {
   svg: SVGSVGElement;
   font: FontId;
+  lang?: Lang;
+  /** Extra Google Fonts family specs used by the poster (e.g. the seal face). */
+  extraFonts?: string[];
   format: ExportFormat;
   /** Physical page size in millimetres. */
   widthMm: number;
@@ -130,7 +138,7 @@ export interface ExportJob {
 export async function exportPoster(job: ExportJob): Promise<number> {
   // Read the viewBox before any await: the live poster can re-render while fonts load.
   const vb = job.svg.getAttribute('viewBox')!.split(/\s+/).map(Number);
-  const svgText = await serializePoster(job.svg, job.font);
+  const svgText = await serializePoster(job.svg, job.font, job.lang, job.extraFonts);
   if (job.format === 'svg') {
     download(new Blob([svgText], { type: 'image/svg+xml' }), `${job.filename}.svg`);
     return job.dpi;
