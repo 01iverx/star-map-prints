@@ -184,8 +184,11 @@
     },
     "layers": "Capas",
     "layerNames": {
+      "starSign": "Resaltar mi signo",
       "constellations": "Líneas de constelaciones",
       "constellationNames": "Nombres de constelaciones",
+      "boundaries": "Límites de constelaciones",
+      "figures": "Figuras de constelaciones",
       "grid": "Cuadrícula de coordenadas",
       "milkyWay": "Vía Láctea",
       "ecliptic": "Eclíptica",
@@ -240,7 +243,6 @@
     ],
     "madeBy": "Diseñado y creado por",
     "sourceCode": "Código fuente",
-    "footer": "Estrellas: base HYG vía d3-celestial. Efemérides: Astronomy Engine. Lugares: GeoNames vía Open-Meteo y OpenStreetMap Nominatim. Escritura sigilar: 崇羲篆體 © Academia Sinica (CC BY-ND 3.0 TW).",
     "error": "Algo salió mal",
     "textLayout": "Disposición",
     "textLayouts": {
@@ -264,6 +266,14 @@
     },
     "sealLoading": "Cargando la escritura sigilar (solo la primera vez)…",
     "sealMissing": "Algunos caracteres no tienen forma sigilar; se usa la regular",
-    "sealError": "No se pudo cargar la sigilar; se usa la regular"
+    "sealError": "No se pudo cargar la sigilar; se usa la regular",
+    "credits": {
+      "stars": "Estrellas:",
+      "ephemeris": "Efemérides:",
+      "places": "Lugares:",
+      "seal": "Escritura sigilar:",
+      "art": "Ilustraciones:"
+    },
+    "signBelow": "{{sign}} estaba bajo el horizonte en ese momento, así que no se dibuja. Tu signo está cerca del Sol: de noche suele haberse puesto con él."
   }
 }

@@ -144,6 +144,9 @@ export const sizeById = (id: string) => SIZES.find((s) => s.id === id) ?? SIZES[
 export interface Layers {
   constellations: boolean;
   constellationNames: boolean;
+  boundaries: boolean; // IAU constellation boundaries
+  figures: boolean; // constellation illustrations
+  starSign: boolean; // highlight the date's star sign in the sky
   grid: boolean;
   milkyWay: boolean;
   ecliptic: boolean;
@@ -261,6 +264,9 @@ export const DEFAULT_CONFIG: PosterConfig = {
   layers: {
     constellations: true,
     constellationNames: false,
+    boundaries: false,
+    figures: false,
+    starSign: false,
     grid: true,
     milkyWay: true,
     ecliptic: true,

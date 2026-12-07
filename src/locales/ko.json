@@ -184,8 +184,11 @@
     },
     "layers": "레이어",
     "layerNames": {
+      "starSign": "탄생 별자리 강조",
       "constellations": "별자리 선",
       "constellationNames": "별자리 이름",
+      "boundaries": "별자리 경계",
+      "figures": "별자리 그림",
       "grid": "좌표 격자",
       "milkyWay": "은하수",
       "ecliptic": "황도",
@@ -240,7 +243,6 @@
     ],
     "madeBy": "디자인 · 개발",
     "sourceCode": "소스 코드",
-    "footer": "별 데이터: HYG 데이터베이스(d3-celestial 경유). 천체력: Astronomy Engine. 장소: GeoNames(Open-Meteo 경유), OpenStreetMap Nominatim. 전서: 崇羲篆體 © 중앙연구원(CC BY-ND 3.0 TW).",
     "error": "문제가 발생했습니다",
     "textLayout": "문구 배치",
     "textLayouts": {
@@ -264,6 +266,14 @@
     },
     "sealLoading": "전서 글꼴을 불러오는 중(처음 한 번만)…",
     "sealMissing": "전서 글자가 없는 글자가 있어 해서를 씁니다",
-    "sealError": "전서 글꼴을 불러오지 못해 해서를 씁니다"
+    "sealError": "전서 글꼴을 불러오지 못해 해서를 씁니다",
+    "credits": {
+      "stars": "별 데이터:",
+      "ephemeris": "천체력:",
+      "places": "장소:",
+      "seal": "전서:",
+      "art": "별자리 그림:"
+    },
+    "signBelow": "이 순간 {{sign}}는 지평선 아래에 있어 그려지지 않았습니다. 탄생 별자리는 태양 가까이에 있어 밤에는 태양과 함께 져 있는 경우가 많습니다."
   }
 }

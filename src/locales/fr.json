@@ -184,8 +184,11 @@
     },
     "layers": "Calques",
     "layerNames": {
+      "starSign": "Mettre en valeur mon signe",
       "constellations": "Tracés des constellations",
       "constellationNames": "Noms des constellations",
+      "boundaries": "Limites des constellations",
+      "figures": "Figures des constellations",
       "grid": "Grille de coordonnées",
       "milkyWay": "Voie lactée",
       "ecliptic": "Écliptique",
@@ -240,7 +243,6 @@
     ],
     "madeBy": "Conçu et développé par",
     "sourceCode": "Code source",
-    "footer": "Étoiles : base HYG via d3-celestial. Éphémérides : Astronomy Engine. Lieux : GeoNames via Open-Meteo et OpenStreetMap Nominatim. Écriture sigillaire : 崇羲篆體 © Academia Sinica (CC BY-ND 3.0 TW).",
     "error": "Une erreur est survenue",
     "textLayout": "Mise en page",
     "textLayouts": {
@@ -264,6 +266,14 @@
     },
     "sealLoading": "Chargement de l’écriture sigillaire (une seule fois)…",
     "sealMissing": "Certains caractères n’existent pas en sigillaire ; écriture régulière utilisée",
-    "sealError": "Écriture sigillaire indisponible ; écriture régulière utilisée"
+    "sealError": "Écriture sigillaire indisponible ; écriture régulière utilisée",
+    "credits": {
+      "stars": "Étoiles :",
+      "ephemeris": "Éphémérides :",
+      "places": "Lieux :",
+      "seal": "Écriture sigillaire :",
+      "art": "Illustrations :"
+    },
+    "signBelow": "{{sign}} était sous l’horizon à cet instant, il n’est donc pas dessiné. Votre signe se trouve près du Soleil : la nuit, il s’est souvent couché avec lui."
   }
 }

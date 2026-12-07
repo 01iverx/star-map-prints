@@ -184,8 +184,11 @@
     },
     "layers": "圖層",
     "layerNames": {
+      "starSign": "突出我的星座",
       "constellations": "星座連線",
       "constellationNames": "星座名稱",
+      "boundaries": "星座邊界",
+      "figures": "星座圖形",
       "grid": "座標網格",
       "milkyWay": "銀河",
       "ecliptic": "黃道",
@@ -240,7 +243,6 @@
     ],
     "madeBy": "設計與開發",
     "sourceCode": "原始碼",
-    "footer": "星表：HYG 資料庫（經 d3-celestial）。星曆：Astronomy Engine。地點：GeoNames（經 Open-Meteo）與 OpenStreetMap Nominatim。 篆書：崇羲篆體 © 中央研究院（CC BY-ND 3.0 TW）。",
     "error": "發生錯誤",
     "textLayout": "文字排版",
     "textLayouts": {
@@ -264,6 +266,14 @@
     },
     "sealLoading": "正在載入篆書字體（僅首次）…",
     "sealMissing": "有字沒有篆書寫法，已改用楷書",
-    "sealError": "篆書字體載入失敗，已改用楷書"
+    "sealError": "篆書字體載入失敗，已改用楷書",
+    "credits": {
+      "stars": "星表：",
+      "ephemeris": "星曆：",
+      "places": "地點：",
+      "seal": "篆書：",
+      "art": "星座插畫："
+    },
+    "signBelow": "這一刻{{sign}}在地平線下，所以海報上沒有畫出來。太陽星座離太陽很近，晚上常常已經跟著太陽落下了。"
   }
 }

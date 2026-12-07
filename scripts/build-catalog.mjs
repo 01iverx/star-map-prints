@@ -9,7 +9,9 @@
 import { writeFile, mkdir } from 'node:fs/promises';
 import * as OpenCC from 'opencc-js';
 
-// d3-celestial has Simplified Chinese only; derive Traditional (Taiwan) from it.
+// d3-celestial's "zh" names mix Traditional and Simplified characters (寶瓶座, 飛馬座);
+// normalise them to Simplified for zh and derive Traditional (Taiwan) for zh-Hant.
+const toHans = OpenCC.Converter({ from: 'tw', to: 'cn' });
 const toHant = OpenCC.Converter({ from: 'cn', to: 'tw' });
 const LANGS = ['en', 'zh', 'ja', 'ko', 'fr', 'es', 'de'];
 
@@ -76,6 +78,7 @@ const sky = {
         n: {
           ...Object.fromEntries(LANGS.map((l) => [l, f.properties[l] || f.properties.name])),
           en: f.properties.name,
+          zh: toHans(f.properties.zh || f.properties.name),
           'zh-Hant': toHant(f.properties.zh || f.properties.name),
         },
         rank: Number(f.properties.rank),
@@ -92,8 +95,52 @@ const sky = {
   ),
 };
 
+// Constellation boundaries (IAU, J2000), densified so long parallels stay curved.
+const bounds = await get('constellations.bounds.json');
+sky.bounds = Object.fromEntries(
+  bounds.features.map((f) => [
+    f.id,
+    f.geometry.coordinates.map((ringPts) => {
+      const out = [];
+      for (let i = 0; i < ringPts.length - 1; i++) {
+        const [a, b] = [ringPts[i], ringPts[i + 1]];
+        let dRa = b[0] - a[0];
+        dRa = ((dRa + 540) % 360) - 180;
+        const n = Math.max(1, Math.ceil(Math.max(Math.abs(dRa), Math.abs(b[1] - a[1])) / 2));
+        for (let k = 0; k < n; k++) out.push([ra(a[0] + (dRa * k) / n), r(a[1] + ((b[1] - a[1]) * k) / n, 2)]);
+      }
+      out.push(out[0]);
+      return out;
+    }),
+  ]),
+);
+
+// Constellation illustrations: Stellarium "modern" sky culture, art by Johan Meuris
+// (Free Art License). Each image has three anchor stars (HIP) pinning it to the sky.
+const SC = 'https://raw.githubusercontent.com/Stellarium/stellarium/master/skycultures/modern/index.json';
+const sc = await (await fetch(SC)).json();
+const deep = await get('stars.8.json'); // fainter stars, for anchor lookup only
+const hip = new Map([...stars.features, ...deep.features].map((f) => [f.id, f.geometry.coordinates]));
+const art = {};
+for (const c of sc.constellations) {
+  if (!c.image) continue;
+  const id = c.id.split(' ').pop();
+  const anchors = c.image.anchors.map((a) => {
+    const p = hip.get(a.hip);
+    return p ? [a.pos[0], a.pos[1], ra(p[0]), r(p[1])] : null;
+  });
+  if (anchors.some((a) => !a)) {
+    console.warn(`art: ${id} anchor star missing, skipped`);
+    continue;
+  }
+  art[id] = { file: c.image.file.split('/').pop(), w: c.image.size[0], h: c.image.size[1], a: anchors };
+}
+const ART_OUT = new URL('../src/data/art.json', import.meta.url);
+
 await mkdir(new URL('.', OUT), { recursive: true });
 await writeFile(OUT, JSON.stringify(sky));
+await writeFile(ART_OUT, JSON.stringify(art));
+console.log(`bounds=${Object.keys(sky.bounds).length} art=${Object.keys(art).length}`);
 console.log(
   `stars=${sky.stars.length} constellations=${Object.keys(sky.lines).length} ` +
     `mwRings=${sky.milkyWay.map((l) => l.length).join('/')} -> ${OUT.pathname}`,

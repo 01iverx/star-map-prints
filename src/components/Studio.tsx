@@ -28,6 +28,7 @@ import { exportPoster, type ExportFormat } from '../export/exporter';
 import { LANGS, ensureFont, ensureLangFont, posterWords, type Lang, type UIT } from '../i18n';
 import { sealFontSpec, sealText } from '../poster/Signature';
 import { SEAL_FONT_CREDIT, sealGlyphs } from '../poster/sealScript';
+import { loadConstellationArt } from '../poster/art';
 import { PlaceSearch } from './PlaceSearch';
 import { Lightbox } from './Lightbox';
 
@@ -166,7 +167,7 @@ const DesignThumb = memo(function DesignThumb({ config, sky, parts, id, label, o
   onPick: (parts: DesignParts) => void;
 }) {
   const preview = useMemo<PosterConfig>(
-    () => ({ ...config, ...parts, showSignature: false, magLimit: 4.6, profile: 'screen', layers: { ...config.layers, glow: false, constellationNames: false, bodyLabels: false } }),
+    () => ({ ...config, ...parts, showSignature: false, magLimit: 4.6, profile: 'screen', layers: { ...config.layers, glow: false, constellationNames: false, bodyLabels: false, figures: false, boundaries: false, starSign: false } }),
     [config, parts],
   );
   return (
@@ -237,6 +238,17 @@ export function Studio({ t, lang }: { t: UIT; lang: Lang }) {
   }, [wantZhuan, sealChars]);
   const sealPathsNow = wantZhuan && seal.key === sealChars ? seal.paths : null;
 
+  // Constellation illustrations (~2 MB), fetched once as data URLs so exports embed them.
+  const [art, setArt] = useState<Record<string, string> | null>(null);
+  useEffect(() => {
+    if (!(config.layers.figures || config.layers.starSign) || art) return;
+    let live = true;
+    loadConstellationArt().then((a) => live && setArt(a)).catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [config.layers.figures, config.layers.starSign, art]);
+
   // The signature and seal use a regular-script (楷书) face; load it when needed.
   useEffect(() => {
     if (config.showSignature) ensureFont(sealFontSpec(config.posterLang));
@@ -297,6 +309,8 @@ export function Studio({ t, lang }: { t: UIT; lang: Lang }) {
     },
     [utc, config.latitude, config.longitude, config.time],
   );
+  // Is the date's star sign above the horizon? (A sun sign sits near the Sun, so at night it is often set.)
+  const signVisible = !!sky && sky.constellations.some((c) => c.id === sky.zodiac.id && c.lines.some((l) => l.some((p) => p.alt > 0)));
   const starCount = sky ? sky.stars.filter((s) => s.mag <= config.magLimit).length : 0;
 
   const setCoords = (lat: number, lon: number, knownZone?: string) => {
@@ -355,7 +369,7 @@ export function Studio({ t, lang }: { t: UIT; lang: Lang }) {
         <div className="stage-inner">
           {sky ? (
             <button type="button" className="poster-button" onClick={() => setZoom(true)} aria-label={t('zoom')}>
-              <Poster ref={svgRef} config={config} sky={sky} className="poster" uid="live" sealPaths={sealPathsNow} />
+              <Poster ref={svgRef} config={config} sky={sky} className="poster" uid="live" sealPaths={sealPathsNow} art={art} />
               <span className="zoom-hint" aria-hidden="true">
                 <svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.3" /><path d="M12.5 12.5L17 17M6 8.5h5M8.5 6v5" stroke="currentColor" strokeWidth="1.3" /></svg>
                 {t('zoom')}
@@ -373,7 +387,7 @@ export function Studio({ t, lang }: { t: UIT; lang: Lang }) {
             hint={t('zoomHint')}
             onClose={closeZoom}
           >
-            <Poster config={config} sky={sky} className="poster-zoom" uid="zoom" sealPaths={sealPathsNow} />
+            <Poster config={config} sky={sky} className="poster-zoom" uid="zoom" sealPaths={sealPathsNow} art={art} />
           </Lightbox>
         )}
         <div className="profile-switch" role="radiogroup" aria-label={t('output')}>
@@ -624,6 +638,11 @@ export function Studio({ t, lang }: { t: UIT; lang: Lang }) {
                 </label>
               ))}
             </fieldset>
+            {config.layers.starSign && sky && !signVisible && (
+              <p className="sign-note" role="status">
+                {t('signBelow', { sign: posterWords(config.posterLang).zodiac[sky.zodiac.id] })}
+              </p>
+            )}
           </div>
         )}
 
