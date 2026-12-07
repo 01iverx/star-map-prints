@@ -3,7 +3,7 @@
 export type RingId = 'plain' | 'compass' | 'heritage' | 'clock' | 'orbit';
 export type FrameId = 'none' | 'hairline' | 'bold' | 'double' | 'deco';
 export type TextLayout = 'centered' | 'editorial';
-export type ThemeId = 'midnight' | 'noir' | 'navy' | 'emerald' | 'dusk' | 'bordeaux' | 'ivory';
+export type ThemeId = 'midnight' | 'noir' | 'navy' | 'emerald' | 'dusk' | 'bordeaux' | 'champagne' | 'ivory';
 export type FontId = 'serif' | 'sans';
 import { LANGS, defaultWords, type Lang } from '../i18n';
 
@@ -65,6 +65,13 @@ export const THEMES: Theme[] = [
     dark: true,
     base: { paper: '#2a0e17', ink: '#f7ebe0', line: '#d2b4ab', accent: '#e2c48f', milky: '#f0dcd2' },
     paperPrint: { paper: '#ffffff', ink: '#3a121e', line: '#7a525b', accent: '#8a6a30', milky: '#9a7f86' },
+  },
+  {
+    // Champagne gold paper with espresso ink and antique-bronze accents.
+    id: 'champagne',
+    dark: false,
+    base: { paper: '#e6d5b0', ink: '#2a2015', line: '#6b5737', accent: '#7c5a22', milky: '#8a7146' },
+    paperPrint: { paper: '#ffffff', ink: '#2a2015', line: '#6b5737', accent: '#7c5a22', milky: '#8a7146' },
   },
   {
     id: 'ivory',
@@ -168,6 +175,8 @@ export interface PosterConfig {
   /** Optional designer's mark: a small seal and "Designed by …" in the corner. */
   showSignature: boolean;
   signature: string;
+  /** Add a small seal beside the signature. */
+  showSeal: boolean;
   legend: boolean;
   theme: ThemeId;
   font: FontId;
@@ -239,6 +248,7 @@ export const DEFAULT_CONFIG: PosterConfig = {
   font: 'serif',
   showSignature: false,
   signature: '',
+  showSeal: false,
   magLimit: 5.8,
   layers: {
     constellations: true,

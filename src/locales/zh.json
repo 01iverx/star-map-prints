@@ -174,6 +174,7 @@
       "emerald": "墨绿",
       "dusk": "暮色",
       "bordeaux": "酒红",
+      "champagne": "香槟金",
       "ivory": "象牙白"
     },
     "typeface": "字体",
@@ -249,6 +250,7 @@
     "signatureToggle": "加上设计者落款",
     "signature": "设计者",
     "signaturePlaceholder": "你的名字",
-    "signatureHint": "在右下角盖一枚小印，写上“某某 设计”。中文名会刻成一方朱红印章。"
+    "signatureHint": "在右下角落款“某某 设计”。",
+    "sealToggle": "加一枚印章"
   }
 }

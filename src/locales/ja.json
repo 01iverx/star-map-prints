@@ -174,6 +174,7 @@
       "emerald": "エメラルド",
       "dusk": "夕暮れ",
       "bordeaux": "ボルドー",
+      "champagne": "シャンパンゴールド",
       "ivory": "アイボリー"
     },
     "typeface": "書体",
@@ -249,6 +250,7 @@
     "signatureToggle": "デザイナーの落款を入れる",
     "signature": "デザイナー名",
     "signaturePlaceholder": "お名前",
-    "signatureHint": "右下に小さな落款と「〇〇 デザイン」を入れます。漢字やかなのお名前は朱色の印になります。"
+    "signatureHint": "右下に「〇〇 デザイン」と記します。",
+    "sealToggle": "落款印を添える"
   }
 }

@@ -174,6 +174,7 @@
       "emerald": "Esmeralda",
       "dusk": "Ocaso",
       "bordeaux": "Burdeos",
+      "champagne": "Champán",
       "ivory": "Marfil"
     },
     "typeface": "Tipografía",
@@ -249,6 +250,7 @@
     "signatureToggle": "Añadir la firma del diseñador",
     "signature": "Nombre del diseñador",
     "signaturePlaceholder": "Tu nombre",
-    "signatureHint": "Un pequeño sello en la esquina con «Diseñado por …». Los nombres en chino, japonés y coreano se graban en un sello rojo."
+    "signatureHint": "Firmado en la esquina inferior derecha: «Diseñado por …».",
+    "sealToggle": "Añadir un sello"
   }
 }

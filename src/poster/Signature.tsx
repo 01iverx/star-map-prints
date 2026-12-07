@@ -30,18 +30,18 @@ function sealChars(name: string): { ch: string; x: number; y: number; size: numb
   return chars.map((ch, i) => ({ ch, x: pos[i][0] * s, y: pos[i][1] * s, size: s * 0.4 }));
 }
 
-export function Signature({ name, L, rs, lang, serifCjk }: { name: string; L: Layout; rs: ResolvedStyle; lang: Lang; serifCjk: string }) {
+export function Signature({ name, seal, L, rs, lang, serifCjk }: { name: string; seal: boolean; L: Layout; rs: ResolvedStyle; lang: Lang; serifCjk: string }) {
   const n = name.trim();
   if (!n) return null;
   const c = rs.palette;
   const [before, after] = posterWords(lang).designedBy.split('{{name}}');
   const cjkName = CJK.test(n);
   // Rough rendered width of the name (script capitals are wide, so 0.5 em per Latin glyph).
-  const nameW = cjkName ? Array.from(n).length * (15 + 3) : n.length * 22 * 0.42;
+  const nameW = cjkName ? Array.from(n).length * (15 + 3) : n.length * 22 * 0.52;
 
-  const sx = L.W - L.inset - 62; // seal centre
+  const sx = L.W - L.inset - 60; // seal centre
   const sy = L.H - L.inset - 58;
-  const tx = sx - 32; // text right edge
+  const tx = seal ? sx - 26 : sx + 14; // text right edge
   const label = (before.trim() || after.trim());
   const labelFirst = !!before.trim(); // "Designed by NAME" (label above) vs "NAME 设计" (label below)
 
@@ -70,28 +70,29 @@ export function Signature({ name, L, rs, lang, serifCjk }: { name: string; L: La
       <path d={`M${f2(tx - nameW - 66)} ${sy + 6}H${f2(tx - nameW - 12)}`} stroke={c.accent} strokeWidth={rs.stroke(0.5)} opacity={0.5} />
       {labelText}
       {nameText}
-      {cjkName ? (
-        <g transform={`translate(${sx} ${sy}) rotate(-2)`}>
-          <rect x={-17} y={-17} width={34} height={34} rx={3} fill={VERMILION} />
-          <rect x={-14.5} y={-14.5} width={29} height={29} rx={1.5} fill="none" stroke={c.paper === '#ffffff' ? '#ffffff' : '#f6e6dc'} strokeWidth={0.8} opacity={0.85} />
-          <g fill="#f6e6dc" fontFamily={`'${serifCjk}', 'Noto Serif SC', serif`} fontWeight={600} textAnchor="middle">
-            {sealChars(n).map((g, i) => (
-              <text key={i} x={f2(g.x)} y={f2(g.y)} dy="0.36em" fontSize={f2(g.size)}>
-                {g.ch}
-              </text>
-            ))}
+      {seal &&
+        (cjkName ? (
+          // A fine-line seal (朱文): thin vermilion border and strokes, no solid block.
+          <g transform={`translate(${sx} ${sy})`} opacity={0.92}>
+            <rect x={-14} y={-14} width={28} height={28} rx={1.2} fill={VERMILION} fillOpacity={0.06} stroke={VERMILION} strokeWidth={rs.stroke(1)} />
+            <rect x={-11.8} y={-11.8} width={23.6} height={23.6} fill="none" stroke={VERMILION} strokeWidth={rs.stroke(0.4)} opacity={0.6} />
+            <g fill={VERMILION} fontFamily={`'${serifCjk}', 'Noto Serif SC', serif`} fontWeight={500} textAnchor="middle">
+              {sealChars(n).map((g, i) => (
+                <text key={i} x={f2(g.x * 0.78)} y={f2(g.y * 0.78)} dy="0.36em" fontSize={f2(g.size * 0.78)}>
+                  {g.ch}
+                </text>
+              ))}
+            </g>
           </g>
-        </g>
-      ) : (
-        <g transform={`translate(${sx} ${sy})`}>
-          <circle r={17} fill="none" stroke={c.accent} strokeWidth={rs.stroke(0.9)} />
-          <circle r={14} fill="none" stroke={c.accent} strokeWidth={rs.stroke(0.5)} strokeDasharray="0.8 2.2" strokeLinecap="round" />
-          <text y={1} dy="0.33em" textAnchor="middle" fontFamily={SCRIPT} fontSize={22} fill={c.accent}>
-            {Array.from(n)[0].toLocaleUpperCase()}
-          </text>
-          <path d="M0 -21.5L0.8 -19.8L2.5 -19L0.8 -18.2L0 -16.5L-0.8 -18.2L-2.5 -19L-0.8 -19.8Z" fill={c.accent} />
-        </g>
-      )}
+        ) : (
+          <g transform={`translate(${sx} ${sy})`}>
+            <circle r={15} fill="none" stroke={c.accent} strokeWidth={rs.stroke(0.7)} />
+            <circle r={12.5} fill="none" stroke={c.accent} strokeWidth={rs.stroke(0.4)} strokeDasharray="0.6 2" strokeLinecap="round" opacity={0.8} />
+            <text y={1} dy="0.33em" textAnchor="middle" fontFamily={SCRIPT} fontSize={19} fill={c.accent}>
+              {Array.from(n)[0].toLocaleUpperCase()}
+            </text>
+          </g>
+        ))}
     </g>
   );
 }

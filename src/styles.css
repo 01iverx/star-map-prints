@@ -837,7 +837,8 @@ input[type='range'] {
 /* palette */
 .swatches {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(4, 1fr);
+  row-gap: 14px;
   gap: 8px;
 }
 

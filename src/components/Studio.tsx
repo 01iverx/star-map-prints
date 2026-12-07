@@ -437,9 +437,15 @@ export function Studio({ t, lang }: { t: UIT; lang: Lang }) {
                 <span>{t('signatureToggle')}</span>
               </label>
               {config.showSignature && (
-                <Field label={t('signature')} hint={t('signatureHint')}>
-                  <input value={config.signature} maxLength={24} placeholder={t('signaturePlaceholder')} autoFocus onChange={(e) => set('signature', e.target.value)} />
-                </Field>
+                <>
+                  <Field label={t('signature')} hint={t('signatureHint')}>
+                    <input value={config.signature} maxLength={24} placeholder={t('signaturePlaceholder')} autoFocus onChange={(e) => set('signature', e.target.value)} />
+                  </Field>
+                  <label className="check">
+                    <input type="checkbox" checked={config.showSeal} onChange={(e) => set('showSeal', e.target.checked)} />
+                    <span>{t('sealToggle')}</span>
+                  </label>
+                </>
               )}
             </div>
             <Field label={t('posterLang')}>
