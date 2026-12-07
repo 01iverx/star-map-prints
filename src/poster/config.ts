@@ -137,6 +137,8 @@ export interface PosterConfig {
   // Words
   title: string;
   subtitle: string;
+  /** False until the user edits title or message; until then they follow the poster language. */
+  wordsEdited: boolean;
   locationLine: string; // '' = auto
   dateLine: string; // '' = auto
   showCoordinates: boolean;
@@ -152,6 +154,17 @@ export interface PosterConfig {
   profile: ProfileId;
 }
 
+/** Default title and message for each poster language. */
+export const DEFAULT_WORDS: Record<PosterLang, { title: string; subtitle: string }> = {
+  en: { title: 'A Moment in the Universe', subtitle: 'Your story begins at this moment' },
+  zh: { title: '宇宙中的这一刻', subtitle: '你的故事，从这一刻开始' },
+};
+
+/** Switches poster language; untouched default words follow it. */
+export function withPosterLang(c: PosterConfig, lang: PosterLang): PosterConfig {
+  return c.wordsEdited ? { ...c, posterLang: lang } : { ...c, posterLang: lang, ...DEFAULT_WORDS[lang] };
+}
+
 export const DEFAULT_CONFIG: PosterConfig = {
   date: '2026-10-24',
   time: '18:06',
@@ -160,7 +173,8 @@ export const DEFAULT_CONFIG: PosterConfig = {
   longitude: 114.0579,
   placeLabel: 'Shenzhen, Guangdong, China',
   title: 'A Moment in the Universe',
-  subtitle: '你的故事，从这一刻开始',
+  subtitle: 'Your story begins at this moment',
+  wordsEdited: false,
   locationLine: '',
   dateLine: '',
   showCoordinates: true,

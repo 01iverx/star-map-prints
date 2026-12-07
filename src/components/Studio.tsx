@@ -1,9 +1,10 @@
-import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import tzlookup from '@photostructure/tz-lookup';
 import { computeSky, moonPhaseName, type Sky } from '../astro/sky';
 import { formatUtcOffset, isValidTimeZone, timeZoneOffsetMinutes, zonedTimeToUtc } from '../astro/time';
 import {
   DEFAULT_CONFIG,
+  withPosterLang,
   PROFILES,
   SIZES,
   THEMES,
@@ -18,6 +19,7 @@ import { formatCoordinates, formatMoment } from '../poster/format';
 import { exportPoster, type ExportFormat } from '../export/exporter';
 import { POSTER_TEXT, type Lang, type UIText } from '../i18n';
 import { PlaceSearch } from './PlaceSearch';
+import { Lightbox } from './Lightbox';
 
 type Tab = 'moment' | 'words' | 'design' | 'print';
 
@@ -141,17 +143,13 @@ export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
   const [busy, setBusy] = useState<ExportFormat | null>(null);
   const [message, setMessage] = useState('');
   const [zoom, setZoom] = useState(false);
+  const closeZoom = useCallback(() => setZoom(false), []);
 
+  // The poster follows the site language until the user picks one in the Words tab.
+  const posterLangPicked = useRef(false);
   useEffect(() => {
-    if (!zoom) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setZoom(false);
-    window.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
-    };
-  }, [zoom]);
+    if (!posterLangPicked.current) setConfig((c) => withPosterLang(c, lang));
+  }, [lang]);
   const svgRef = useRef<SVGSVGElement>(null);
 
   const set = <K extends keyof PosterConfig>(key: K, value: PosterConfig[K]) => setConfig((c) => ({ ...c, [key]: value }));
@@ -237,14 +235,15 @@ export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
           )}
         </div>
         {zoom && sky && (
-          <div className="lightbox" role="dialog" aria-modal="true" aria-label={t.zoom} onClick={() => setZoom(false)}>
-            <button type="button" className="lightbox-close" onClick={() => setZoom(false)} aria-label={t.close} autoFocus>
-              ×
-            </button>
-            <div className="lightbox-inner" onClick={(e) => e.stopPropagation()}>
-              <Poster config={config} sky={sky} className="poster-zoom" uid="zoom" />
-            </div>
-          </div>
+          <Lightbox
+            ratio={pageSizeMm(config).h / pageSizeMm(config).w}
+            label={t.zoom}
+            closeLabel={t.close}
+            hint={t.zoomHint}
+            onClose={closeZoom}
+          >
+            <Poster config={config} sky={sky} className="poster-zoom" uid="zoom" />
+          </Lightbox>
         )}
         <div className="profile-switch" role="radiogroup" aria-label={t.output}>
           {(Object.keys(PROFILES) as ProfileId[]).map((p) => (
@@ -316,10 +315,10 @@ export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
         {tab === 'words' && (
           <div className="tab-body">
             <Field label={t.title}>
-              <input value={config.title} maxLength={60} onChange={(e) => set('title', e.target.value)} />
+              <input value={config.title} maxLength={60} onChange={(e) => setConfig((c) => ({ ...c, title: e.target.value, wordsEdited: true }))} />
             </Field>
             <Field label={t.subtitle}>
-              <input value={config.subtitle} maxLength={80} onChange={(e) => set('subtitle', e.target.value)} />
+              <input value={config.subtitle} maxLength={80} onChange={(e) => setConfig((c) => ({ ...c, subtitle: e.target.value, wordsEdited: true }))} />
             </Field>
             <Field label={t.locationLine} hint={t.placeLineHint}>
               <input value={config.locationLine} placeholder={config.placeLabel} maxLength={70} onChange={(e) => set('locationLine', e.target.value)} />
@@ -334,7 +333,10 @@ export function Studio({ t, lang }: { t: UIText; lang: Lang }) {
             <Field label={t.posterLang} group>
               <div className="segmented">
                 {(['en', 'zh'] as const).map((l) => (
-                  <button key={l} type="button" className={config.posterLang === l ? 'on' : ''} onClick={() => set('posterLang', l)}>
+                  <button key={l} type="button" className={config.posterLang === l ? 'on' : ''} onClick={() => {
+                      posterLangPicked.current = true;
+                      setConfig((c) => withPosterLang(c, l));
+                    }}>
                     {l === 'en' ? 'English' : '中文'}
                   </button>
                 ))}
